@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="윌리엄 한국사 퀴즈">
+<meta name="theme-color" content="#9FD9F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1430" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<title>윌리엄 한국사 퀴즈</title>
+<style>
+/* 이 페이지가 될 수 있는 세 가지
+   1) 붉은 기둥과 단청이 번쩍이는 궁궐 대문 — 현판에 퀴즈가 걸린 문
+   2) 불을 끈 박물관 진열장 — 유리 케이스 속 유물 카드
+   3) 붉은 열기구 ‘시간 여행호’ — 맑은 아침 하늘을 둥실 날아 시대를 건너뛰고, 도착하면 빨간 도장이 쾅
+   고른 것: 3번. 윌리엄이 좋아하는 빨강과 ‘유적·유물을 타고 옛 시대로 여행한다’는 1단원이 한 그림으로 겹친다.
+   바탕: 위는 맑은 하늘빛(#9FD9F5 → #D4EFFB), 아래는 따뜻한 모래빛(#FFF6E2)으로 내려앉는 하늘. 다크 모드는 별이 뜬 밤하늘 남색.
+   배치: 스테이지는 탑승권(왼쪽 번호 스텁 + 오른쪽 내용), 완료 도장은 스텁 위에 빨간 잉크 도장, 문제는 하늘에 떠 있는 흰 카드 한 장. */
+:root {
+  --sky-1: #9FD9F5;
+  --sky-2: #D4EFFB;
+  --sand: #FFF6E2;
+  --card: #FFFFFF;
+  --fill: #F2F6FB;
+  --stub: #FFF0D2;
+  --ink: #1B2330;
+  --ink-soft: #4E5E72;
+  --muted: #5D6C7E;
+  --line: #E2E9F1;
+  --red: #C4261C;
+  --red-btn: #D4271C;
+  --red-deep: #9C1810;
+  --red-soft: #FFEAE6;
+  --green: #0E7A44;
+  --green-btn: #0E8049;
+  --green-soft: #E2F5EA;
+  --gold: #F2A000;
+  --gold-deep: #B87700;
+  --gold-ink: #3A2600;
+  --focus: #1F5FBF;
+  --shadow: 0 10px 24px rgba(24, 54, 88, .14);
+  --shadow-sm: 0 4px 12px rgba(24, 54, 88, .10);
+  --font-display: Jua, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-read: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky-1: #0A1430;
+    --sky-2: #122347;
+    --sand: #1A1A3C;
+    --card: #17243F;
+    --fill: #1D2D4A;
+    --stub: #223354;
+    --ink: #EEF4FB;
+    --ink-soft: #B9C7DB;
+    --muted: #9AAAC2;
+    --line: #2B3C5C;
+    --red: #FF6B5E;
+    --red-btn: #DC3125;
+    --red-deep: #8E150D;
+    --red-soft: #3A1B24;
+    --green: #4FD18B;
+    --green-btn: #0E8049;
+    --green-soft: #15362A;
+    --gold: #FFC14A;
+    --gold-deep: #A87400;
+    --gold-ink: #2A1B00;
+    --focus: #8AB8FF;
+    --shadow: 0 12px 28px rgba(0, 0, 0, .45);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html {
+  background: var(--sky-1);
+  -webkit-text-size-adjust: 100%;
+}
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 30%, var(--sand) 74%);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 16px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+/* 맑은 낮 구름 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 130px 42px at 10% 16%, rgba(255, 255, 255, .62), transparent 70%),
+    radial-gradient(ellipse 170px 48px at 82% 8%, rgba(255, 255, 255, .55), transparent 70%),
+    radial-gradient(ellipse 150px 44px at 56% 30%, rgba(255, 255, 255, .38), transparent 70%);
+}
+@media (prefers-color-scheme: dark) {
+  /* 별이 뜬 밤하늘 */
+  body::before {
+    background:
+      radial-gradient(1.6px 1.6px at 12% 12%, rgba(255, 255, 255, .9) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 28% 26%, rgba(255, 255, 255, .7) 50%, transparent 51%),
+      radial-gradient(1.8px 1.8px at 44% 8%, rgba(255, 255, 255, .85) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 66% 20%, rgba(255, 255, 255, .7) 50%, transparent 51%),
+      radial-gradient(1.7px 1.7px at 84% 10%, rgba(255, 255, 255, .9) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 92% 34%, rgba(255, 255, 255, .6) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 8% 40%, rgba(255, 255, 255, .6) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 54% 42%, rgba(255, 255, 255, .5) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 76% 46%, rgba(255, 255, 255, .55) 50%, transparent 51%);
+  }
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.page.quiz-page { max-width: 660px; }
+
+/* ---------- 홈: 열기구 헤더 ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 2px 0;
+}
+.hero-balloon {
+  flex: none;
+  width: 66px;
+  height: 78px;
+  filter: drop-shadow(0 6px 8px rgba(24, 54, 88, .2));
+  animation: float 4.5s ease-in-out infinite;
+}
+.hero-balloon svg { display: block; width: 100%; height: 100%; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+.hero-text { min-width: 0; }
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 6.8vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.hero p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* ---------- 도장 수첩 ---------- */
+.passport {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.passport-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.passport-count {
+  font-family: var(--font-read);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.stamp-row { display: flex; gap: 7px; flex: none; }
+.slot {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1;
+}
+.slot.empty {
+  border: 2px dashed var(--line);
+  color: var(--muted);
+}
+.slot.filled {
+  background: var(--red-btn);
+  color: #FFFFFF;
+  transform: rotate(-9deg);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85), inset 0 0 0 4px var(--red-btn);
+}
+
+/* ---------- 스테이지 탑승권 ---------- */
+.stage-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.ticket {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.ticket:active { transform: scale(.985); box-shadow: var(--shadow-sm); }
+.ticket:focus-visible,
+.btn:focus-visible,
+.option:focus-visible,
+.back:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.stub {
+  position: relative;
+  flex: none;
+  width: 68px;
+  background: var(--stub);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px dashed rgba(196, 38, 28, .35);
+  overflow: hidden;
+}
+.stub .num {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1;
+}
+.ticket-body {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ticket-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.25;
+  padding-right: 2px;
+}
+.ticket-topics {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.bar {
+  display: block;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin-top: 5px;
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--red-btn), #FF8A3D);
+  transition: width .45s ease;
+}
+.ticket-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+.ticket-stat {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+.go {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  background: var(--red-btn);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 8px 13px;
+  line-height: 1;
+  box-shadow: 0 3px 0 var(--red-deep);
+  white-space: nowrap;
+}
+.hint {
+  margin: 2px 8px 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* ---------- 도장 ---------- */
+.stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--red-btn);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  line-height: 1;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, .9),
+    inset 0 0 0 4px var(--red-btn),
+    inset 0 0 0 5px rgba(255, 255, 255, .75);
+  transform: rotate(-12deg);
+}
+.stamp-top {
+  font-family: var(--font-read);
+  font-weight: 800;
+  font-size: 8px;
+  letter-spacing: .04em;
+  opacity: .95;
+  margin-bottom: 2px;
+}
+.stamp-main { font-size: 17px; line-height: 1; }
+.stub-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, .9),
+    inset 0 0 0 4px var(--red-btn),
+    inset 0 0 0 5px rgba(255, 255, 255, .75),
+    0 3px 8px rgba(24, 54, 88, .28);
+}
+.stamp-big {
+  width: 116px;
+  height: 116px;
+  margin: 4px auto 0;
+  transform: rotate(-10deg);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, .9),
+    inset 0 0 0 6px var(--red-btn),
+    inset 0 0 0 8px rgba(255, 255, 255, .75),
+    0 6px 16px rgba(24, 54, 88, .25);
+}
+.stamp-big .stamp-top { font-size: 12px; margin-bottom: 4px; }
+.stamp-big .stamp-main { font-size: 36px; }
+.stamp.land { animation: stampLand .55s cubic-bezier(.2, 1.35, .4, 1) both; }
+@keyframes stampLand {
+  0% { transform: scale(2.3) rotate(-32deg); opacity: 0; }
+  55% { transform: scale(.9) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+}
+
+/* ---------- 퀴즈 상단 ---------- */
+.quiz-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+.back {
+  flex: none;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease;
+}
+.back:active { transform: scale(.95); }
+.quiz-title {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.mode-tag {
+  font-family: var(--font-read);
+  font-weight: 800;
+  font-size: 11.5px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-radius: 999px;
+  padding: 3px 8px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.quiz-counter {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--red);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 8px 11px;
+  line-height: 1;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+.pips { display: flex; gap: 6px; padding: 0 2px; }
+.pip {
+  flex: 1;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--line);
+  transition: background .2s ease;
+}
+.pip.correct { background: var(--green-btn); }
+.pip.wrong { background: var(--red-btn); }
+.pip.now { background: var(--gold); }
+
+/* ---------- 이야기 카드 ---------- */
+.story-card {
+  background: var(--card);
+  border-radius: 26px;
+  padding: 22px 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.story-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.story-head svg { flex: none; width: 34px; height: 40px; display: block; }
+.story-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.story-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--fill);
+  border-radius: 18px;
+  padding: 13px 14px;
+}
+.story-num {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--red-btn);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.story-list p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.58;
+  font-weight: 500;
+}
+.story-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 10px 13px;
+}
+
+/* ---------- 문제 카드 ---------- */
+.qcard {
+  background: var(--card);
+  border-radius: 26px;
+  padding: 20px 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.qtype {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--red);
+  background: var(--red-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+  line-height: 1.4;
+}
+.qtext {
+  margin: 0;
+  font-size: 20.5px;
+  line-height: 1.45;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.options.ox {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 56px;
+  padding: 11px 13px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease, border-color .15s ease, background .15s ease, color .15s ease, opacity .2s ease;
+}
+.option:active { transform: scale(.98); }
+.option:disabled { cursor: default; }
+.option .badge {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--red-soft);
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.opt-text { flex: 1; min-width: 0; }
+.option.ox-opt {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 116px;
+  padding: 14px 8px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+}
+.option.ox-opt svg { flex: none; width: 44px; height: 44px; display: block; }
+.option.correct {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+.option.correct .badge { background: var(--green-btn); color: #FFFFFF; }
+.option.wrong {
+  border-color: var(--red-btn);
+  background: var(--red-soft);
+  color: var(--red);
+  animation: shake .36s ease;
+}
+.option.wrong .badge { background: var(--red-btn); color: #FFFFFF; }
+.option.dim { opacity: .48; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  46% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  88% { transform: translateX(2px); }
+}
+.mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+.mark.correct-mark { background: var(--green-btn); }
+.mark.wrong-mark { background: var(--red-btn); }
+.mark svg { width: 16px; height: 16px; display: block; }
+
+/* ---------- 정오답 피드백 ---------- */
+.feedback {
+  border-radius: 20px;
+  padding: 15px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  animation: rise .25s ease both;
+}
+.feedback.correct { background: var(--green-soft); }
+.feedback.wrong { background: var(--red-soft); }
+.fb-head {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.3;
+}
+.fb-head svg { flex: none; width: 22px; height: 22px; display: block; }
+.feedback.correct .fb-head { color: var(--green); }
+.feedback.wrong .fb-head { color: var(--red); }
+.fb-text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.58;
+  font-weight: 500;
+  color: var(--ink);
+}
+.feedback .btn { margin-top: 4px; align-self: stretch; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 버튼 ---------- */
+.btn {
+  min-height: 52px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.25;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+.btn:active { transform: translateY(2px); }
+.btn.primary {
+  background: var(--red-btn);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--red-deep);
+}
+.btn.primary:active { box-shadow: 0 2px 0 var(--red-deep); }
+.btn.gold {
+  background: var(--gold);
+  color: var(--gold-ink);
+  box-shadow: 0 4px 0 var(--gold-deep);
+}
+.btn.gold:active { box-shadow: 0 2px 0 var(--gold-deep); }
+.btn.secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 16px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btn.big { width: 100%; min-height: 58px; font-size: 20px; }
+
+/* ---------- 결과 카드 ---------- */
+.result-card {
+  background: var(--card);
+  border-radius: 28px;
+  padding: 24px 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.result-kicker {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--red);
+}
+.result-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.25;
+}
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-display);
+  margin-top: 2px;
+}
+.score-num { font-size: 64px; line-height: 1; color: var(--red); }
+.score-den { font-size: 25px; color: var(--ink-soft); }
+.score-label {
+  margin: -4px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.result-msg {
+  margin: 4px 0 0;
+  font-size: 16.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink-soft);
+  max-width: 28ch;
+}
+.result-stamp-text {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--red);
+}
+.result-stamp-text.off {
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 10px;
+}
+.result-actions .btn { width: 100%; }
+
+/* ---------- 넓은 화면 (아이패드) ---------- */
+@media (min-width: 760px) {
+  .page {
+    max-width: 980px;
+    padding: calc(30px + env(safe-area-inset-top)) 28px calc(44px + env(safe-area-inset-bottom));
+    gap: 20px;
+  }
+  .page.quiz-page { max-width: 700px; }
+  .hero { gap: 18px; padding-top: 8px; }
+  .hero-balloon { width: 86px; height: 100px; }
+  .hero h1 { font-size: 36px; }
+  .hero p { font-size: 15px; }
+  .passport { padding: 15px 20px; }
+  .passport-title { font-size: 19px; }
+  .slot { width: 48px; height: 48px; font-size: 14px; }
+  .stage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .stub { width: 76px; }
+  .ticket-title { font-size: 22px; }
+  .ticket-topics { font-size: 13.5px; }
+  .ticket-body { padding: 17px 17px 15px; }
+  .go { font-size: 15.5px; padding: 9px 15px; }
+  .story-card { padding: 28px 26px 24px; gap: 18px; }
+  .story-head h2 { font-size: 24px; }
+  .story-list li { padding: 14px 16px; }
+  .story-list p { font-size: 17px; }
+  .qcard { padding: 26px 26px 24px; gap: 18px; }
+  .qtext { font-size: 24px; }
+  .option { font-size: 18px; min-height: 62px; }
+  .option.ox-opt { min-height: 132px; font-size: 20px; }
+  .option.ox-opt svg { width: 50px; height: 50px; }
+  .result-card { padding: 32px 28px 26px; }
+  .result-title { font-size: 30px; }
+  .result-msg { font-size: 17.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  "use strict";
+
+  var STAGES = [
+    {
+      id: "stage1",
+      num: 1,
+      title: "선사 시대와 고조선",
+      topics: "뗀석기 · 빗살무늬 토기 · 고인돌 · 단군왕검",
+      story: [
+        "아주 먼 옛날 사람들은 돌을 깨서 만든 뗀석기로 사냥하고, 동굴에서 살았어.",
+        "농사를 짓기 시작한 신석기 시대에는 간석기와 빗살무늬 토기를 쓰고 움막에 살았지.",
+        "청동기 시대에는 힘 있는 사람의 무덤인 고인돌이 생겼고, 단군왕검이 세운 고조선에는 8조법이 있었어."
+      ],
+      questions: [
+        { id: "s1q1", type: "ox", q: "구석기 시대 사람들은 농사를 지어 곡식을 먹었어.", options: ["맞아요", "아니에요"], answer: 1, explain: "구석기 사람들은 사냥하고 열매를 따 먹었어. 농사는 신석기 시대에 처음 시작했단다!" },
+        { id: "s1q2", type: "choice", q: "신석기 시대 사람들이 즐겨 쓴 그릇은 무엇일까?", options: ["빗살무늬 토기", "고인돌", "비파형 동검"], answer: 0, explain: "빗살무늬 토기는 그릇에 빗살처럼 생긴 무늬를 새긴 신석기 시대의 대표 그릇이야." },
+        { id: "s1q3", type: "ox", q: "고인돌은 청동기 시대에 만든, 힘 있는 사람의 무덤이야.", options: ["맞아요", "아니에요"], answer: 0, explain: "고인돌은 큰 돌로 만든 무덤이야. 돌을 옮길 만큼 힘 있는 우두머리의 무덤이었지." },
+        { id: "s1q4", type: "choice", q: "청동기 시대에 처음 나타난, 비파처럼 생긴 청동 검은?", options: ["뗀석기", "간석기", "비파형 동검", "가야금"], answer: 2, explain: "비파형 동검은 비파 모양처럼 생긴 청동 검! 고조선 지역에서 많이 발견됐어." },
+        { id: "s1q5", type: "choice", q: "고조선을 세운 사람은 누구일까?", options: ["대조영", "단군왕검", "주몽", "왕건"], answer: 1, explain: "단군왕검이 고조선을 세웠어. 고조선에는 사람들이 지켜야 할 법, 8조법이 있었단다." }
+      ]
+    },
+    {
+      id: "stage2",
+      num: 2,
+      title: "삼국과 가야",
+      topics: "주몽 · 광개토대왕 · 금동대향로 · 첨성대 · 가야금",
+      story: [
+        "고구려의 주몽은 활을 잘 쐈고, 광개토대왕은 땅을 크게 넓힌 정복왕이었어.",
+        "백제 근초고왕은 중국·일본과 활발히 교류했고, 백제 금동대향로는 향을 피우는 멋진 그릇이야.",
+        "신라 선덕여왕 때 첨성대를 지었고 화랑들이 나라를 지켰으며, 가야는 철기와 가야금이 유명했어."
+      ],
+      questions: [
+        { id: "s2q1", type: "choice", q: "고구려를 세운 인물은 누구일까?", options: ["온조", "주몽", "박혁거세", "김수로"], answer: 1, explain: "주몽이 고구려를 세웠어. 활을 아주 잘 쏘았다고 전해져!" },
+        { id: "s2q2", type: "ox", q: "광개토대왕은 고구려의 땅을 크게 넓힌 정복왕이야.", options: ["맞아요", "아니에요"], answer: 0, explain: "광개토대왕은 만주와 한반도까지 고구려의 영토를 넓혔어. ‘대왕’이라는 이름이 딱 어울리지?" },
+        { id: "s2q3", type: "choice", q: "향을 피우는 그릇으로, 백제 사람들의 뛰어난 솜씨를 보여 주는 유물은?", options: ["고려청자", "백제 금동대향로", "팔만대장경"], answer: 1, explain: "백제 금동대향로는 봉우리에서 향이 피어나게 만든 그릇이야. 근초고왕 때 백제는 중국·일본과 활발히 교류했단다." },
+        { id: "s2q4", type: "choice", q: "신라 선덕여왕 때 지은, 별을 보며 하늘을 관측하던 시설은?", options: ["석굴암", "불국사", "첨성대", "청해진"], answer: 2, explain: "첨성대는 별을 보던 ‘천문대’야. 이때 화랑들은 씩씩하게 나라를 위해 활약했지." },
+        { id: "s2q5", type: "ox", q: "가야는 철이 많이 나서 철기 문화가 발달했고, 가야금도 가야에서 시작됐어.", options: ["맞아요", "아니에요"], answer: 0, explain: "가야는 철의 나라! 튼튼한 철로 무기와 갑옷을 만들었고, 가야금도 여기서 태어났어." }
+      ]
+    },
+    {
+      id: "stage3",
+      num: 3,
+      title: "통일신라와 발해",
+      topics: "불국사 · 석굴암 · 장보고 청해진 · 대조영",
+      story: [
+        "신라는 백제와 고구려를 이겨 삼국을 통일했고, 통일신라 사람들은 불국사와 석굴암을 지었어.",
+        "장보고는 바다의 무역 기지인 청해진을 세워 중국·일본과 무역하고 해적을 물리쳤지.",
+        "고구려가 무너진 뒤 대조영이 발해를 세웠어. 발해는 고구려의 문화를 이어받은 나라였단다."
+      ],
+      questions: [
+        { id: "s3q1", type: "choice", q: "통일신라 때 지은 절로, 석가탑과 다보탑이 있는 곳은?", options: ["불국사", "석굴암", "황룡사", "청해진"], answer: 0, explain: "불국사에는 석가탑과 다보탑이 있어. 멋진 돌탑은 지금도 경주에서 볼 수 있지!" },
+        { id: "s3q2", type: "ox", q: "석굴암은 돌을 쌓아 만든 동굴 안에 커다란 부처님 돌조각을 모신 곳이야.", options: ["맞아요", "아니에요"], answer: 0, explain: "석굴암은 정교하게 만든 인공 동굴 안에 부처님상을 모신 곳이야. 불국사 바로 옆에 있단다." },
+        { id: "s3q3", type: "ox", q: "장보고는 청해진을 세워 바다 무역을 활발히 했어.", options: ["맞아요", "아니에요"], answer: 0, explain: "장보고는 청해진에서 중국·일본과 무역했고, 바다를 어지럽히던 해적도 물리쳤어." },
+        { id: "s3q4", type: "choice", q: "발해를 세운 사람은 누구일까?", options: ["왕건", "대조영", "주몽", "근초고왕"], answer: 1, explain: "고구려가 무너진 뒤 대조영이 고구려 사람들을 이끌고 발해를 세웠어." },
+        { id: "s3q5", type: "choice", q: "발해에 대한 설명으로 알맞은 것은?", options: ["신라의 수도 경주에 세웠다", "불국사를 지었다", "고구려를 이은 나라이다"], answer: 2, explain: "발해는 고구려의 문화를 이어받아 발전했어. 그래서 ‘고구려를 이은 나라’라고 불러." }
+      ]
+    },
+    {
+      id: "stage4",
+      num: 4,
+      title: "고려",
+      topics: "왕건 · 서희 강동 6주 · 강감찬 귀주대첩 · 고려청자 · 팔만대장경",
+      story: [
+        "왕건이 고려를 세우고 후삼국을 하나로 모았어. 고려는 500년 가까이 이어졌지.",
+        "서희는 외교 담판으로 강동 6주를 지켜 냈고, 강감찬은 귀주에서 거란을 크게 무찔렀어.",
+        "고려 사람들은 푸른빛 고려청자를 빚었고, 몽골의 침입을 막으려고 팔만대장경을 만들었단다."
+      ],
+      questions: [
+        { id: "s4q1", type: "choice", q: "고려를 세운 사람은 누구일까?", options: ["단군왕검", "대조영", "왕건", "강감찬"], answer: 2, explain: "왕건은 어지러운 후삼국을 하나로 모으고 고려를 세웠어." },
+        { id: "s4q2", type: "ox", q: "서희는 외교 담판으로 강동 6주를 고려의 땅으로 얻었어.", options: ["맞아요", "아니에요"], answer: 0, explain: "서희는 거란 장수와의 담판에서 뛰어난 말솜씨로 강동 6주를 지켜 냈어. 외교의 달인이지!" },
+        { id: "s4q3", type: "choice", q: "강감찬이 거란을 크게 무찌른 전투는?", options: ["황산벌 전투", "귀주대첩", "살수대첩", "한산도대첩"], answer: 1, explain: "강감찬은 귀주에서 거란군을 크게 물리쳤어. 노장 강감찬의 지혜가 빛난 멋진 승리였지!" },
+        { id: "s4q4", type: "choice", q: "고려청자에 대한 설명으로 알맞은 것은?", options: ["푸른빛이 나는 고려의 대표 그릇", "돌로 만든 무덤", "철로 만든 무기"], answer: 0, explain: "고려청자는 맑은 푸른빛이 나는 그릇이야. 중국 사람들도 감탄할 만큼 멋진 솜씨였어." },
+        { id: "s4q5", type: "ox", q: "팔만대장경은 몽골의 침입을 부처님의 힘으로 막으려고 고려 사람들이 만든 목판이야.", options: ["맞아요", "아니에요"], answer: 0, explain: "팔만대장경은 8만 장이 넘는 나무 목판에 부처님 말씀을 새긴 거야. 지금도 합천 해인사에 보관되어 있단다." }
+      ]
+    }
+  ];
+
+  var BALLOON_SVG =
+    '<svg viewBox="0 0 120 140" aria-hidden="true" focusable="false">' +
+      '<path d="M51 104 L48 113 M69 104 L72 113" stroke="#7A4A2B" stroke-width="2.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M60 3 C95 3 107 30 107 54 C107 79 78 95 71 104 L49 104 C42 95 13 79 13 54 C13 30 25 3 60 3 Z" fill="#D4271C"/>' +
+      '<path d="M60 3 C78 3 84 30 84 54 C84 76 72 94 66 104 L54 104 C48 94 36 76 36 54 C36 30 42 3 60 3 Z" fill="#FFE9C2"/>' +
+      '<rect x="49" y="100" width="22" height="6" rx="2.5" fill="#F2A000"/>' +
+      '<rect x="43" y="112" width="34" height="5" rx="2.5" fill="#A65C2E"/>' +
+      '<rect x="46" y="116" width="28" height="19" rx="4" fill="#8A4B24"/>' +
+      '<path d="M46 122 H74 M46 128 H74" stroke="#6E3A1A" stroke-width="1.5" opacity=".7"/>' +
+    '</svg>';
+
+  var O_SVG =
+    '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" stroke-width="6"/>' +
+    '</svg>';
+  var X_SVG =
+    '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M11 11 L37 37 M37 11 L11 37" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+    '</svg>';
+  var CHECK_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M5 12.5l4.5 4.5L19 7"/>' +
+    '</svg>';
+  var CROSS_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+      '<path d="M6 6l12 12M18 6L6 18"/>' +
+    '</svg>';
+
+  var app = document.getElementById("app");
+  var screen = "home";
+  var run = null;
+  var lastResult = null;
+
+  function stageById(id) {
+    for (var i = 0; i < STAGES.length; i++) {
+      if (STAGES[i].id === id) return STAGES[i];
+    }
+    return null;
+  }
+  function stageIndex(id) {
+    for (var i = 0; i < STAGES.length; i++) {
+      if (STAGES[i].id === id) return i;
+    }
+    return -1;
+  }
+  function questionById(st, qid) {
+    for (var i = 0; i < st.questions.length; i++) {
+      if (st.questions[i].id === qid) return st.questions[i];
+    }
+    return null;
+  }
+
+  /* 스테이지별로 localStorage 키를 나눠 저장한다.
+     hq.stage1.best / hq.stage1.cleared / hq.stage1.wrong / hq.stage1.stamp */
+  function KEY(sid, part) { return "hq." + sid + "." + part; }
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  function getArr(sid, part) {
+    var raw = store.get(KEY(sid, part));
+    if (!raw) return [];
+    try {
+      var val = JSON.parse(raw);
+      return Array.isArray(val) ? val : [];
+    } catch (e) { return []; }
+  }
+  function setArr(sid, part, arr) {
+    store.set(KEY(sid, part), JSON.stringify(arr));
+  }
+  function stageInfo(sid) {
+    var st = stageById(sid);
+    function valid(list) {
+      return list.filter(function (id) { return !!questionById(st, id); });
+    }
+    var cleared = valid(getArr(sid, "cleared"));
+    var wrong = valid(getArr(sid, "wrong"));
+    var bestRaw = store.get(KEY(sid, "best"));
+    var best = null;
+    if (bestRaw !== null) {
+      var n = parseInt(bestRaw, 10);
+      if (!isNaN(n)) best = n;
+    }
+    var stamp = store.get(KEY(sid, "stamp")) === "1";
+    return { cleared: cleared, wrong: wrong, best: best, stamp: stamp };
+  }
+
+  /* ---------- 동작 ---------- */
+  function goHome() {
+    run = null;
+    lastResult = null;
+    screen = "home";
+    render();
+    window.scrollTo(0, 0);
+  }
+  function startStage(sid) {
+    var st = stageById(sid);
+    if (!st) return;
+    run = {
+      stageId: sid,
+      mode: "full",
+      queue: st.questions.map(function (q) { return q.id; }),
+      idx: 0,
+      results: [],
+      answered: null,
+      gotStamp: false
+    };
+    lastResult = null;
+    screen = "story";
+    render();
+    window.scrollTo(0, 0);
+  }
+  function beginQuiz() {
+    if (!run) return;
+    screen = "quiz";
+    render();
+    window.scrollTo(0, 0);
+  }
+  function startReview(sid) {
+    var info = stageInfo(sid);
+    if (!info.wrong.length) return;
+    run = {
+      stageId: sid,
+      mode: "review",
+      queue: info.wrong.slice(),
+      idx: 0,
+      results: [],
+      answered: null,
+      gotStamp: false
+    };
+    lastResult = null;
+    screen = "quiz";
+    render();
+    window.scrollTo(0, 0);
+  }
+  function choose(optIdx) {
+    if (!run || run.answered) return;
+    var st = stageById(run.stageId);
+    var q = questionById(st, run.queue[run.idx]);
+    if (!q) return;
+    var correct = optIdx === q.answer;
+    run.answered = { chosen: optIdx, correct: correct };
+    run.results.push({ id: q.id, correct: correct });
+
+    var cleared = getArr(st.id, "cleared");
+    var wrong = getArr(st.id, "wrong");
+    if (correct) {
+      if (cleared.indexOf(q.id) === -1) {
+        cleared.push(q.id);
+        setArr(st.id, "cleared", cleared);
+      }
+      var wi = wrong.indexOf(q.id);
+      if (wi !== -1) {
+        wrong.splice(wi, 1);
+        setArr(st.id, "wrong", wrong);
+      }
+    } else {
+      if (wrong.indexOf(q.id) === -1) {
+        wrong.push(q.id);
+        setArr(st.id, "wrong", wrong);
+      }
+    }
+    var stampedNow = store.get(KEY(st.id, "stamp")) === "1";
+    if (!stampedNow && cleared.length === st.questions.length && wrong.length === 0) {
+      store.set(KEY(st.id, "stamp"), "1");
+      run.gotStamp = true;
+    }
+
+    render();
+    var fb = document.querySelector(".feedback");
+    if (fb && fb.scrollIntoView) {
+      requestAnimationFrame(function () {
+        fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+  }
+  function nextQuestion() {
+    if (!run) return;
+    if (run.idx + 1 < run.queue.length) {
+      run.idx += 1;
+      run.answered = null;
+      render();
+      window.scrollTo(0, 0);
+    } else {
+      finishRun();
+    }
+  }
+  function finishRun() {
+    var st = stageById(run.stageId);
+    var correctCount = 0;
+    for (var i = 0; i < run.results.length; i++) {
+      if (run.results[i].correct) correctCount += 1;
+    }
+    if (run.mode === "full") {
+      var prevRaw = store.get(KEY(st.id, "best"));
+      var prev = prevRaw === null ? -1 : parseInt(prevRaw, 10);
+      if (isNaN(prev) || correctCount > prev) {
+        store.set(KEY(st.id, "best"), String(correctCount));
+      }
+    }
+    var info = stageInfo(st.id);
+    lastResult = {
+      stageId: st.id,
+      mode: run.mode,
+      correct: correctCount,
+      total: run.queue.length,
+      wrong: info.wrong.slice(),
+      gotStamp: !!run.gotStamp,
+      stamp: info.stamp
+    };
+    run = null;
+    screen = "result";
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- 그리기 ---------- */
+  function optionState(ans, i, answer) {
+    if (!ans) return "";
+    if (i === answer) return "correct";
+    if (i === ans.chosen) return "wrong";
+    return "dim";
+  }
+  function markHTML(state, isChoice) {
+    if (!isChoice) return "";
+    if (state === "correct") return '<span class="mark correct-mark">' + CHECK_SVG + '</span>';
+    if (state === "wrong") return '<span class="mark wrong-mark">' + CROSS_SVG + '</span>';
+    return "";
+  }
+
+  function homeHTML() {
+    var stampCount = 0;
+    var tickets = STAGES.map(function (st) {
+      var info = stageInfo(st.id);
+      if (info.stamp) stampCount += 1;
+      var total = st.questions.length;
+      var clearedN = info.cleared.length;
+      var pct = Math.round((clearedN / total) * 100);
+      var stat;
+      if (clearedN === 0 && info.best === null) {
+        stat = total + "문제 · 아직 도전 전";
+      } else {
+        stat = clearedN + "/" + total + " 문제" + (info.best === null ? "" : " · 최고 " + info.best + "/" + total);
+      }
+      var stampHTML = info.stamp
+        ? '<span class="stamp stub-stamp" aria-hidden="true"><span class="stamp-top">한국사</span><span class="stamp-main">통과</span></span>'
+        : "";
+      return (
+        '<button type="button" class="ticket" data-action="open-stage" data-stage="' + st.id + '">' +
+          '<span class="stub"><span class="num">' + st.num + '</span>' + stampHTML + '</span>' +
+          '<span class="ticket-body">' +
+            '<span class="ticket-title">' + st.title + '</span>' +
+            '<span class="ticket-topics">' + st.topics + '</span>' +
+            '<span class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+            '<span class="ticket-foot">' +
+              '<span class="ticket-stat">' + stat + '</span>' +
+              '<span class="go">' + (info.stamp ? '또 도전' : '도전!') + '</span>' +
+            '</span>' +
+          '</span>' +
+        '</button>'
+      );
+    }).join("");
+
+    var slots = STAGES.map(function (st) {
+      var info = stageInfo(st.id);
+      if (info.stamp) {
+        return '<span class="slot filled" role="img" aria-label="' + st.num + '단계 도장 받음">통과</span>';
+      }
+      return '<span class="slot empty" aria-label="' + st.num + '단계 도장 자리 비어 있음">' + st.num + '</span>';
+    }).join("");
+
+    return (
+      '<div class="page home">' +
+        '<header class="hero">' +
+          '<div class="hero-balloon">' + BALLOON_SVG + '</div>' +
+          '<div class="hero-text">' +
+            '<h1>윌리엄 한국사 퀴즈</h1>' +
+            '<p>초5 사회 1단원 · 유적과 유물로 살펴본 옛사람들의 생활</p>' +
+          '</div>' +
+        '</header>' +
+        '<section class="passport" aria-label="도장 수첩">' +
+          '<div class="passport-title">도장 수첩<span class="passport-count">' + stampCount + ' / ' + STAGES.length + ' 개 모음</span></div>' +
+          '<div class="stamp-row">' + slots + '</div>' +
+        '</section>' +
+        '<div class="stage-grid">' + tickets + '</div>' +
+        '<p class="hint">문제를 다 맞히고 틀린 문제까지 다시 풀면 스테이지마다 빨간 도장이 쾅 찍혀!</p>' +
+      '</div>'
+    );
+  }
+
+  function storyHTML() {
+    var st = stageById(run.stageId);
+    var info = stageInfo(st.id);
+    var note = info.stamp
+      ? '<p class="story-note">이미 도장을 받은 스테이지야. 다시 풀어서 최고 점수에 도전해 봐!</p>'
+      : "";
+    var lines = st.story.map(function (line, i) {
+      return '<li><span class="story-num">' + (i + 1) + '</span><p>' + line + '</p></li>';
+    }).join("");
+    return (
+      '<div class="page quiz-page">' +
+        '<header class="quiz-top">' +
+          '<button type="button" class="back" data-action="go-home">← 목록</button>' +
+          '<div class="quiz-title">' + st.num + '. ' + st.title + '</div>' +
+        '</header>' +
+        '<main class="story-card">' +
+          '<div class="story-head">' + BALLOON_SVG + '<h2>출발 전, 핵심 이야기 3줄</h2></div>' +
+          '<ol class="story-list">' + lines + '</ol>' +
+          note +
+          '<button type="button" class="btn primary big" data-action="start-quiz">퀴즈 시작! · ' + st.questions.length + '문제</button>' +
+        '</main>' +
+      '</div>'
+    );
+  }
+
+  function quizHTML() {
+    var st = stageById(run.stageId);
+    var q = questionById(st, run.queue[run.idx]);
+    var total = run.queue.length;
+    var ans = run.answered;
+    var pips = run.queue.map(function (qid, i) {
+      var cls = "";
+      if (i < run.results.length) cls = run.results[i].correct ? "correct" : "wrong";
+      else if (i === run.idx) cls = "now";
+      return '<span class="pip ' + cls + '"></span>';
+    }).join("");
+
+    var isLast = run.idx === run.queue.length - 1;
+    var optsHTML;
+    if (q.type === "ox") {
+      optsHTML = '<div class="options ox">' + q.options.map(function (label, i) {
+        var state = optionState(ans, i, q.answer);
+        var icon = i === 0 ? O_SVG : X_SVG;
+        var aria = i === 0 ? "맞아요 (O)" : "아니에요 (X)";
+        return (
+          '<button type="button" class="option ox-opt ' + state + '" data-action="choose" data-idx="' + i + '"' +
+            (ans ? ' disabled' : '') + ' aria-label="' + aria + '">' +
+            icon + '<span>' + label + '</span>' + markHTML(state, false) +
+          '</button>'
+        );
+      }).join("") + '</div>';
+    } else {
+      optsHTML = '<div class="options">' + q.options.map(function (label, i) {
+        var state = optionState(ans, i, q.answer);
+        return (
+          '<button type="button" class="option ' + state + '" data-action="choose" data-idx="' + i + '"' +
+            (ans ? ' disabled' : '') + '>' +
+            '<span class="badge">' + (i + 1) + '</span>' +
+            '<span class="opt-text">' + label + '</span>' +
+            markHTML(state, true) +
+          '</button>'
+        );
+      }).join("") + '</div>';
+    }
+
+    var fb = "";
+    if (ans) {
+      var correctLabel = q.type === "ox"
+        ? (q.answer === 0 ? "O (맞아요)" : "X (아니에요)")
+        : q.options[q.answer];
+      var head = ans.correct
+        ? CHECK_SVG + '<span>정답이야!</span>'
+        : CROSS_SVG + '<span>아쉬워! 정답은 ‘' + correctLabel + '’</span>';
+      fb =
+        '<div class="feedback ' + (ans.correct ? "correct" : "wrong") + '" role="status">' +
+          '<p class="fb-head">' + head + '</p>' +
+          '<p class="fb-text">' + q.explain + '</p>' +
+          '<button type="button" class="btn primary" data-action="next">' + (isLast ? "결과 보기" : "다음 문제") + ' →</button>' +
+        '</div>';
+    }
+
+    var typeLabel = q.type === "ox" ? "O / X 퀴즈" : (q.options.length === 3 ? "3지 선다" : "4지 선다");
+
+    return (
+      '<div class="page quiz-page">' +
+        '<header class="quiz-top">' +
+          '<button type="button" class="back" data-action="go-home">← 목록</button>' +
+          '<div class="quiz-title">' + st.num + '. ' + st.title +
+            (run.mode === "review" ? ' <span class="mode-tag">오답 복습</span>' : '') +
+          '</div>' +
+          '<div class="quiz-counter">' + (run.idx + 1) + ' / ' + total + '</div>' +
+        '</header>' +
+        '<div class="pips" aria-hidden="true">' + pips + '</div>' +
+        '<main class="qcard">' +
+          '<p class="qtype">' + typeLabel + '</p>' +
+          '<h2 class="qtext">' + q.q + '</h2>' +
+          optsHTML +
+          fb +
+        '</main>' +
+      '</div>'
+    );
+  }
+
+  function resultHTML() {
+    var r = lastResult;
+    var st = stageById(r.stageId);
+    var idx = stageIndex(st.id);
+    var nextStage = STAGES[idx + 1] || null;
+    var info = stageInfo(st.id);
+    var isReview = r.mode === "review";
+
+    var msg;
+    if (isReview) {
+      msg = r.wrong.length === 0
+        ? "틀린 문제를 모두 해결했어! 진짜 실력이야!"
+        : "좋아, 하나씩 해결 중이야! 남은 문제도 다시 도전해 봐.";
+    } else {
+      var ratio = r.total ? r.correct / r.total : 0;
+      if (ratio === 1) msg = "완벽해! 넌 이미 역사 박사야!";
+      else if (ratio >= 0.8) msg = "정말 잘했어! 한 문제만 더 맞히면 완벽해!";
+      else if (ratio >= 0.6) msg = "좋아! 틀린 문제만 다시 풀면 완벽해져!";
+      else msg = "괜찮아! 틀린 문제만 다시 풀고 도장을 노려 보자!";
+    }
+
+    var stampBlock = "";
+    if (r.stamp) {
+      stampBlock =
+        '<div class="stamp stamp-big' + (r.gotStamp ? " land" : "") + '" role="img" aria-label="도장 받음">' +
+          '<span class="stamp-top">한국사 탐험</span>' +
+          '<span class="stamp-main">통과</span>' +
+        '</div>' +
+        '<p class="result-stamp-text">' + (r.gotStamp ? "짠! 빨간 도장이 쾅 찍혔어!" : "이 스테이지 도장을 이미 받았어!") + '</p>';
+    } else if (r.wrong.length > 0) {
+      stampBlock = '<p class="result-stamp-text off">틀린 문제를 다 맞히면 도장을 받을 수 있어!</p>';
+    }
+
+    var actions = "";
+    if (r.wrong.length > 0) {
+      actions +=
+        '<button type="button" class="btn gold" data-action="review" data-stage="' + st.id + '">틀린 문제만 다시 풀기 (' + r.wrong.length + '개)</button>';
+      if (nextStage) {
+        actions +=
+          '<button type="button" class="btn secondary" data-action="open-stage" data-stage="' + nextStage.id + '">다음 스테이지: ' + nextStage.title + ' →</button>';
+      }
+    } else if (nextStage) {
+      actions +=
+        '<button type="button" class="btn primary" data-action="open-stage" data-stage="' + nextStage.id + '">다음 스테이지: ' + nextStage.title + ' →</button>';
+    }
+    actions += '<button type="button" class="btn ghost" data-action="go-home">여행 목록으로</button>';
+
+    return (
+      '<div class="page quiz-page">' +
+        '<main class="result-card">' +
+          '<p class="result-kicker">' + (isReview ? "오답 복습 완료!" : "스테이지 도착!") + '</p>' +
+          '<h2 class="result-title">' + st.num + '. ' + st.title + '</h2>' +
+          '<div class="score"><span class="score-num">' + r.correct + '</span><span class="score-den">/ ' + r.total + '</span></div>' +
+          '<p class="score-label">' + (isReview ? "이번 복습에서 맞힌 문제" : "이번에 맞힌 문제") + '</p>' +
+          '<p class="result-msg">' + msg + '</p>' +
+          stampBlock +
+          '<div class="result-actions">' + actions + '</div>' +
+        '</main>' +
+      '</div>'
+    );
+  }
+
+  function render() {
+    if (screen === "home") app.innerHTML = homeHTML();
+    else if (screen === "story") app.innerHTML = storyHTML();
+    else if (screen === "quiz") app.innerHTML = quizHTML();
+    else if (screen === "result") app.innerHTML = resultHTML();
+  }
+
+  app.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-action]") : null;
+    if (!el) return;
+    var action = el.getAttribute("data-action");
+    if (action === "open-stage") startStage(el.getAttribute("data-stage"));
+    else if (action === "start-quiz") beginQuiz();
+    else if (action === "choose") choose(parseInt(el.getAttribute("data-idx"), 10));
+    else if (action === "next") nextQuestion();
+    else if (action === "review") startReview(el.getAttribute("data-stage"));
+    else if (action === "go-home") goHome();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
