@@ -453,14 +453,14 @@ button { font: inherit; }
   font-weight: 600;
   color: var(--ink);
 }
-.ask {
+.mission {
   margin: 0;
   background: var(--card-2);
   border-radius: 18px;
   padding: 12px 14px 13px;
 }
-.ask .label { margin-bottom: 5px; }
-.ask p {
+.mission .label { margin-bottom: 5px; }
+.mission p {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
@@ -501,17 +501,83 @@ button { font: inherit; }
   align-items: center;
   justify-content: center;
 }
-.tip {
+.obs { display: flex; flex-direction: column; gap: 8px; }
+.obs-q {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.52;
-  font-weight: 600;
-  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 800;
+  color: var(--ink);
+}
+.obs-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.obs-btn {
+  min-height: 46px;
+  padding: 9px 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease, background .15s ease, border-color .15s ease;
+}
+.obs-btn:active { transform: scale(.97); }
+.obs-btn[aria-pressed="true"] {
+  background: var(--plaque-bg);
+  border-color: var(--plaque-bg);
+  color: var(--plaque-ink);
+}
+.obs-btn[aria-pressed="true"].ok {
   background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+.obs-btn[aria-pressed="true"].retry {
+  background: var(--seal-soft);
+  border-color: var(--seal);
+  color: var(--seal);
+}
+.reaction {
+  margin: 0;
   border-radius: 13px;
   padding: 9px 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--card-2);
 }
-.tip b { color: var(--green); }
+.reaction.ok { color: var(--green); background: var(--green-soft); }
+.reaction.retry { color: var(--seal); background: var(--seal-soft); }
+.memo { display: block; }
+.memo .label { margin-bottom: 6px; }
+.memo-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card-2);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.memo-input::placeholder { color: var(--muted); opacity: 1; }
+.memo-input:focus { border-color: var(--brass-bright); }
 
 /* ---------- 도장 ---------- */
 .seal {
@@ -631,7 +697,7 @@ button { font: inherit; }
 .stop.bonus-card .case { width: 84px; height: 84px; padding: 7px; }
 .stop.bonus-card .name { font-size: clamp(20px, 5.4vw, 23px); }
 
-/* ---------- 관람 팁 ---------- */
+/* ---------- 탐험 안내 ---------- */
 .tips {
   background: var(--card-2);
   border-radius: 22px;
@@ -865,122 +931,193 @@ button { font: inherit; }
     {
       id: "stop1",
       key: "nmk.stop1",
+      obsKey: "nmk.obs1",
+      noteKey: "nmk.note1",
       room: "101",
       hall: "구석기실",
       name: "주먹도끼",
       ill: ILL.handaxe,
-      where: "1층 입구로 들어와 오른쪽 첫 전시실, 구석기실 한가운데. 끝이 뾰족한 타원형 돌도끼를 찾아요.",
-      ask: "이 돌, 어디가 날카로워 보여? 손에 쏙 들어오게 생겼지? 이걸로 무엇을 했을까?",
+      mission: "101호 구석기실에서 주먹도끼를 찾아라!",
+      where: "1층 입구로 들어와 오른쪽 첫 전시실, 101호 구석기실 한가운데. 끝이 뾰족한 타원형 돌도끼를 찾아라.",
       story: [
-        "한국사 퀴즈 1단계에서 본 구석기 사람들처럼, 먹을거리를 찾아 옮겨 다니며 손에 쥐고 썼어. 사냥한 짐승을 자르고 가죽을 다루는 데 두루 썼단다.",
-        "1978년 연천 전곡리에서 이 주먹도끼가 발견되면서 ‘동아시아에는 주먹도끼가 없다’던 옛 학설이 뒤집혔어."
+        "한국사 퀴즈 1단계에서 본 구석기 사람들처럼, 먹을거리를 찾아 옮겨 다니며 이 돌을 손에 쥐고 썼어. 사냥한 짐승을 자르고 가죽을 다루는 데 두루 썼지.",
+        "1978년 연천 전곡리에서 이 주먹도끼가 발견되면서 ‘동아시아에는 주먹도끼가 없다’던 옛 생각이 뒤집혔어."
       ],
-      tip: ""
+      obs: {
+        q: "주먹도끼는 어떤 모양일까?",
+        options: [
+          { t: "양쪽이 뾰족한 타원형", ok: true, r: "맞아! 양쪽에 날이 선 타원형 돌도끼야." },
+          { t: "네모난 벽돌 모양", ok: false, r: "다시 봐! 네모가 아니라 양쪽이 뾰족한 타원형이야." },
+          { t: "동그란 공 모양", ok: false, r: "다시 봐! 공이 아니라 양쪽이 뾰족한 타원형이야." }
+        ]
+      }
     },
     {
       id: "stop2",
       key: "nmk.stop2",
+      obsKey: "nmk.obs2",
+      noteKey: "nmk.note2",
       room: "102",
       hall: "신석기실",
       name: "빗살무늬 토기",
       ill: ILL.pottery,
-      where: "101호 바로 옆 신석기실. 바닥이 V자처럼 뾰족하고 빗살 무늬가 새겨진 토기를 찾아요. 움집 모형도 함께 있어요.",
-      ask: "이 그릇, 바닥이 왜 이렇게 뾰족할까? 바닥에 그냥 세우면 넘어지겠지? 어디에 꽂아 두고 썼을까?",
+      mission: "102호 신석기실에서 빗살무늬 토기를 찾아라!",
+      where: "101호 바로 옆 102호 신석기실. 바닥이 V자처럼 뾰족하고 빗살 무늬가 새겨진 토기를 찾아라. 움집 모형도 함께 있어.",
       story: [
         "바닥이 뾰족한 건 강가의 모래나 무른 흙에 푹 꽂아 흔들리지 않게 쓰려고 만든 거야. 한곳에 정착해 농사를 지은 신석기 사람들의 생활을 보여 주지.",
-        "빗으로 긁은 듯한 무늬는 그릇을 더 단단하게 했고, 곡식을 저장하고 음식을 끓이는 데 썼단다."
+        "빗으로 긁은 듯한 무늬는 그릇을 더 단단하게 했어. 곡식을 저장하고 음식을 끓이는 데도 썼어."
       ],
-      tip: "근처에 어린이 배움 공간이 있어요. 손으로 만져 보고 영상으로 살펴볼 수 있으니 윌리엄이 지루해하면 들러 보세요."
+      obs: {
+        q: "빗살무늬 토기의 바닥 모양은?",
+        options: [
+          { t: "뾰족해요", ok: true, r: "맞아! V자처럼 뾰족해서 모래에 꽂아 두고 썼어." },
+          { t: "평평해요", ok: false, r: "아니야, 바닥이 뾰족해. 모래나 무른 흙에 꽂아 두고 썼어." }
+        ]
+      }
     },
     {
       id: "stop3",
       key: "nmk.stop3",
+      obsKey: "nmk.obs3",
+      noteKey: "nmk.note3",
       room: "103~104",
       hall: "청동기·고조선실",
       name: "농경문 청동기와 비파형 동검",
       ill: ILL.sword,
-      where: "102호 다음 103호 청동기실과 104호 고조선실. 밭갈이하는 사람 무늬가 있는 청동기와, 악기 ‘비파’처럼 생긴 칼을 찾아요.",
-      ask: "이 칼, 어디서 많이 본 모양이지? 악기 비파를 닮았대. 누가 이런 칼을 가질 수 있었을까?",
+      mission: "103~104호 청동기·고조선실에서 농경문 청동기와 비파형 동검을 찾아라!",
+      where: "102호 다음 103호 청동기실과 104호 고조선실. 밭갈이하는 사람 무늬가 있는 청동기와, 악기 ‘비파’처럼 생긴 칼을 찾아라.",
       story: [
-        "비파형 동검은 지배층만 가질 수 있던 힘의 상징이야. 큰 고인돌을 만들 만큼 힘 있는 사람들이 나타나 계급이 생겼다는 뜻이지. (퀴즈 1단계 청동기 계급!)",
-        "농경문 청동기에는 밭을 갈고 수확하는 사람들이 새겨져 있어, 벼농사가 시작된 청동기 시대의 생활을 그대로 보여 준단다."
+        "비파형 동검은 지배층만 가질 수 있던 힘의 상징이야. 큰 고인돌을 만들 만큼 힘 있는 사람들이 나타나 계급이 생겼다는 뜻이지. (한국사 퀴즈 1단계 청동기 계급!)",
+        "농경문 청동기에는 밭을 갈고 수확하는 사람들이 새겨져 있어. 벼농사가 시작된 청동기 시대의 생활을 그대로 보여 줘."
       ],
-      tip: ""
+      obs: {
+        q: "비파형 동검은 무엇을 닮았을까?",
+        options: [
+          { t: "악기 비파", ok: true, r: "맞아! 윗부분이 넓고 잘록한 모양이 악기 비파를 닮았어." },
+          { t: "부채", ok: false, r: "다시 봐! 부채가 아니라 악기 ‘비파’를 닮았어." },
+          { t: "숟가락", ok: false, r: "다시 봐! 숟가락이 아니라 악기 ‘비파’를 닮았어." }
+        ]
+      }
     },
     {
       id: "stop4",
       key: "nmk.stop4",
+      obsKey: "nmk.obs4",
+      noteKey: "nmk.note4",
       room: "105",
       hall: "고구려실",
       name: "호우명 청동합과 디지털 광개토대왕릉비",
       ill: ILL.hou,
-      where: "103~104호를 지나 105호 고구려실. 2025년에 1.7배로 넓어진 전시실에서 뚜껑 달린 청동 그릇과 디지털로 재현한 광개토대왕릉비를 찾아요.",
-      ask: "경주 신라 무덤에서 나온 이 그릇 바닥에 ‘광개토대왕’ 이름이 적혀 있어. 고구려 그릇이 왜 신라 무덤에 묻혔을까?",
+      mission: "105호 고구려실에서 호우명 청동합과 디지털 광개토대왕릉비를 찾아라!",
+      where: "103~104호를 지나 105호 고구려실. 넓어진 전시실에서 뚜껑 달린 청동 그릇과 디지털로 재현한 광개토대왕릉비를 찾아라. 광개토대왕릉비 화면도 한번 눌러 봐.",
       story: [
-        "그릇 바닥에 ‘을묘년(415년), 광개토대왕을 기리며 만든 호우’라는 글자가 새겨져 있어. 왕이 돌아가신 뒤 추모 행사에 갔던 신라 사신이 받아 온 그릇으로 보여.",
-        "퀴즈 2단계에서 외운 대로 광개토대왕은 만주와 한반도 북쪽으로 영토를 크게 넓힌 왕이야. 신라가 왜의 공격을 받았을 때 5만 대군을 보내 도와주기도 했단다."
+        "그릇 바닥에 ‘을묘년(415년), 광개토대왕을 기리며 만든 호우’라는 글자가 새겨져 있어. 경주 신라 무덤에서 나온 고구려 그릇이지.",
+        "왕이 돌아가신 뒤 추모 행사에 갔던 신라 사신이 받아 온 그릇으로 보여. 한국사 퀴즈 2단계에서 본 대로 광개토대왕은 영토를 크게 넓히고, 신라가 왜의 공격을 받았을 때 5만 대군을 보내 도와주기도 했어."
       ],
-      tip: "디지털로 재현한 광개토대왕릉비 화면은 꼭 한번 눌러 보세요."
+      obs: {
+        q: "호우명 청동합 바닥에 새겨진 왕의 이름은?",
+        options: [
+          { t: "광개토대왕", ok: true, r: "맞아! 415년 광개토대왕을 기리며 만들었다는 글이 새겨져 있어." },
+          { t: "근초고왕", ok: false, r: "다시 찾아봐! 바닥에 ‘광개토대왕’ 이름이 새겨져 있어." },
+          { t: "장보고", ok: false, r: "다시 찾아봐! 바닥에 ‘광개토대왕’ 이름이 새겨져 있어." }
+        ]
+      }
     },
     {
       id: "stop5",
       key: "nmk.stop5",
+      obsKey: "nmk.obs5",
+      noteKey: "nmk.note5",
       room: "107",
       hall: "가야실",
       name: "투구와 판갑옷",
       ill: ILL.armor,
-      where: "105호 고구려실과 106호 백제실을 지나 107호 가야실. 전시실 가운데 독립 진열장에 있는 쇠로 만든 갑옷과 투구를 찾아요.",
-      ask: "이 갑옷, 쇠판을 하나하나 이어 붙였어. 가야 사람들은 왜 이렇게 많은 쇠로 갑옷을 만들었을까?",
+      mission: "107호 가야실에서 투구와 판갑옷을 찾아라!",
+      where: "105호 고구려실과 106호 백제실을 지나 107호 가야실. 전시실 가운데 독립 진열장에 있는 쇠로 만든 갑옷과 투구를 찾아라.",
       story: [
-        "가야는 낙동강 하류에서 질 좋은 철이 많이 나 ‘철의 나라’라고 불렸어. 덩이쇠를 화폐처럼 써서 중국·일본과 교역했지. (퀴즈 2단계 가야!)",
-        "판갑옷과 투구는 가야 장수가 입던 갑옷으로, 가야의 뛰어난 철 다루는 기술을 보여 준단다."
+        "가야는 낙동강 하류에서 질 좋은 철이 많이 나 ‘철의 나라’라고 불렸어. 덩이쇠를 화폐처럼 써서 중국·일본과 교역했지. (한국사 퀴즈 2단계 가야!)",
+        "판갑옷과 투구는 가야 장수가 입던 갑옷이야. 가야의 뛰어난 철 다루는 기술을 그대로 보여 주지."
       ],
-      tip: ""
+      obs: {
+        q: "판갑옷은 무엇을 하나하나 이어 붙였을까?",
+        options: [
+          { t: "쇠판", ok: true, r: "맞아! 작은 쇠판을 하나하나 이어 붙인 갑옷이야." },
+          { t: "나무판", ok: false, r: "아니야, 나무가 아니라 쇠판을 이어 붙였어." },
+          { t: "종이", ok: false, r: "아니야, 종이가 아니라 쇠판을 이어 붙였어." }
+        ]
+      }
     },
     {
       id: "stop6",
       key: "nmk.stop6",
+      obsKey: "nmk.obs6",
+      noteKey: "nmk.note6",
       room: "108~110",
       hall: "신라실",
       name: "금관과 금허리띠",
       ill: ILL.crown,
-      where: "107호 가야실을 지나 108~110호 신라실. 불빛이 환하게 비치는 진열장 속 금관과 금허리띠를 찾아요.",
-      ask: "금관 위에 뾰족뾰족 나뭇가지 같은 것과 사슴뿔 같은 것이 보여? 몇 개인지 같이 세어 볼까?",
+      mission: "108~110호 신라실에서 금관과 금허리띠를 찾아라!",
+      where: "107호 가야실을 지나 108~110호 신라실. 불빛이 환하게 비치는 진열장 속 금관과 금허리띠를 찾아라. 금관 위의 나뭇가지와 사슴뿔 장식, 매달린 옥도 자세히 봐.",
       story: [
-        "금관에는 나뭇가지 모양과 사슴뿔 모양 장식, 작은 금판(영락)이 달려 있어. 하늘과 땅을 이어 주는 신성한 힘을 상징했단다.",
+        "금관에는 나뭇가지 모양과 사슴뿔 모양 장식, 작은 금판(영락)이 달려 있어. 하늘과 땅을 이어 주는 신성한 힘을 상징했어.",
         "금관과 금허리띠는 신라 왕과 왕비만 가질 수 있었어. 경주의 큰 무덤에서 나온 반짝이는 보물이지."
       ],
-      tip: ""
+      obs: {
+        q: "금관에 매달린 초록빛 옥 모양은?",
+        options: [
+          { t: "콤마처럼 꼬부라진 모양", ok: true, r: "맞아! 곱은옥이라고 부르는 콤마 모양 옥이 매달려 있어." },
+          { t: "동그란 공 모양", ok: false, r: "다시 봐! 동그란 공이 아니라 콤마처럼 꼬부라진 곱은옥이야." },
+          { t: "네모난 막대 모양", ok: false, r: "다시 봐! 네모 막대가 아니라 콤마처럼 꼬부라진 곱은옥이야." }
+        ]
+      }
     },
     {
       id: "stop7",
       key: "nmk.stop7",
+      obsKey: "nmk.obs7",
+      noteKey: "nmk.note7",
       room: "111~112",
       hall: "통일신라·발해실",
       name: "뼈단지와 발해 유물",
       ill: ILL.boneJar,
-      where: "109호 신라실 다음 111호 통일신라실과 112호 발해실. 111호에서 꽃잎처럼 각이 진 돌상자와 초록빛 뼈단지를 찾고, 112호에서 발해 유물을 봐요.",
-      ask: "이 단지 안에 왜 사람 뼈를 담았을까? 통일신라 사람들은 돌아가신 뒤를 어떻게 생각했을까?",
+      mission: "111~112호 통일신라·발해실에서 뼈단지와 발해 유물을 찾아라!",
+      where: "109호 신라실 다음 111호 통일신라실과 112호 발해실. 111호에서 꽃잎처럼 각이 진 돌상자와 초록빛 뼈단지를 찾고, 이어서 112호 발해 유물도 보아라.",
       story: [
-        "뼈단지는 불교가 퍼진 통일신라에서, 시신을 화장한 뒤 남은 뼈를 담아 묻던 항아리야. 꽃잎처럼 각이 진 돌상자 안에 초록빛 뼈단지가 쏙 들어가 있지.",
-        "이 돌상자와 뼈단지는 국보야. 112호 발해실에는 고구려를 이어받은 발해의 온돌·수막새·벽돌이 있어. 퀴즈 3단계에서 본 대로 고구려 문화를 이어받았지!"
+        "뼈단지는 불교가 퍼진 통일신라에서, 시신을 화장한 뒤 남은 뼈를 담아 묻던 항아리야. 꽃잎처럼 각이 진 돌상자 안에 초록빛 뼈단지가 쏙 들어 있지.",
+        "이 돌상자와 뼈단지는 국보야. 112호 발해실에는 고구려를 이어받은 발해의 온돌·수막새·벽돌이 있어. 한국사 퀴즈 3단계에서 본 대로 고구려 문화를 이어받았지!"
       ],
-      tip: ""
+      obs: {
+        q: "초록빛 뼈단지는 어디에 들어 있을까?",
+        options: [
+          { t: "꽃잎처럼 각이 진 돌상자", ok: true, r: "맞아! 꽃잎처럼 각이 진 돌상자 안에 초록빛 뼈단지가 쏙 들어 있어." },
+          { t: "나무 상자", ok: false, r: "다시 봐! 나무 상자가 아니라 꽃잎처럼 각이 진 돌상자야." },
+          { t: "유리병", ok: false, r: "다시 봐! 유리병이 아니라 꽃잎처럼 각이 진 돌상자야." }
+        ]
+      }
     },
     {
       id: "stop8",
       key: "nmk.stop8",
+      obsKey: "nmk.obs8",
+      noteKey: "nmk.note8",
       room: "역사의 길",
       hall: "→ 113 고려실",
       name: "경천사 십층석탑",
       ill: pagodaSVG(),
-      where: "111~112호를 지나 1층 중앙 복도 ‘역사의 길’ 끝. 천장 가까이 솟은 13.5m 대리석 탑을 올려다보세요. 113호 고려실 입구예요.",
-      ask: "이 탑, 돌로 만든 것 같아? 위에서부터 몇 층인지 같이 세어 볼까? 1, 2, 3…",
+      mission: "‘역사의 길’에서 경천사 십층석탑을 찾아라!",
+      where: "111~112호를 지나 1층 중앙 복도 ‘역사의 길’ 끝. 천장 가까이 솟은 13.5m 대리석 탑을 올려다보아라. 113호 고려실 입구야.",
       story: [
-        "경천사 십층석탑은 고려 후기인 1348년에 대리석으로 만든 10층 탑이야. 높이가 13.5m나 된단다.",
+        "경천사 십층석탑은 고려 후기인 1348년에 대리석으로 만든 10층 탑이야. 높이가 13.5m나 돼.",
         "일제강점기에 일본으로 강제로 옮겨졌다가 1960년에 돌아왔어. 지금은 1층 ‘역사의 길’ 한가운데에 서 있어."
       ],
-      tip: "탑을 다 본 뒤 113호 고려실로 이어서 들어가도 좋아요."
+      obs: {
+        q: "경천사 십층석탑은 몇 층일까?",
+        options: [
+          { t: "10층", ok: true, r: "맞아! 10층 대리석 탑이야. 높이는 13.5m!" },
+          { t: "5층", ok: false, r: "다시 세어 봐! 10층이야." },
+          { t: "13층", ok: false, r: "13은 높이(13.5m)야! 층은 10층이지." }
+        ]
+      }
     }
   ];
 
@@ -988,30 +1125,50 @@ button { font: inherit; }
     {
       id: "bonus1",
       key: "nmk.bonus1",
+      obsKey: "nmk.obs9",
+      noteKey: "nmk.note9",
       room: "119",
       hall: "조선실",
       name: "대동여지도 목판",
       ill: ILL.woodblock,
-      where: "1층 중·근세관 117~119호 조선실 안쪽. 산줄기와 강이 새겨진 나무판을 찾아요.",
-      ask: "이 나무판으로 무엇을 찍었을까? 산이랑 강이 보여?",
+      mission: "119호 조선실에서 대동여지도 목판을 찾아라!",
+      where: "1층 중·근세관 117~119호 조선실 안쪽. 산줄기와 강이 새겨진 나무판을 찾아라.",
       story: [
-        "김정호가 만든 대동여지도를 1861년에 나무판에 새겨 찍어 낸 거야.",
-        "산줄기와 강을 이어 그린 우리나라 지도로, 판을 이어 붙이면 한반도 전체가 된단다."
-      ]
+        "김정호가 만든 대동여지도를 1861년에 나무판에 새겨 찍어 냈어.",
+        "산줄기와 강을 이어 그린 우리나라 지도야. 판을 이어 붙이면 한반도 전체가 돼."
+      ],
+      obs: {
+        q: "대동여지도 목판에 새겨진 것은?",
+        options: [
+          { t: "산줄기와 강", ok: true, r: "맞아! 산줄기와 강을 이어 그린 우리나라 지도야." },
+          { t: "사람 얼굴", ok: false, r: "다시 봐! 산줄기와 강이 새겨져 있어." },
+          { t: "글자만", ok: false, r: "다시 봐! 글자만이 아니라 산줄기와 강이 새겨져 있어." }
+        ]
+      }
     },
     {
       id: "bonus2",
       key: "nmk.bonus2",
+      obsKey: "nmk.obs10",
+      noteKey: "nmk.note10",
       room: "118",
       hall: "조선실",
       name: "휴대용 앙부일구",
       ill: ILL.sundial,
-      where: "117~119호 조선실에서 작은 놋그릇처럼 생긴 해시계를 찾아요.",
-      ask: "이 오목한 그릇에 바늘이 그림자를 만들면, 지금이 몇 시인지 알 수 있을까?",
+      mission: "118호 조선실에서 휴대용 앙부일구를 찾아라!",
+      where: "117~119호 조선실에서 작은 놋그릇처럼 생긴 해시계를 찾아라.",
       story: [
         "앙부일구는 오목한 반구 안에 시각 눈금을 새긴 해시계야. 해가 움직이면 바늘 그림자가 눈금을 따라 움직여.",
-        "이건 작아서 들고 다니며 시간을 본 휴대용이란다. 조선 사람들의 똑똑한 발명이지."
-      ]
+        "이건 작아서 들고 다니며 시간을 본 휴대용이야. 조선 사람들의 똑똑한 발명이지."
+      ],
+      obs: {
+        q: "앙부일구는 무엇으로 시간을 알까?",
+        options: [
+          { t: "해가 만든 바늘 그림자", ok: true, r: "맞아! 해가 움직이면 바늘 그림자가 눈금을 따라 움직여." },
+          { t: "물의 높이", ok: false, r: "다시 봐! 물이 아니라 해가 만든 바늘 그림자로 시간을 알았어." },
+          { t: "바람의 세기", ok: false, r: "다시 봐! 바람이 아니라 해가 만든 바늘 그림자로 시간을 알았어." }
+        ]
+      }
     }
   ];
 
@@ -1020,15 +1177,24 @@ button { font: inherit; }
   var bonusOpen = false;
   var justStamped = null;
 
-  /* ---------- 저장: 항목마다 키를 따로 써요 (nmk.stop1 ~ nmk.stop8, nmk.bonus1 ~ 2) ---------- */
+  /* ---------- 저장: 항목마다 키를 따로 써요 ----------
+     도장: nmk.stop1 ~ nmk.stop8, nmk.bonus1 ~ nmk.bonus2 (기존 키 유지)
+     관찰 선택: nmk.obs1 ~ nmk.obs8 (스톱), nmk.obs9 ~ nmk.obs10 (보너스)
+     한 줄 탐험 메모: nmk.note1 ~ nmk.note8 (스톱), nmk.note9 ~ nmk.note10 (보너스) */
+  function readVal(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function writeVal(key, val) {
+    try {
+      if (val === null || val === "") localStorage.removeItem(key);
+      else localStorage.setItem(key, val);
+    } catch (e) {}
+  }
   function isFound(key) {
-    try { return localStorage.getItem(key) === "1"; } catch (e) { return false; }
+    return readVal(key) === "1";
   }
   function setFound(key, on) {
-    try {
-      if (on) localStorage.setItem(key, "1");
-      else localStorage.removeItem(key);
-    } catch (e) {}
+    writeVal(key, on ? "1" : "");
   }
   function foundCount() {
     var n = 0;
@@ -1038,7 +1204,12 @@ button { font: inherit; }
 
   /* ---------- HTML 조각 ---------- */
   function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function topbarHTML() {
@@ -1056,7 +1227,7 @@ button { font: inherit; }
         '<div class="hero-mark" aria-hidden="true">' + FACADE_SVG + '</div>' +
         '<div class="hero-text">' +
           '<h1>국립중앙박물관 1층 보물찾기</h1>' +
-          '<p>윌리엄과 함께 걷는 60분 · 보물 8곳</p>' +
+          '<p>서진의 1층 보물 탐험 수첩 · 보물 8곳</p>' +
         '</div>' +
       '</header>'
     );
@@ -1070,29 +1241,65 @@ button { font: inherit; }
     }).join("");
     var msg;
     if (allDone) {
-      msg = "8곳을 모두 찾았어! 윌리엄은 오늘의 보물 탐험가야.";
+      msg = "8곳을 모두 찾았다! 서진아, 최고의 보물 탐험가야! 시간이 남으면 보너스 2곳에도 도전해 봐.";
     } else if (n === 0) {
-      msg = "입구로 들어와 오른쪽, 101호 구석기실부터 시작해요.";
+      msg = "1층 입구 오른쪽, 101호 구석기실에서 첫 보물을 찾아라!";
     } else {
       var next = null;
       for (var i = 0; i < STOPS.length; i++) {
         if (!isFound(STOPS[i].key)) { next = STOPS[i]; break; }
       }
-      var nextRoom = /^\d+$/.test(next.room) ? next.room + "호" : next.room;
-      msg = "다음 보물은 " + nextRoom + " " + next.name + "! 천천히 걸어가요.";
+      msg = "다음 미션: " + next.mission;
     }
     var actionBtn = allDone
       ? '<button type="button" class="next-btn" data-act="bonus-jump">보너스 보기 →</button>'
       : '<button type="button" class="next-btn" data-act="next">다음 보물 →</button>';
     return (
-      '<section class="panel" aria-label="관람 진행도">' +
+      '<section class="panel" aria-label="탐험 진행도">' +
         '<div class="panel-row">' +
           '<p class="count"><span class="count-num">' + n + '</span><span class="count-den">/ ' + TOTAL + ' 찾음</span></p>' +
           actionBtn +
         '</div>' +
         '<ol class="route" aria-label="찾은 보물 ' + n + '곳 / ' + TOTAL + '곳">' + dots + '</ol>' +
-        '<p class="panel-msg' + (allDone ? ' done' : '') + '">' + msg + '</p>' +
+        '<p class="panel-msg' + (allDone ? ' done' : '') + '">' + esc(msg) + '</p>' +
       '</section>'
+    );
+  }
+
+  function obsHTML(st) {
+    var chosen = readVal(st.obsKey);
+    var chosenIdx = -1;
+    if (chosen !== null && /^\d+$/.test(chosen)) chosenIdx = parseInt(chosen, 10);
+    var picked = (chosenIdx >= 0 && chosenIdx < st.obs.options.length) ? st.obs.options[chosenIdx] : null;
+    var qid = "obsq-" + st.id;
+    var btns = st.obs.options.map(function (op, i) {
+      var on = i === chosenIdx;
+      var cls = "obs-btn" + (on ? (op.ok ? " ok" : " retry") : "");
+      return '<button type="button" class="' + cls + '" data-act="obs" data-id="' + st.id +
+             '" data-opt="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(op.t) + '</button>';
+    }).join("");
+    var reactHTML = picked
+      ? '<p class="reaction ' + (picked.ok ? 'ok' : 'retry') + '" role="status">' + esc(picked.r) + '</p>'
+      : "";
+    return (
+      '<div class="obs">' +
+        '<span class="label" id="' + qid + '">관찰 포인트</span>' +
+        '<p class="obs-q">' + esc(st.obs.q) + '</p>' +
+        '<div class="obs-opts" role="group" aria-labelledby="' + qid + '">' + btns + '</div>' +
+        reactHTML +
+      '</div>'
+    );
+  }
+
+  function memoHTML(st) {
+    var saved = readVal(st.noteKey);
+    if (saved === null) saved = "";
+    return (
+      '<label class="memo" for="note-' + st.id + '">' +
+        '<span class="label">한 줄 탐험 메모</span>' +
+        '<input type="text" class="memo-input" id="note-' + st.id + '" data-note="' + st.id +
+        '" maxlength="100" autocomplete="off" placeholder="직접 본 느낌을 한 줄 적어 봐!" value="' + esc(saved) + '">' +
+      '</label>'
     );
   }
 
@@ -1107,7 +1314,6 @@ button { font: inherit; }
     var storyItems = st.story.map(function (line, i) {
       return '<li><span class="num" aria-hidden="true">' + (i + 1) + '</span><p style="margin:0">' + esc(line) + '</p></li>';
     }).join("");
-    var tipHTML = st.tip ? '<p class="tip"><b>팁</b> · ' + esc(st.tip) + '</p>' : "";
     var btnHTML = found
       ? '<button type="button" class="stamp-btn done" data-act="toggle" data-id="' + st.id + '" aria-pressed="true">' + CHECK_ICON + '<span>찾았어요 · 다시 누르면 취소</span></button>'
       : '<button type="button" class="stamp-btn" data-act="toggle" data-id="' + st.id + '" aria-pressed="false">' + STAMP_ICON + '<span>찾았다! 도장 찍기</span></button>';
@@ -1120,10 +1326,11 @@ button { font: inherit; }
           '</div>' +
           '<div class="case">' + st.ill + sealHTML + '</div>' +
         '</div>' +
+        '<div class="mission"><span class="label">미션</span><p>' + esc(st.mission) + '</p></div>' +
         '<div class="where"><span class="label">어디서 찾나요?</span><p>' + esc(st.where) + '</p></div>' +
-        '<blockquote class="ask"><span class="label">윌리엄에게 물어볼 말</span><p>“' + esc(st.ask) + '”</p></blockquote>' +
         '<div class="story"><span class="label">딱 2줄 이야기</span><ol>' + storyItems + '</ol></div>' +
-        tipHTML +
+        obsHTML(st) +
+        memoHTML(st) +
         btnHTML +
       '</article>'
     );
@@ -1139,10 +1346,10 @@ button { font: inherit; }
     for (var i = 0; i < BONUS.length; i++) if (isFound(BONUS[i].key)) foundN += 1;
     var cards = BONUS.map(function (st, i) { return stopCardHTML(st, i, true); }).join("");
     return (
-      '<section class="bonus" aria-label="보너스 보물">' +
+      '<section class="bonus" aria-label="보너스 미션">' +
         '<button type="button" class="bonus-toggle" data-act="bonus" aria-expanded="' + (bonusOpen ? 'true' : 'false') + '" aria-controls="bonus-body">' +
           '<span class="t">' +
-            '<span class="bonus-title">시간이 남으면 보너스 2곳' + (foundN ? ' · ' + foundN + '/2 찾음' : '') + '</span>' +
+            '<span class="bonus-title">보너스 미션 2곳' + (foundN ? ' · ' + foundN + '/2 찾음' : '') + '</span>' +
             '<span class="bonus-sub">조선실 대동여지도 목판 · 휴대용 앙부일구</span>' +
           '</span>' +
           '<span class="chev" aria-hidden="true">' + CHEV_ICON + '</span>' +
@@ -1154,21 +1361,33 @@ button { font: inherit; }
 
   function tipsHTML() {
     return (
-      '<section class="tips" aria-label="관람 기본 팁">' +
-        '<h2>관람 기본 팁</h2>' +
+      '<section class="tips" aria-label="탐험 안내">' +
+        '<h2>탐험 전에 알아 둘 것</h2>' +
         '<ul>' +
-          '<li><b>상설전시는 무료</b>, 예약 없이 바로 입장할 수 있어요. 특별전만 유료예요.</li>' +
+          '<li><b>상설전시는 무료</b>야. 예약 없이 바로 입장할 수 있고, 특별전만 돈을 내.</li>' +
           '<li><b>관람시간</b> · 월·화·목·금·일 09:30–17:30 (입장 마감 17:00) / 수·토 09:30–21:00 (입장 마감 20:30)</li>' +
-          '<li><b>쉬는 날</b> · 1월 1일, 설날·추석, 3·6·9·12월 첫째 월요일은 상설전시관이 쉬어요.</li>' +
-          '<li><b>2·3층 일부 휴실</b> · 2026.7.6.~2027.3.18. 불교조각실(301)·금속공예실(302)·불교회화실(203)·목칠공예실(204), 서화실 202-3·4호는 2027.2.21.까지 공사로 쉬어요. 1층 선사·고대관과 고려·조선·대한제국실은 정상 운영돼요.</li>' +
-          '<li><b>동선</b> · 입구(으뜸홀) → 오른쪽 선사고대관 101호부터 → 105호 → 107호 → 108~110호 → 111~112호 → ‘역사의 길’ 경천사 십층석탑 순서예요.</li>' +
+          '<li><b>쉬는 날</b> · 1월 1일, 설날·추석, 3·6·9·12월 첫째 월요일은 상설전시관이 쉬어.</li>' +
+          '<li><b>2·3층 일부 휴실</b> · 2026.7.6.~2027.3.18. 불교조각실(301)·금속공예실(302)·불교회화실(203)·목칠공예실(204), 서화실 202-3·4호는 2027.2.21.까지 공사로 쉬어. 1층 선사·고대관과 고려·조선·대한제국실은 정상 운영돼.</li>' +
+          '<li><b>동선</b> · 입구(으뜸홀) → 오른쪽 선사고대관 101호부터 → 105호 → 107호 → 108~110호 → 111~112호 → ‘역사의 길’ 경천사 십층석탑 순서야.</li>' +
         '</ul>' +
       '</section>' +
-      '<p class="foot">찾음 도장은 이 미니앱에 저장돼요. 앱을 닫았다 다시 열어도 그대로 남아 있고, 도장을 다시 누르면 취소돼요.</p>'
+      '<p class="foot">서진의 찾음 도장, 관찰 선택, 한 줄 탐험 메모는 이 페이지에 저장돼. 앱을 닫았다 다시 열어도 그대로 남고, 도장을 다시 누르면 취소돼.</p>'
     );
   }
 
+  /* 입력 중인 메모를 저장한다. 다시 그리기 전에 불러 값이 사라지지 않게 한다. */
+  function syncNotes() {
+    if (!app.querySelectorAll) return;
+    var inputs = app.querySelectorAll("input[data-note]");
+    for (var i = 0; i < inputs.length; i++) {
+      var inp = inputs[i];
+      var rec = byId(inp.getAttribute("data-note"));
+      if (rec) writeVal(rec.item.noteKey, inp.value);
+    }
+  }
+
   function render(keepScroll, focusSel) {
+    syncNotes();
     var y = keepScroll ? (window.scrollY || window.pageYOffset || 0) : 0;
     app.innerHTML =
       topbarHTML() +
@@ -1200,6 +1419,15 @@ button { font: inherit; }
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
 
+  app.addEventListener("input", function (e) {
+    var el = e.target;
+    if (!el || !el.getAttribute) return;
+    var id = el.getAttribute("data-note");
+    if (!id) return;
+    var rec = byId(id);
+    if (rec) writeVal(rec.item.noteKey, el.value);
+  });
+
   app.addEventListener("click", function (e) {
     var el = e.target.closest ? e.target.closest("[data-act]") : null;
     if (!el) return;
@@ -1213,6 +1441,17 @@ button { font: inherit; }
       setFound(found.item.key, nowOn);
       if (nowOn) justStamped = found.item.key;
       render(true, "#" + id + " .stamp-btn");
+      return;
+    }
+
+    if (act === "obs") {
+      var oid = el.getAttribute("data-id");
+      var orec = byId(oid);
+      if (!orec) return;
+      var opt = el.getAttribute("data-opt");
+      if (opt === null) return;
+      writeVal(orec.item.obsKey, opt);
+      render(true, "#" + oid + ' .obs-btn[data-opt="' + opt + '"]');
       return;
     }
 
