@@ -269,9 +269,11 @@ button { font: inherit; }
 }
 .tab-name {
   font-family: var(--font-display);
-  font-size: 14.5px;
+  font-size: clamp(11.5px, 3.5vw, 14.5px);
+  letter-spacing: -.02em;
   color: var(--ink);
   white-space: nowrap;
+  max-width: 100%;
 }
 .tab-count {
   font-family: var(--font-num);
