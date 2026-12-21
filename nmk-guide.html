@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="국립중앙박물관 1층 보물찾기">
+<meta name="theme-color" content="#ECE5D6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)">
+<title>국립중앙박물관 1층 보물찾기</title>
+<style>
+/* 이 페이지가 될 수 있는 세 가지
+   1) 박물관 로비의 트래버틴 돌벽과 황동 전시실 명패 — 돌빛 벽에 ‘101호’ 명패가 붙은 전시실 벽
+   2) 불 꺼진 밤의 진열장 — 검은 벽에 금빛 조명만 비치는 유물 케이스
+   3) 누렇게 바랜 보물지도 두루마리 — 점선 길과 붉은 인장이 찍힌 종이
+   고른 것: 1번. 국립중앙박물관의 트래버틴 외벽과 ‘역사의 길’ 긴 복도, 전시실 입구의 방 번호 명패를 그대로 화면으로 삼는다.
+   바탕: 돌빛 트래버틴(#ECE5D6→#E3DAC6), 카드는 석회빛 도토(#FBF8F1), 글자는 숯빛(#221D17), 포인트는 황동(#7A5A1E/#C79A3B)과 인장 빨강(#B3261E).
+   배치: 위에는 진행도 패널(인장처럼 붉은 숫자와 8개 방 점), 아래는 벽 안내판처럼 방 번호 명패 + 조명 케이스 속 유물 그림 + 안내 글이 붙은 카드가 순서대로 선다.
+   다크 모드는 불 끄고 조명만 남은 밤 전시실: 숯빛 벽(#171512)과 황동빛 글씨. */
+:root {
+  --stone: #ECE5D6;
+  --stone-2: #E2D8C4;
+  --card: #FBF8F1;
+  --card-2: #F3ECDD;
+  --ink: #221D17;
+  --ink-soft: #4D4437;
+  --muted: #685E50;
+  --line: #D8CEBA;
+  --brass: #74541A;
+  --brass-bright: #C79A3B;
+  --plaque-bg: #2E3A33;
+  --plaque-ink: #F4E3B2;
+  --seal: #B3261E;
+  --seal-btn: #B3261E;
+  --seal-deep: #7C140D;
+  --seal-soft: #FBE7E3;
+  --green: #1C6843;
+  --green-soft: #E3F1E8;
+  --focus: #1F5FBF;
+  --bar-bg: rgba(236, 229, 214, .9);
+  --case-glow: #FFFDF6;
+  --case-bg: #EAE1CD;
+  --shadow: 0 12px 26px rgba(60, 46, 24, .14);
+  --shadow-sm: 0 4px 12px rgba(60, 46, 24, .09);
+  --font-display: Jua, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-read: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-num: "Barlow Condensed", "DIN Condensed", "Apple SD Gothic Neo", sans-serif;
+  --ill-line: #3A3128;
+  --ill-stone1: #B4A992;
+  --ill-stone2: #D8CFBC;
+  --ill-bronze1: #5C8A79;
+  --ill-bronze2: #93B8A9;
+  --ill-gold1: #D9A532;
+  --ill-gold2: #F2CE76;
+  --ill-iron1: #59636E;
+  --ill-iron2: #8C97A3;
+  --ill-pot1: #B47A54;
+  --ill-pot2: #D8A67C;
+  --ill-paper: #E2D0A8;
+  --ill-red: #B3261E;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stone: #171512;
+    --stone-2: #1E1B17;
+    --card: #23201B;
+    --card-2: #2C2822;
+    --ink: #F3ECDD;
+    --ink-soft: #C9BFAE;
+    --muted: #A79C89;
+    --line: #3B342B;
+    --brass: #E2B65E;
+    --brass-bright: #C79A3B;
+    --plaque-bg: #3A3118;
+    --plaque-ink: #F7E6AF;
+    --seal: #FF7B6E;
+    --seal-btn: #C4382D;
+    --seal-deep: #7A140D;
+    --seal-soft: #3B1F1B;
+    --green: #6FD3A1;
+    --green-soft: #1B3829;
+    --focus: #8AB8FF;
+    --bar-bg: rgba(23, 21, 18, .9);
+    --case-glow: #3B3325;
+    --case-bg: #221E19;
+    --shadow: 0 12px 28px rgba(0, 0, 0, .5);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, .38);
+    --ill-line: #E8DFCC;
+    --ill-stone1: #8C8474;
+    --ill-stone2: #676054;
+    --ill-bronze1: #7BB1A0;
+    --ill-bronze2: #497B6B;
+    --ill-gold1: #EBBB52;
+    --ill-gold2: #A9802A;
+    --ill-iron1: #8E99A6;
+    --ill-iron2: #5E6976;
+    --ill-pot1: #C4906B;
+    --ill-pot2: #8E6244;
+    --ill-paper: #C4B28C;
+    --ill-red: #E0584C;
+  }
+}
+* { box-sizing: border-box; }
+html {
+  background: var(--stone);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--stone);
+  background-image:
+    linear-gradient(180deg, var(--stone) 0%, var(--stone-2) 100%),
+    repeating-linear-gradient(180deg, transparent 0 132px, rgba(80, 60, 30, .05) 132px 134px);
+  background-blend-mode: normal, multiply;
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 16px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background-image:
+      linear-gradient(180deg, var(--stone) 0%, var(--stone-2) 100%),
+      repeating-linear-gradient(180deg, transparent 0 132px, rgba(255, 240, 210, .03) 132px 134px);
+  }
+}
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- 상단 고정 바 ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1040px;
+  margin: 0 auto;
+  height: 50px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.topbar-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-count {
+  flex: none;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.topbar-count b {
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--seal);
+  margin-right: 2px;
+}
+
+/* ---------- 페이지 ---------- */
+.page {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 14px 16px calc(36px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- 히어로 ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px 0;
+}
+.hero-mark {
+  flex: none;
+  width: 76px;
+  height: 56px;
+}
+.hero-mark svg { display: block; width: 100%; height: 100%; }
+.hero-mark .hs1 { fill: var(--ill-stone1); stroke: var(--ill-line); stroke-width: 2; }
+.hero-mark .hs2 { fill: var(--ill-stone2); stroke: var(--ill-line); stroke-width: 2; }
+.hero-mark .hopen { fill: var(--ill-line); }
+.hero-mark .hgold { fill: var(--ill-gold1); }
+.hero-mark .hbrass { stroke: var(--brass-bright); stroke-width: 3; }
+.hero-mark .hline { stroke: var(--ill-line); stroke-width: 2.4; stroke-linecap: round; }
+.hero-text { min-width: 0; }
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(23px, 6.4vw, 29px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.hero p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* ---------- 진행도 패널 ---------- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 15px 15px 13px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.count {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.count-num {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: .86;
+  color: var(--seal);
+  letter-spacing: .01em;
+}
+.count-den {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.next-btn {
+  flex: none;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--plaque-bg);
+  color: var(--plaque-ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+.next-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .28); }
+.route {
+  list-style: none;
+  margin: 0;
+  padding: 2px 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.route::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.dot {
+  position: relative;
+  z-index: 1;
+  width: clamp(28px, 8.2vw, 34px);
+  height: clamp(28px, 8.2vw, 34px);
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-num);
+  font-size: clamp(16px, 4.4vw, 19px);
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dot.done {
+  background: var(--seal-btn);
+  border-color: var(--seal-btn);
+  color: #FFFFFF;
+  transform: rotate(-8deg);
+  box-shadow: inset 0 0 0 2px var(--seal-btn), inset 0 0 0 3.2px rgba(255, 255, 255, .85);
+}
+.panel-msg {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.panel-msg.done {
+  color: var(--seal);
+  font-weight: 800;
+}
+
+/* ---------- 스톱 카드 ---------- */
+.stops {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.stop {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 15px 15px 15px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: calc(64px + env(safe-area-inset-top));
+  min-width: 0;
+}
+.stop.found { border-color: var(--brass-bright); }
+.stop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.title-wrap { min-width: 0; display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+.room-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.plaque {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  background: var(--plaque-bg);
+  color: var(--plaque-ink);
+  border-radius: 10px;
+  padding: 5px 10px 4px;
+  box-shadow: inset 0 0 0 1.5px rgba(244, 227, 178, .35);
+  line-height: 1;
+}
+.plaque-num {
+  font-family: var(--font-num);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: .86;
+  letter-spacing: .02em;
+}
+.plaque-ho { font-family: var(--font-display); font-size: 15px; line-height: 1; }
+.hall { font-size: 13px; font-weight: 800; color: var(--brass); }
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 6vw, 26px);
+  line-height: 1.22;
+  letter-spacing: -.005em;
+}
+.case {
+  position: relative;
+  flex: none;
+  width: 98px;
+  height: 98px;
+  border-radius: 18px;
+  padding: 8px;
+  background: radial-gradient(circle at 50% 30%, var(--case-glow) 0%, var(--case-bg) 82%);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 4px 12px rgba(0, 0, 0, .07);
+}
+.case .ill { width: 100%; height: 100%; display: block; }
+.case::after {
+  content: "";
+  position: absolute;
+  inset: 7px 7px auto 7px;
+  height: 26%;
+  border-radius: 12px 12px 60% 60%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+@media (prefers-color-scheme: dark) {
+  .case::after { background: linear-gradient(180deg, rgba(255, 245, 220, .1), rgba(255, 255, 255, 0)); }
+}
+.ill .l { stroke: var(--ill-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.ill .l2 { stroke: var(--ill-line); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: .7; }
+.ill .fs1 { fill: var(--ill-stone1); }
+.ill .fs2 { fill: var(--ill-stone2); }
+.ill .fb1 { fill: var(--ill-bronze1); }
+.ill .fb2 { fill: var(--ill-bronze2); }
+.ill .fg1 { fill: var(--ill-gold1); }
+.ill .fg2 { fill: var(--ill-gold2); }
+.ill .fi1 { fill: var(--ill-iron1); }
+.ill .fi2 { fill: var(--ill-iron2); }
+.ill .fp1 { fill: var(--ill-pot1); }
+.ill .fp2 { fill: var(--ill-pot2); }
+.ill .fpaper { fill: var(--ill-paper); }
+.ill .fred { fill: var(--ill-red); }
+
+.label {
+  display: block;
+  margin: 0 0 4px;
+  font-family: var(--font-read);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--brass);
+}
+.where p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--ink);
+}
+.ask {
+  margin: 0;
+  background: var(--card-2);
+  border-radius: 18px;
+  padding: 12px 14px 13px;
+}
+.ask .label { margin-bottom: 5px; }
+.ask p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.story ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.story li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 15.5px;
+  line-height: 1.58;
+  font-weight: 500;
+  color: var(--ink);
+}
+.story .num {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--plaque-bg);
+  color: var(--plaque-ink);
+  font-family: var(--font-num);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tip {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.52;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--green-soft);
+  border-radius: 13px;
+  padding: 9px 12px;
+}
+.tip b { color: var(--green); }
+
+/* ---------- 도장 ---------- */
+.seal {
+  position: absolute;
+  right: -9px;
+  top: -9px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--seal-btn);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  box-shadow:
+    inset 0 0 0 3px var(--seal-btn),
+    inset 0 0 0 4.4px rgba(255, 255, 255, .88),
+    0 4px 10px rgba(40, 20, 10, .24);
+  pointer-events: none;
+  z-index: 2;
+}
+.seal.land { animation: stampLand .5s cubic-bezier(.2, 1.35, .4, 1) both; }
+@keyframes stampLand {
+  0% { transform: scale(2.2) rotate(-36deg); opacity: 0; }
+  60% { transform: scale(.9) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+}
+
+.stamp-btn {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 2px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--seal-btn);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 0 var(--seal-deep);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease, box-shadow .1s ease, background .15s ease;
+}
+.stamp-btn svg { flex: none; width: 22px; height: 22px; display: block; }
+.stamp-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--seal-deep); }
+.stamp-btn.done {
+  background: var(--green-soft);
+  color: var(--green);
+  font-family: var(--font-read);
+  font-weight: 800;
+  font-size: 16.5px;
+  box-shadow: inset 0 0 0 2px var(--green);
+}
+.stamp-btn.done:active { transform: translateY(1px); box-shadow: inset 0 0 0 2px var(--green); }
+
+/* ---------- 보너스 ---------- */
+.bonus {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: calc(64px + env(safe-area-inset-top));
+}
+.bonus-toggle {
+  width: 100%;
+  min-height: 62px;
+  padding: 11px 14px 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease;
+}
+.bonus-toggle:active { transform: scale(.99); }
+.bonus-toggle .t { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.bonus-title { font-family: var(--font-display); font-size: 18px; line-height: 1.25; }
+.bonus-sub { font-size: 13px; font-weight: 600; color: var(--ink-soft); line-height: 1.4; }
+.chev {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brass);
+  transition: transform .2s ease;
+}
+.bonus-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.bonus-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.bonus-body[hidden] { display: none; }
+.stop.bonus-card .case { width: 84px; height: 84px; padding: 7px; }
+.stop.bonus-card .name { font-size: clamp(20px, 5.4vw, 23px); }
+
+/* ---------- 관람 팁 ---------- */
+.tips {
+  background: var(--card-2);
+  border-radius: 22px;
+  padding: 16px 16px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.tips h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.25;
+}
+.tips ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tips li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.tips li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brass-bright);
+}
+.tips li b { color: var(--ink); font-weight: 800; }
+.foot {
+  margin: 2px 4px 0;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width: 820px) {
+  .page {
+    max-width: 1040px;
+    padding: calc(22px + env(safe-area-inset-top)) 28px calc(48px + env(safe-area-inset-bottom));
+    gap: 18px;
+  }
+  .hero-mark { width: 90px; height: 66px; }
+  .hero h1 { font-size: 34px; }
+  .hero p { font-size: 15px; }
+  .panel { padding: 18px 20px 15px; }
+  .stops { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .stop { padding: 18px 18px 17px; }
+  .case { width: 112px; height: 112px; padding: 9px; }
+  .stop.bonus-card .case { width: 92px; height: 92px; }
+  .bonus-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .tips { padding: 20px 22px 18px; }
+  .tips ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 유물 그림 (인라인 SVG) ---------- */
+  var ILL = {
+    handaxe:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fs2 l" d="M50 7 C65 15 79 35 75 55 C71 75 58 89 50 93 C42 89 29 75 25 55 C21 35 35 15 50 7 Z"/>' +
+        '<path class="fs1" d="M50 7 C43 24 46 38 50 50 C54 62 52 79 50 93 C42 89 29 75 25 55 C21 35 35 15 50 7 Z"/>' +
+        '<path class="l" d="M50 9 L43 22 L53 33 L42 45 L54 57 L43 69 L50 89"/>' +
+        '<path class="l" d="M50 9 L58 22 L48 34 L58 46 L47 58 L57 70 L50 89"/>' +
+      '</svg>',
+    pottery:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fp1 l" d="M28 20 H72 L63 32 C72 42 72 56 62 68 C57 75 54 82 52 93 H48 C46 82 43 75 38 68 C28 56 28 42 37 32 Z"/>' +
+        '<ellipse class="fp2 l" cx="50" cy="20" rx="22" ry="5"/>' +
+        '<path class="l" d="M35 34 H65 M34 50 H66 M36 63 H64"/>' +
+        '<path class="l2" d="M40 38 L44 48 M46 36 L50 47 M52 36 L56 47 M58 38 L62 48"/>' +
+        '<path class="l2" d="M36 53 L41 62 M43 51 L48 61 M50 51 L55 61 M57 51 L62 61 M63 53 L66 60"/>' +
+        '<path class="l2" d="M40 66 L45 76 M46 65 L51 77 M52 65 L57 77 M58 66 L61 74"/>' +
+      '</svg>',
+    sword:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fb1 l" d="M56 5 C64 14 71 28 68 40 C66 47 62 51 61 56 H51 C50 51 46 47 44 40 C41 28 48 14 56 5 Z"/>' +
+        '<path class="l2" d="M56 7 V 56"/>' +
+        '<path class="fb2 l" d="M51 56 C42 59 38 66 44 71 H68 C74 66 70 59 61 56 Z"/>' +
+        '<rect class="fb2 l" x="51" y="71" width="10" height="15" rx="3"/>' +
+        '<rect class="fb2 l" x="8" y="66" width="30" height="24" rx="5"/>' +
+        '<path class="l2" d="M13 82 H33 M16 80 L21 76 L26 80 M21 76 V 82 M28 80 V 75 M28 75 L31 78"/>' +
+      '</svg>',
+    hou:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fs2 l" d="M64 92 V30 C64 22 72 17 78 21 C84 25 87 34 85 42 V92 Z"/>' +
+        '<path class="l2" d="M70 36 H78 M70 44 H80 M71 52 H78 M72 60 H77 M72 68 H76"/>' +
+        '<path class="fb1 l" d="M15 61 C15 77 27 88 43 88 C59 88 71 77 71 61 Z"/>' +
+        '<rect class="fb2 l" x="33" y="87" width="20" height="6" rx="2"/>' +
+        '<path class="fb2 l" d="M12 61 H74 C74 57 70 54 64 53 H22 C16 54 12 57 12 61 Z"/>' +
+        '<path class="fb2 l" d="M43 53 V 47"/>' +
+        '<circle class="fb2 l" cx="43" cy="45" r="4.5"/>' +
+        '<path class="l2" d="M24 74 C36 78 50 78 62 74"/>' +
+      '</svg>',
+    armor:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fi1 l" d="M26 36 C26 20 38 11 52 11 C66 11 76 20 76 34 V40 H26 Z"/>' +
+        '<path class="fi2 l" d="M54 40 H82 C84 47 81 53 76 57 H54 Z"/>' +
+        '<path class="l2" d="M32 27 H70 M28 34 H74"/>' +
+        '<path class="fi1 l" d="M30 48 H72 L68 90 H34 Z"/>' +
+        '<path class="l2" d="M31 56 H71 M32 64 H70 M33 72 H69 M34 80 H68"/>' +
+        '<circle class="fi2" cx="40" cy="52" r="1.8"/><circle class="fi2" cx="62" cy="52" r="1.8"/>' +
+        '<circle class="fi2" cx="41" cy="60" r="1.8"/><circle class="fi2" cx="61" cy="60" r="1.8"/>' +
+        '<circle class="fi2" cx="42" cy="68" r="1.8"/><circle class="fi2" cx="60" cy="68" r="1.8"/>' +
+      '</svg>',
+    crown:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fg2 l" d="M34 70 V44 M34 56 L26 46 M34 52 L42 42"/>' +
+        '<path class="fg2 l" d="M50 70 V30 M50 46 L40 32 M50 40 L60 26 M50 54 L60 46"/>' +
+        '<path class="fg2 l" d="M66 70 V44 M66 56 L58 46 M66 52 L74 42"/>' +
+        '<path class="fg2 l" d="M42 70 C44 58 46 50 50 44 M58 70 C56 58 54 50 50 44"/>' +
+        '<circle class="fg1 l" cx="26" cy="46" r="3.2"/><circle class="fg1 l" cx="42" cy="42" r="3.2"/>' +
+        '<circle class="fg1 l" cx="40" cy="32" r="3.2"/><circle class="fg1 l" cx="60" cy="26" r="3.2"/>' +
+        '<circle class="fg1 l" cx="60" cy="46" r="3.2"/><circle class="fg1 l" cx="74" cy="42" r="3.2"/>' +
+        '<path class="fg1 l" d="M24 70 H76 L74 84 C60 88 40 88 26 84 Z"/>' +
+        '<path class="l2" d="M31 77 C41 80 59 80 69 77"/>' +
+      '</svg>',
+    boneJar:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fs2 l" d="M24 44 L36 34 H64 L76 44 V82 L70 88 H30 L24 82 Z"/>' +
+        '<path class="l2" d="M36 34 L42 44 H58 L64 34 M42 44 V 80 M58 44 V 80"/>' +
+        '<path class="fb1 l" d="M40 56 C34 60 32 68 35 74 C37 78 41 81 44 84 H56 C59 81 63 78 65 74 C68 68 66 60 60 56 Z"/>' +
+        '<rect class="fb1 l" x="45" y="84" width="10" height="4" rx="1.5"/>' +
+        '<path class="fb2 l" d="M39 56 C39 50 44 47 50 47 C56 47 61 50 61 56 Z"/>' +
+        '<circle class="fb2 l" cx="50" cy="45" r="3"/>' +
+        '<path class="l2" d="M37 66 C44 68 56 68 63 66 M39 75 C45 77 55 77 61 75"/>' +
+        '<path class="fs1 l" d="M78 78 H96 V91 H78 Z"/>' +
+        '<path class="l2" d="M81 86 C83 82 86 82 88 86 C90 82 92 82 93 86"/>' +
+      '</svg>',
+    woodblock:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<rect class="fp1 l" x="12" y="18" width="76" height="64" rx="5"/>' +
+        '<rect class="fpaper l" x="20" y="26" width="60" height="48" rx="2"/>' +
+        '<path class="l2" d="M26 66 L34 52 L41 60 L50 40 L58 56 L65 46 L74 66"/>' +
+        '<path class="l2" d="M26 70 C38 66 48 74 60 69 C66 67 70 68 74 70"/>' +
+        '<path class="l2" d="M30 34 C40 30 50 36 60 32 C65 30 68 31 72 33 M30 43 C38 40 44 46 52 43"/>' +
+      '</svg>',
+    sundial:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fb1 l" d="M18 46 C18 66 32 80 50 80 C68 80 82 66 82 46 Z"/>' +
+        '<ellipse class="fb2 l" cx="50" cy="46" rx="32" ry="9"/>' +
+        '<path class="l2" d="M26 52 C32 58 42 61 50 61 C58 61 68 58 74 52"/>' +
+        '<path class="l2" d="M50 55 V 74 M36 54 L42 66 M64 54 L58 66 M28 49 L38 60 M72 49 L62 60"/>' +
+        '<path class="fi1 l" d="M50 46 L58 30"/>' +
+        '<rect class="fb2 l" x="36" y="80" width="28" height="7" rx="2.5"/>' +
+        '<circle class="fg1" cx="82" cy="18" r="6"/>' +
+        '<path class="fg2 l2" d="M82 8 V 5 M82 28 V 31 M72 18 H 69 M92 18 H 95 M75 11 L73 9 M89 25 L91 27 M89 11 L91 9 M75 25 L73 27"/>' +
+      '</svg>'
+  };
+
+  function pagodaSVG() {
+    var s = '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">';
+    s += '<rect class="fs2 l" x="19" y="85" width="62" height="8" rx="1.5"/>';
+    for (var i = 0; i < 10; i++) {
+      var top = 80 - i * 6.6;
+      var hw = 27 - i * 1.95;
+      var bw = Math.max(hw - 5, 3.2);
+      s += '<path class="fs1 l" d="M' + (50 - hw).toFixed(1) + ' ' + (top + 3.1).toFixed(1) +
+           ' L' + (50 - hw + 3).toFixed(1) + ' ' + top.toFixed(1) +
+           ' L' + (50 + hw - 3).toFixed(1) + ' ' + top.toFixed(1) +
+           ' L' + (50 + hw).toFixed(1) + ' ' + (top + 3.1).toFixed(1) + ' Z"/>';
+      if (i <= 9) {
+        s += '<rect class="fs2" x="' + (50 - bw).toFixed(1) + '" y="' + (top + 3.1).toFixed(1) +
+             '" width="' + (bw * 2).toFixed(1) + '" height="3.5"/>';
+      }
+    }
+    var topY = 80 - 9 * 6.6;
+    s += '<path class="fg2 l" d="M50 ' + topY.toFixed(1) + ' V ' + (topY - 8).toFixed(1) + '"/>';
+    s += '<circle class="fg1 l" cx="50" cy="' + (topY - 10).toFixed(1) + '" r="2.4"/>';
+    s += '</svg>';
+    return s;
+  }
+
+  var FACADE_SVG =
+    '<svg viewBox="0 0 120 84" aria-hidden="true" focusable="false">' +
+      '<rect class="hs2" x="8" y="36" width="34" height="42"/>' +
+      '<rect class="hs2" x="78" y="36" width="34" height="42"/>' +
+      '<rect class="hs1" x="42" y="22" width="36" height="56"/>' +
+      '<path class="hopen" d="M52 78 V42 C52 32 57 26 60 26 C63 26 68 32 68 42 V78 Z"/>' +
+      '<rect class="hgold" x="57" y="70" width="6" height="4"/>' +
+      '<rect class="hgold" x="57.7" y="65" width="4.6" height="4"/>' +
+      '<rect class="hgold" x="58.4" y="60" width="3.2" height="4"/>' +
+      '<path class="hbrass" d="M43 22 H77"/>' +
+      '<path class="hline" d="M4 78 H116"/>' +
+    '</svg>';
+
+  var STAMP_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<circle cx="12" cy="9" r="3.4"/><path d="M9 12.4L8 16h8l-1-3.6"/><path d="M5 20h14"/>' +
+    '</svg>';
+  var CHECK_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M5 12.5l4.5 4.5L19 7"/>' +
+    '</svg>';
+  var CHEV_ICON =
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M6 9l6 6 6-6"/>' +
+    '</svg>';
+
+  /* ---------- 보물 목록 ---------- */
+  var STOPS = [
+    {
+      id: "stop1",
+      key: "nmk.stop1",
+      room: "101",
+      hall: "구석기실",
+      name: "주먹도끼",
+      ill: ILL.handaxe,
+      where: "1층 입구로 들어와 오른쪽 첫 전시실, 구석기실 한가운데. 끝이 뾰족한 타원형 돌도끼를 찾아요.",
+      ask: "이 돌, 어디가 날카로워 보여? 손에 쏙 들어오게 생겼지? 이걸로 무엇을 했을까?",
+      story: [
+        "한국사 퀴즈 1단계에서 본 구석기 사람들처럼, 먹을거리를 찾아 옮겨 다니며 손에 쥐고 썼어. 사냥한 짐승을 자르고 가죽을 다루는 데 두루 썼단다.",
+        "1978년 연천 전곡리에서 이 주먹도끼가 발견되면서 ‘동아시아에는 주먹도끼가 없다’던 옛 학설이 뒤집혔어."
+      ],
+      tip: ""
+    },
+    {
+      id: "stop2",
+      key: "nmk.stop2",
+      room: "102",
+      hall: "신석기실",
+      name: "빗살무늬 토기",
+      ill: ILL.pottery,
+      where: "101호 바로 옆 신석기실. 바닥이 V자처럼 뾰족하고 빗살 무늬가 새겨진 토기를 찾아요. 움집 모형도 함께 있어요.",
+      ask: "이 그릇, 바닥이 왜 이렇게 뾰족할까? 바닥에 그냥 세우면 넘어지겠지? 어디에 꽂아 두고 썼을까?",
+      story: [
+        "바닥이 뾰족한 건 강가의 모래나 무른 흙에 푹 꽂아 흔들리지 않게 쓰려고 만든 거야. 한곳에 정착해 농사를 지은 신석기 사람들의 생활을 보여 주지.",
+        "빗으로 긁은 듯한 무늬는 그릇을 더 단단하게 했고, 곡식을 저장하고 음식을 끓이는 데 썼단다."
+      ],
+      tip: "근처에 어린이 배움 공간이 있어요. 손으로 만져 보고 영상으로 살펴볼 수 있으니 윌리엄이 지루해하면 들러 보세요."
+    },
+    {
+      id: "stop3",
+      key: "nmk.stop3",
+      room: "103~104",
+      hall: "청동기·고조선실",
+      name: "농경문 청동기와 비파형 동검",
+      ill: ILL.sword,
+      where: "102호 다음 103호 청동기실과 104호 고조선실. 밭갈이하는 사람 무늬가 있는 청동기와, 악기 ‘비파’처럼 생긴 칼을 찾아요.",
+      ask: "이 칼, 어디서 많이 본 모양이지? 악기 비파를 닮았대. 누가 이런 칼을 가질 수 있었을까?",
+      story: [
+        "비파형 동검은 지배층만 가질 수 있던 힘의 상징이야. 큰 고인돌을 만들 만큼 힘 있는 사람들이 나타나 계급이 생겼다는 뜻이지. (퀴즈 1단계 청동기 계급!)",
+        "농경문 청동기에는 밭을 갈고 수확하는 사람들이 새겨져 있어, 벼농사가 시작된 청동기 시대의 생활을 그대로 보여 준단다."
+      ],
+      tip: ""
+    },
+    {
+      id: "stop4",
+      key: "nmk.stop4",
+      room: "105",
+      hall: "고구려실",
+      name: "호우명 청동합과 디지털 광개토대왕릉비",
+      ill: ILL.hou,
+      where: "103~104호를 지나 105호 고구려실. 2025년에 1.7배로 넓어진 전시실에서 뚜껑 달린 청동 그릇과 디지털로 재현한 광개토대왕릉비를 찾아요.",
+      ask: "경주 신라 무덤에서 나온 이 그릇 바닥에 ‘광개토대왕’ 이름이 적혀 있어. 고구려 그릇이 왜 신라 무덤에 묻혔을까?",
+      story: [
+        "그릇 바닥에 ‘을묘년(415년), 광개토대왕을 기리며 만든 호우’라는 글자가 새겨져 있어. 왕이 돌아가신 뒤 추모 행사에 갔던 신라 사신이 받아 온 그릇으로 보여.",
+        "퀴즈 2단계에서 외운 대로 광개토대왕은 만주와 한반도 북쪽으로 영토를 크게 넓힌 왕이야. 신라가 왜의 공격을 받았을 때 5만 대군을 보내 도와주기도 했단다."
+      ],
+      tip: "디지털로 재현한 광개토대왕릉비 화면은 꼭 한번 눌러 보세요."
+    },
+    {
+      id: "stop5",
+      key: "nmk.stop5",
+      room: "107",
+      hall: "가야실",
+      name: "투구와 판갑옷",
+      ill: ILL.armor,
+      where: "105호 고구려실과 106호 백제실을 지나 107호 가야실. 전시실 가운데 독립 진열장에 있는 쇠로 만든 갑옷과 투구를 찾아요.",
+      ask: "이 갑옷, 쇠판을 하나하나 이어 붙였어. 가야 사람들은 왜 이렇게 많은 쇠로 갑옷을 만들었을까?",
+      story: [
+        "가야는 낙동강 하류에서 질 좋은 철이 많이 나 ‘철의 나라’라고 불렸어. 덩이쇠를 화폐처럼 써서 중국·일본과 교역했지. (퀴즈 2단계 가야!)",
+        "판갑옷과 투구는 가야 장수가 입던 갑옷으로, 가야의 뛰어난 철 다루는 기술을 보여 준단다."
+      ],
+      tip: ""
+    },
+    {
+      id: "stop6",
+      key: "nmk.stop6",
+      room: "108~110",
+      hall: "신라실",
+      name: "금관과 금허리띠",
+      ill: ILL.crown,
+      where: "107호 가야실을 지나 108~110호 신라실. 불빛이 환하게 비치는 진열장 속 금관과 금허리띠를 찾아요.",
+      ask: "금관 위에 뾰족뾰족 나뭇가지 같은 것과 사슴뿔 같은 것이 보여? 몇 개인지 같이 세어 볼까?",
+      story: [
+        "금관에는 나뭇가지 모양과 사슴뿔 모양 장식, 작은 금판(영락)이 달려 있어. 하늘과 땅을 이어 주는 신성한 힘을 상징했단다.",
+        "금관과 금허리띠는 신라 왕과 왕비만 가질 수 있었어. 경주의 큰 무덤에서 나온 반짝이는 보물이지."
+      ],
+      tip: ""
+    },
+    {
+      id: "stop7",
+      key: "nmk.stop7",
+      room: "111~112",
+      hall: "통일신라·발해실",
+      name: "뼈단지와 발해 유물",
+      ill: ILL.boneJar,
+      where: "109호 신라실 다음 111호 통일신라실과 112호 발해실. 111호에서 꽃잎처럼 각이 진 돌상자와 초록빛 뼈단지를 찾고, 112호에서 발해 유물을 봐요.",
+      ask: "이 단지 안에 왜 사람 뼈를 담았을까? 통일신라 사람들은 돌아가신 뒤를 어떻게 생각했을까?",
+      story: [
+        "뼈단지는 불교가 퍼진 통일신라에서, 시신을 화장한 뒤 남은 뼈를 담아 묻던 항아리야. 꽃잎처럼 각이 진 돌상자 안에 초록빛 뼈단지가 쏙 들어가 있지.",
+        "이 돌상자와 뼈단지는 국보야. 112호 발해실에는 고구려를 이어받은 발해의 온돌·수막새·벽돌이 있어. 퀴즈 3단계에서 본 대로 고구려 문화를 이어받았지!"
+      ],
+      tip: ""
+    },
+    {
+      id: "stop8",
+      key: "nmk.stop8",
+      room: "역사의 길",
+      hall: "→ 113 고려실",
+      name: "경천사 십층석탑",
+      ill: pagodaSVG(),
+      where: "111~112호를 지나 1층 중앙 복도 ‘역사의 길’ 끝. 천장 가까이 솟은 13.5m 대리석 탑을 올려다보세요. 113호 고려실 입구예요.",
+      ask: "이 탑, 돌로 만든 것 같아? 위에서부터 몇 층인지 같이 세어 볼까? 1, 2, 3…",
+      story: [
+        "경천사 십층석탑은 고려 후기인 1348년에 대리석으로 만든 10층 탑이야. 높이가 13.5m나 된단다.",
+        "일제강점기에 일본으로 강제로 옮겨졌다가 1960년에 돌아왔어. 지금은 1층 ‘역사의 길’ 한가운데에 서 있어."
+      ],
+      tip: "탑을 다 본 뒤 113호 고려실로 이어서 들어가도 좋아요."
+    }
+  ];
+
+  var BONUS = [
+    {
+      id: "bonus1",
+      key: "nmk.bonus1",
+      room: "119",
+      hall: "조선실",
+      name: "대동여지도 목판",
+      ill: ILL.woodblock,
+      where: "1층 중·근세관 117~119호 조선실 안쪽. 산줄기와 강이 새겨진 나무판을 찾아요.",
+      ask: "이 나무판으로 무엇을 찍었을까? 산이랑 강이 보여?",
+      story: [
+        "김정호가 만든 대동여지도를 1861년에 나무판에 새겨 찍어 낸 거야.",
+        "산줄기와 강을 이어 그린 우리나라 지도로, 판을 이어 붙이면 한반도 전체가 된단다."
+      ]
+    },
+    {
+      id: "bonus2",
+      key: "nmk.bonus2",
+      room: "118",
+      hall: "조선실",
+      name: "휴대용 앙부일구",
+      ill: ILL.sundial,
+      where: "117~119호 조선실에서 작은 놋그릇처럼 생긴 해시계를 찾아요.",
+      ask: "이 오목한 그릇에 바늘이 그림자를 만들면, 지금이 몇 시인지 알 수 있을까?",
+      story: [
+        "앙부일구는 오목한 반구 안에 시각 눈금을 새긴 해시계야. 해가 움직이면 바늘 그림자가 눈금을 따라 움직여.",
+        "이건 작아서 들고 다니며 시간을 본 휴대용이란다. 조선 사람들의 똑똑한 발명이지."
+      ]
+    }
+  ];
+
+  var TOTAL = STOPS.length;
+  var app = document.getElementById("app");
+  var bonusOpen = false;
+  var justStamped = null;
+
+  /* ---------- 저장: 항목마다 키를 따로 써요 (nmk.stop1 ~ nmk.stop8, nmk.bonus1 ~ 2) ---------- */
+  function isFound(key) {
+    try { return localStorage.getItem(key) === "1"; } catch (e) { return false; }
+  }
+  function setFound(key, on) {
+    try {
+      if (on) localStorage.setItem(key, "1");
+      else localStorage.removeItem(key);
+    } catch (e) {}
+  }
+  function foundCount() {
+    var n = 0;
+    for (var i = 0; i < TOTAL; i++) if (isFound(STOPS[i].key)) n += 1;
+    return n;
+  }
+
+  /* ---------- HTML 조각 ---------- */
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function topbarHTML() {
+    return (
+      '<header class="topbar"><div class="topbar-in">' +
+        '<span class="topbar-title">국립중앙박물관 1층 보물찾기</span>' +
+        '<span class="topbar-count"><b>' + foundCount() + '</b>/ ' + TOTAL + ' 찾음</span>' +
+      '</div></header>'
+    );
+  }
+
+  function heroHTML() {
+    return (
+      '<header class="hero">' +
+        '<div class="hero-mark" aria-hidden="true">' + FACADE_SVG + '</div>' +
+        '<div class="hero-text">' +
+          '<h1>국립중앙박물관 1층 보물찾기</h1>' +
+          '<p>윌리엄과 함께 걷는 60분 · 보물 8곳</p>' +
+        '</div>' +
+      '</header>'
+    );
+  }
+
+  function progressHTML() {
+    var n = foundCount();
+    var allDone = n === TOTAL;
+    var dots = STOPS.map(function (st, i) {
+      return '<li class="dot' + (isFound(st.key) ? ' done' : '') + '">' + (i + 1) + '</li>';
+    }).join("");
+    var msg;
+    if (allDone) {
+      msg = "8곳을 모두 찾았어! 윌리엄은 오늘의 보물 탐험가야.";
+    } else if (n === 0) {
+      msg = "입구로 들어와 오른쪽, 101호 구석기실부터 시작해요.";
+    } else {
+      var next = null;
+      for (var i = 0; i < STOPS.length; i++) {
+        if (!isFound(STOPS[i].key)) { next = STOPS[i]; break; }
+      }
+      var nextRoom = /^\d+$/.test(next.room) ? next.room + "호" : next.room;
+      msg = "다음 보물은 " + nextRoom + " " + next.name + "! 천천히 걸어가요.";
+    }
+    var actionBtn = allDone
+      ? '<button type="button" class="next-btn" data-act="bonus-jump">보너스 보기 →</button>'
+      : '<button type="button" class="next-btn" data-act="next">다음 보물 →</button>';
+    return (
+      '<section class="panel" aria-label="관람 진행도">' +
+        '<div class="panel-row">' +
+          '<p class="count"><span class="count-num">' + n + '</span><span class="count-den">/ ' + TOTAL + ' 찾음</span></p>' +
+          actionBtn +
+        '</div>' +
+        '<ol class="route" aria-label="찾은 보물 ' + n + '곳 / ' + TOTAL + '곳">' + dots + '</ol>' +
+        '<p class="panel-msg' + (allDone ? ' done' : '') + '">' + msg + '</p>' +
+      '</section>'
+    );
+  }
+
+  function stopCardHTML(st, idx, isBonus) {
+    var found = isFound(st.key);
+    var plaqueHTML = /^\d+$/.test(st.room)
+      ? '<span class="plaque"><span class="plaque-num">' + st.room + '</span><span class="plaque-ho">호</span></span>'
+      : '<span class="plaque"><span class="plaque-ho">' + esc(st.room) + '</span></span>';
+    var sealHTML = found
+      ? '<span class="seal' + (justStamped === st.key ? ' land' : '') + '" role="img" aria-label="찾음 도장">찾음</span>'
+      : "";
+    var storyItems = st.story.map(function (line, i) {
+      return '<li><span class="num" aria-hidden="true">' + (i + 1) + '</span><p style="margin:0">' + esc(line) + '</p></li>';
+    }).join("");
+    var tipHTML = st.tip ? '<p class="tip"><b>팁</b> · ' + esc(st.tip) + '</p>' : "";
+    var btnHTML = found
+      ? '<button type="button" class="stamp-btn done" data-act="toggle" data-id="' + st.id + '" aria-pressed="true">' + CHECK_ICON + '<span>찾았어요 · 다시 누르면 취소</span></button>'
+      : '<button type="button" class="stamp-btn" data-act="toggle" data-id="' + st.id + '" aria-pressed="false">' + STAMP_ICON + '<span>찾았다! 도장 찍기</span></button>';
+    return (
+      '<article class="stop' + (found ? ' found' : '') + (isBonus ? ' bonus-card' : '') + '" id="' + st.id + '"' + (isBonus ? ' data-bonus="1"' : '') + '>' +
+        '<div class="stop-head">' +
+          '<div class="title-wrap">' +
+            '<div class="room-row">' + plaqueHTML + '<span class="hall">' + esc(st.hall) + '</span></div>' +
+            '<h2 class="name">' + esc(st.name) + '</h2>' +
+          '</div>' +
+          '<div class="case">' + st.ill + sealHTML + '</div>' +
+        '</div>' +
+        '<div class="where"><span class="label">어디서 찾나요?</span><p>' + esc(st.where) + '</p></div>' +
+        '<blockquote class="ask"><span class="label">윌리엄에게 물어볼 말</span><p>“' + esc(st.ask) + '”</p></blockquote>' +
+        '<div class="story"><span class="label">딱 2줄 이야기</span><ol>' + storyItems + '</ol></div>' +
+        tipHTML +
+        btnHTML +
+      '</article>'
+    );
+  }
+
+  function stopsHTML() {
+    var cards = STOPS.map(function (st, i) { return stopCardHTML(st, i, false); }).join("");
+    return '<section class="stops" aria-label="보물 8곳">' + cards + '</section>';
+  }
+
+  function bonusHTML() {
+    var foundN = 0;
+    for (var i = 0; i < BONUS.length; i++) if (isFound(BONUS[i].key)) foundN += 1;
+    var cards = BONUS.map(function (st, i) { return stopCardHTML(st, i, true); }).join("");
+    return (
+      '<section class="bonus" aria-label="보너스 보물">' +
+        '<button type="button" class="bonus-toggle" data-act="bonus" aria-expanded="' + (bonusOpen ? 'true' : 'false') + '" aria-controls="bonus-body">' +
+          '<span class="t">' +
+            '<span class="bonus-title">시간이 남으면 보너스 2곳' + (foundN ? ' · ' + foundN + '/2 찾음' : '') + '</span>' +
+            '<span class="bonus-sub">조선실 대동여지도 목판 · 휴대용 앙부일구</span>' +
+          '</span>' +
+          '<span class="chev" aria-hidden="true">' + CHEV_ICON + '</span>' +
+        '</button>' +
+        '<div id="bonus-body" class="bonus-body"' + (bonusOpen ? '' : ' hidden') + '>' + cards + '</div>' +
+      '</section>'
+    );
+  }
+
+  function tipsHTML() {
+    return (
+      '<section class="tips" aria-label="관람 기본 팁">' +
+        '<h2>관람 기본 팁</h2>' +
+        '<ul>' +
+          '<li><b>상설전시는 무료</b>, 예약 없이 바로 입장할 수 있어요. 특별전만 유료예요.</li>' +
+          '<li><b>관람시간</b> · 월·화·목·금·일 09:30–17:30 (입장 마감 17:00) / 수·토 09:30–21:00 (입장 마감 20:30)</li>' +
+          '<li><b>쉬는 날</b> · 1월 1일, 설날·추석, 3·6·9·12월 첫째 월요일은 상설전시관이 쉬어요.</li>' +
+          '<li><b>2·3층 일부 휴실</b> · 2026.7.6.~2027.3.18. 불교조각실(301)·금속공예실(302)·불교회화실(203)·목칠공예실(204), 서화실 202-3·4호는 2027.2.21.까지 공사로 쉬어요. 1층 선사·고대관과 고려·조선·대한제국실은 정상 운영돼요.</li>' +
+          '<li><b>동선</b> · 입구(으뜸홀) → 오른쪽 선사고대관 101호부터 → 105호 → 107호 → 108~110호 → 111~112호 → ‘역사의 길’ 경천사 십층석탑 순서예요.</li>' +
+        '</ul>' +
+      '</section>' +
+      '<p class="foot">찾음 도장은 이 미니앱에 저장돼요. 앱을 닫았다 다시 열어도 그대로 남아 있고, 도장을 다시 누르면 취소돼요.</p>'
+    );
+  }
+
+  function render(keepScroll, focusSel) {
+    var y = keepScroll ? (window.scrollY || window.pageYOffset || 0) : 0;
+    app.innerHTML =
+      topbarHTML() +
+      '<main class="page">' +
+        heroHTML() +
+        progressHTML() +
+        stopsHTML() +
+        bonusHTML() +
+        tipsHTML() +
+      '</main>';
+    if (keepScroll) window.scrollTo(0, y);
+    justStamped = null;
+    if (focusSel) {
+      var el = document.querySelector(focusSel);
+      if (el && el.focus) el.focus({ preventScroll: true });
+    }
+  }
+
+  function byId(id) {
+    for (var i = 0; i < STOPS.length; i++) if (STOPS[i].id === id) return { item: STOPS[i], bonus: false };
+    for (var j = 0; j < BONUS.length; j++) if (BONUS[j].id === id) return { item: BONUS[j], bonus: true };
+    return null;
+  }
+
+  function scrollToEl(el) {
+    if (!el) return;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  app.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+
+    if (act === "toggle") {
+      var id = el.getAttribute("data-id");
+      var found = byId(id);
+      if (!found) return;
+      var nowOn = !isFound(found.item.key);
+      setFound(found.item.key, nowOn);
+      if (nowOn) justStamped = found.item.key;
+      render(true, "#" + id + " .stamp-btn");
+      return;
+    }
+
+    if (act === "next") {
+      var next = null;
+      for (var i = 0; i < STOPS.length; i++) {
+        if (!isFound(STOPS[i].key)) { next = STOPS[i]; break; }
+      }
+      if (next) scrollToEl(document.getElementById(next.id));
+      return;
+    }
+
+    if (act === "bonus") {
+      bonusOpen = !bonusOpen;
+      render(true, ".bonus-toggle");
+      return;
+    }
+
+    if (act === "bonus-jump") {
+      bonusOpen = true;
+      render(true);
+      scrollToEl(document.querySelector(".bonus"));
+      return;
+    }
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
