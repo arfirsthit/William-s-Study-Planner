@@ -631,6 +631,7 @@ h1 {
     <div class="field-group">
       <label class="field-label" for="rDayInput">요일</label>
       <select class="select" id="rDayInput">
+        <option value="오늘만">오늘만 (1회)</option>
         <option value="매일">매일</option>
         <option value="월">월요일</option>
         <option value="화">화요일</option>
@@ -823,6 +824,69 @@ function setTick(r, val) {
   const k = r.day === "매일" ? `dtick_${TODAY}_${r.id}` : `wtick_${WEEK_KEY}_${r.id}`;
   if (val) localStorage.setItem(k, "1");
   else localStorage.removeItem(k);
+  if (r.day === "오늘만") {
+    const doneKey = "once_done_" + r.id;
+    if (val) localStorage.setItem(doneKey, TODAY);
+    else localStorage.removeItem(doneKey);
+  }
+}
+
+// 오늘만 (1회) 숙제 도우미
+function onceDateOf(r) {
+  return r.onceDate || TODAY;
+}
+
+function isTodayOnce(r) {
+  return r.day === "오늘만" && onceDateOf(r) === TODAY;
+}
+
+function isCarryOnce(r) {
+  if (r.day !== "오늘만") return false;
+  const d = onceDateOf(r);
+  return d < TODAY && d >= WEEK_KEY && !isTicked(r);
+}
+
+function shortDate(s) {
+  const p = s.split("-");
+  return `${Number(p[1])}/${Number(p[2])}`;
+}
+
+function daysBetweenDates(a, b) {
+  const [ay, am, ad] = a.split("-").map(Number);
+  const [by, bm, bd] = b.split("-").map(Number);
+  return Math.round((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 86400000);
+}
+
+// 완료된 오늘만 항목은 완료 7일 후, 또는 지난 주가 되면 자동 정리
+function cleanupOnceRoutines() {
+  const remove = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || !k.startsWith("routine_") || k.startsWith("routine_del_")) continue;
+    const id = k.slice("routine_".length);
+    let r;
+    try { r = JSON.parse(localStorage.getItem(k)); } catch { continue; }
+    if (!r || r.day !== "오늘만") continue;
+    const date = r.onceDate || TODAY;
+    const doneAt = localStorage.getItem("once_done_" + id);
+    if (date < WEEK_KEY || (doneAt && daysBetweenDates(doneAt, TODAY) >= 7)) remove.push({ id, doneAt });
+  }
+  if (!remove.length) return;
+  const doneIds = remove.map(x => x.id);
+  const tickKeys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || !(k.startsWith("wtick_") || k.startsWith("dtick_"))) continue;
+    for (const id of doneIds) {
+      if (k.endsWith("_" + id)) { tickKeys.push(k); break; }
+    }
+  }
+  for (const k of tickKeys) localStorage.removeItem(k);
+  for (const { id } of remove) {
+    localStorage.setItem("routine_del_" + id, "1");
+    localStorage.removeItem("routine_" + id);
+    localStorage.removeItem("once_done_" + id);
+  }
 }
 
 function makeRoutineRow(r, isCarry) {
@@ -852,7 +916,11 @@ function makeRoutineRow(r, isCarry) {
   text.appendChild(title);
 
   const metaParts = [];
-  if (isCarry) metaParts.push(`${r.day}요일에서 넘어옴`);
+  if (r.day === "오늘만") {
+    metaParts.push(isCarry ? `${shortDate(onceDateOf(r))} 오늘만 · 이어서` : "오늘만");
+  } else if (isCarry) {
+    metaParts.push(`${r.day}요일에서 넘어옴`);
+  }
   if (r.meta) metaParts.push(r.meta);
   if (metaParts.length) {
     const meta = document.createElement("div");
@@ -880,6 +948,7 @@ function makeRoutineRow(r, isCarry) {
 }
 
 function renderRoutines() {
+  cleanupOnceRoutines();
   const routines = loadRoutines();
 
   const pillsEl = document.getElementById("routineDayPills");
@@ -901,8 +970,9 @@ function renderRoutines() {
   const container = document.getElementById("routineContainer");
   container.innerHTML = "";
 
-  const todayItems = routines.filter(r => r.day === "매일" || r.day === TODAY_KR);
+  const todayItems = routines.filter(r => r.day === "매일" || r.day === TODAY_KR || isTodayOnce(r));
   const carryItems = routines.filter(r => {
+    if (r.day === "오늘만") return isCarryOnce(r);
     if (r.day === "매일") return false;
     const idx = DAYS.indexOf(r.day);
     return idx >= 0 && idx < TODAY_IDX && !isTicked(r);
@@ -937,7 +1007,8 @@ function renderRoutines() {
       container.appendChild(list);
     }
   } else {
-    const dayItems = routines.filter(r => r.day === routineDayFilter);
+    let dayItems = routines.filter(r => r.day === routineDayFilter);
+    if (routineDayFilter === TODAY_KR) dayItems = dayItems.concat(routines.filter(isTodayOnce));
     if (dayItems.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty-note";
@@ -1086,9 +1157,11 @@ function makeSchedRow(s) {
 }
 
 let editingRoutineId = null;
+let editingRoutineOnceDate = null;
 const routineSheet = document.getElementById("routineSheet");
 function openRoutineSheet(r) {
   editingRoutineId = r ? r.id : null;
+  editingRoutineOnceDate = r && r.day === "오늘만" ? onceDateOf(r) : null;
   document.getElementById("routineSheetTitle").textContent = r ? "숙제·루틴 수정" : "숙제·루틴 추가";
   document.getElementById("rDayInput").value = r ? r.day : (routineDayFilter === "오늘" ? TODAY_KR : routineDayFilter);
   document.getElementById("rTitleInput").value = r ? r.title : "";
@@ -1107,7 +1180,13 @@ document.getElementById("saveRoutineBtn").onclick = () => {
   const meta = document.getElementById("rTimeInput").value.trim();
   const id = editingRoutineId || ("r_" + Date.now());
   localStorage.removeItem("routine_del_" + id);
-  localStorage.setItem("routine_" + id, JSON.stringify({ id, day, title, meta }));
+  const item = { id, day, title, meta };
+  if (day === "오늘만") {
+    item.onceDate = editingRoutineOnceDate || TODAY;
+  } else if (editingRoutineOnceDate) {
+    localStorage.removeItem("once_done_" + id);
+  }
+  localStorage.setItem("routine_" + id, JSON.stringify(item));
   routineSheet.classList.remove("open");
   renderRoutines();
 };
@@ -1116,6 +1195,7 @@ document.getElementById("deleteRoutineBtn").onclick = () => {
   if (!editingRoutineId) return;
   localStorage.setItem("routine_del_" + editingRoutineId, "1");
   localStorage.removeItem("routine_" + editingRoutineId);
+  localStorage.removeItem("once_done_" + editingRoutineId);
   routineSheet.classList.remove("open");
   renderRoutines();
 };
@@ -1126,7 +1206,7 @@ document.getElementById("resetTicksBtn").onclick = () => {
   const toRemove = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k && (k.startsWith(wPrefix) || k.startsWith(dPrefix))) toRemove.push(k);
+    if (k && (k.startsWith(wPrefix) || k.startsWith(dPrefix) || k.startsWith("once_done_"))) toRemove.push(k);
   }
   for (const k of toRemove) localStorage.removeItem(k);
   renderRoutines();
