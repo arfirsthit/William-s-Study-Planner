@@ -1,0 +1,4805 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-tab="quiz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="서진의 초5 한국사">
+<meta id="meta-theme-light" name="theme-color" content="#9FD9F5" media="(prefers-color-scheme: light)">
+<meta id="meta-theme-dark" name="theme-color" content="#0A1430" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<title>서진의 초5 한국사</title>
+<style>
+
+/* =====================================================================
+   통합 껍데기 — 최상단 모드 전환 바 + 두 앱 영역
+   ===================================================================== */
+:root {
+  --kh-bar-h: calc(54px + env(safe-area-inset-top));
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+.view[hidden] { display: none !important; }
+
+.modebar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding-top: env(safe-area-inset-top);
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.modebar-in {
+  max-width: 720px;
+  height: 54px;
+  margin: 0 auto;
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mode-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: Jua, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .1s ease;
+}
+.mode-tab:active { transform: scale(.97); }
+.mode-tab[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
+}
+.mode-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ===== 퀴즈 앱 (history-quiz) — .view-quiz 로 스코핑 ===== */
+html[data-tab="quiz"], .view-quiz {
+  --sky-1: #9FD9F5;
+  --sky-2: #D4EFFB;
+  --sand: #FFF6E2;
+  --card: #FFFFFF;
+  --fill: #F2F6FB;
+  --stub: #FFF0D2;
+  --ink: #1B2330;
+  --ink-soft: #4E5E72;
+  --muted: #5D6C7E;
+  --line: #E2E9F1;
+  --red: #C4261C;
+  --red-btn: #D4271C;
+  --red-deep: #9C1810;
+  --red-soft: #FFEAE6;
+  --green: #0E7A44;
+  --green-btn: #0E8049;
+  --green-soft: #E2F5EA;
+  --gold: #F2A000;
+  --gold-deep: #B87700;
+  --gold-ink: #3A2600;
+  --focus: #1F5FBF;
+  --shadow: 0 10px 24px rgba(24, 54, 88, .14);
+  --shadow-sm: 0 4px 12px rgba(24, 54, 88, .10);
+  --font-display: Jua, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-read: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-tab="quiz"], .view-quiz {
+    --sky-1: #0A1430;
+    --sky-2: #122347;
+    --sand: #1A1A3C;
+    --card: #17243F;
+    --fill: #1D2D4A;
+    --stub: #223354;
+    --ink: #EEF4FB;
+    --ink-soft: #B9C7DB;
+    --muted: #9AAAC2;
+    --line: #2B3C5C;
+    --red: #FF6B5E;
+    --red-btn: #DC3125;
+    --red-deep: #8E150D;
+    --red-soft: #3A1B24;
+    --green: #4FD18B;
+    --green-btn: #0E8049;
+    --green-soft: #15362A;
+    --gold: #FFC14A;
+    --gold-deep: #A87400;
+    --gold-ink: #2A1B00;
+    --focus: #8AB8FF;
+    --shadow: 0 12px 28px rgba(0, 0, 0, .45);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, .35);
+  }
+}
+html[data-tab="quiz"] {
+  background: var(--sky-1);
+  -webkit-text-size-adjust: 100%;
+}
+html[data-tab="quiz"], body[data-tab="quiz"] { margin: 0; padding: 0;
+}
+body[data-tab="quiz"] {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 30%, var(--sand) 74%);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 16px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+body[data-tab="quiz"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 130px 42px at 10% 16%, rgba(255, 255, 255, .62), transparent 70%),
+    radial-gradient(ellipse 170px 48px at 82% 8%, rgba(255, 255, 255, .55), transparent 70%),
+    radial-gradient(ellipse 150px 44px at 56% 30%, rgba(255, 255, 255, .38), transparent 70%);
+}
+@media (prefers-color-scheme: dark) {
+  body[data-tab="quiz"]::before {
+    background:
+      radial-gradient(1.6px 1.6px at 12% 12%, rgba(255, 255, 255, .9) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 28% 26%, rgba(255, 255, 255, .7) 50%, transparent 51%),
+      radial-gradient(1.8px 1.8px at 44% 8%, rgba(255, 255, 255, .85) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 66% 20%, rgba(255, 255, 255, .7) 50%, transparent 51%),
+      radial-gradient(1.7px 1.7px at 84% 10%, rgba(255, 255, 255, .9) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 92% 34%, rgba(255, 255, 255, .6) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 8% 40%, rgba(255, 255, 255, .6) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 54% 42%, rgba(255, 255, 255, .5) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 76% 46%, rgba(255, 255, 255, .55) 50%, transparent 51%);
+  }
+}
+.view-quiz .page {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.view-quiz .page.quiz-page { max-width: 660px;
+}
+.view-quiz .hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 2px 0;
+}
+.view-quiz .hero-balloon {
+  flex: none;
+  width: 66px;
+  height: 78px;
+  filter: drop-shadow(0 6px 8px rgba(24, 54, 88, .2));
+  animation: qz-float 4.5s ease-in-out infinite;
+}
+.view-quiz .hero-balloon svg { display: block; width: 100%; height: 100%;
+}
+@keyframes qz-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+.view-quiz .hero-text { min-width: 0;
+}
+.view-quiz .hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 6.8vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.view-quiz .hero p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.view-quiz .passport {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.view-quiz .passport-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.view-quiz .passport-count {
+  font-family: var(--font-read);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.view-quiz .stamp-row { display: flex; gap: 7px; flex: none;
+}
+.view-quiz .slot {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1;
+}
+.view-quiz .slot.empty {
+  border: 2px dashed var(--line);
+  color: var(--muted);
+}
+.view-quiz .slot.filled {
+  background: var(--red-btn);
+  color: #FFFFFF;
+  transform: rotate(-9deg);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85), inset 0 0 0 4px var(--red-btn);
+}
+.view-quiz .unit-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.view-quiz .unit-tab {
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 3px 9px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .12s ease, background .12s ease, color .12s ease;
+}
+.view-quiz .unit-tab:active { transform: scale(.97);
+}
+.view-quiz .unit-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px;
+}
+.view-quiz .unit-tab .u-num {
+  font-family: var(--font-read);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--muted);
+}
+.view-quiz .unit-tab .u-name {
+  font-family: var(--font-display);
+  font-size: clamp(12px, 3.5vw, 14px);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.view-quiz .unit-tab[aria-selected="true"] {
+  background: var(--red-btn);
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 var(--red-deep);
+}
+.view-quiz .unit-tab[aria-selected="true"] .u-num { color: #FFE9C2;
+}
+.view-quiz .stage-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.view-quiz .ticket {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.view-quiz .ticket:active { transform: scale(.985); box-shadow: var(--shadow-sm);
+}
+.view-quiz .ticket:focus-visible, .view-quiz .btn:focus-visible, .view-quiz .option:focus-visible, .view-quiz .back:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.view-quiz .stub {
+  position: relative;
+  flex: none;
+  width: 68px;
+  background: var(--stub);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px dashed rgba(196, 38, 28, .35);
+  overflow: hidden;
+}
+.view-quiz .stub .num {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1;
+}
+.view-quiz .ticket-body {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.view-quiz .ticket-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.25;
+  padding-right: 2px;
+}
+.view-quiz .ticket-topics {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.view-quiz .bar {
+  display: block;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin-top: 5px;
+}
+.view-quiz .bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--red-btn), #FF8A3D);
+  transition: width .45s ease;
+}
+.view-quiz .ticket-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+.view-quiz .ticket-stat {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+.view-quiz .go {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  background: var(--red-btn);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 8px 13px;
+  line-height: 1;
+  box-shadow: 0 3px 0 var(--red-deep);
+  white-space: nowrap;
+}
+.view-quiz .hint {
+  margin: 2px 8px 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.view-quiz .stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--red-btn);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  line-height: 1;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, .9),
+    inset 0 0 0 4px var(--red-btn),
+    inset 0 0 0 5px rgba(255, 255, 255, .75);
+  transform: rotate(-12deg);
+}
+.view-quiz .stamp-top {
+  font-family: var(--font-read);
+  font-weight: 800;
+  font-size: 8px;
+  letter-spacing: .04em;
+  opacity: .95;
+  margin-bottom: 2px;
+}
+.view-quiz .stamp-main { font-size: 17px; line-height: 1;
+}
+.view-quiz .stub-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, .9),
+    inset 0 0 0 4px var(--red-btn),
+    inset 0 0 0 5px rgba(255, 255, 255, .75),
+    0 3px 8px rgba(24, 54, 88, .28);
+}
+.view-quiz .stamp-big {
+  width: 116px;
+  height: 116px;
+  margin: 4px auto 0;
+  transform: rotate(-10deg);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, .9),
+    inset 0 0 0 6px var(--red-btn),
+    inset 0 0 0 8px rgba(255, 255, 255, .75),
+    0 6px 16px rgba(24, 54, 88, .25);
+}
+.view-quiz .stamp-big .stamp-top { font-size: 12px; margin-bottom: 4px;
+}
+.view-quiz .stamp-big .stamp-main { font-size: 36px;
+}
+.view-quiz .stamp.land { animation: qz-stampLand .55s cubic-bezier(.2, 1.35, .4, 1) both;
+}
+@keyframes qz-stampLand {
+  0% { transform: scale(2.3) rotate(-32deg); opacity: 0; }
+  55% { transform: scale(.9) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+}
+.view-quiz .quiz-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+.view-quiz .back {
+  flex: none;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease;
+}
+.view-quiz .back:active { transform: scale(.95);
+}
+.view-quiz .quiz-title {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.view-quiz .mode-tag {
+  font-family: var(--font-read);
+  font-weight: 800;
+  font-size: 11.5px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-radius: 999px;
+  padding: 3px 8px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.view-quiz .quiz-counter {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--red);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 8px 11px;
+  line-height: 1;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+.view-quiz .pips { display: flex; gap: 6px; padding: 0 2px;
+}
+.view-quiz .pip {
+  flex: 1;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--line);
+  transition: background .2s ease;
+}
+.view-quiz .pip.correct { background: var(--green-btn);
+}
+.view-quiz .pip.wrong { background: var(--red-btn);
+}
+.view-quiz .pip.now { background: var(--gold);
+}
+.view-quiz .story-card {
+  background: var(--card);
+  border-radius: 26px;
+  padding: 22px 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.view-quiz .story-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.view-quiz .story-head svg { flex: none; width: 34px; height: 40px; display: block;
+}
+.view-quiz .story-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.view-quiz .story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.view-quiz .story-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--fill);
+  border-radius: 18px;
+  padding: 13px 14px;
+}
+.view-quiz .story-num {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--red-btn);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.view-quiz .story-list p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.58;
+  font-weight: 500;
+}
+.view-quiz .story-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 10px 13px;
+}
+.view-quiz .qcard {
+  background: var(--card);
+  border-radius: 26px;
+  padding: 20px 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.view-quiz .qtype {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--red);
+  background: var(--red-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+  line-height: 1.4;
+}
+.view-quiz .qtext {
+  margin: 0;
+  font-size: 20.5px;
+  line-height: 1.45;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  white-space: pre-line;
+}
+.view-quiz .options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.view-quiz .options.ox {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.view-quiz .option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 56px;
+  padding: 11px 13px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease, border-color .15s ease, background .15s ease, color .15s ease, opacity .2s ease;
+}
+.view-quiz .option:active { transform: scale(.98);
+}
+.view-quiz .option:disabled { cursor: default;
+}
+.view-quiz .option .badge {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--red-soft);
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.view-quiz .opt-text { flex: 1; min-width: 0;
+}
+.view-quiz .option.ox-opt {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 116px;
+  padding: 14px 8px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+}
+.view-quiz .option.ox-opt svg { flex: none; width: 44px; height: 44px; display: block;
+}
+.view-quiz .option.correct {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+.view-quiz .option.correct .badge { background: var(--green-btn); color: #FFFFFF;
+}
+.view-quiz .option.wrong {
+  border-color: var(--red-btn);
+  background: var(--red-soft);
+  color: var(--red);
+  animation: qz-shake .36s ease;
+}
+.view-quiz .option.wrong .badge { background: var(--red-btn); color: #FFFFFF;
+}
+.view-quiz .option.dim { opacity: .48;
+}
+@keyframes qz-shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  46% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  88% { transform: translateX(2px); }
+}
+.view-quiz .mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+.view-quiz .mark.correct-mark { background: var(--green-btn);
+}
+.view-quiz .mark.wrong-mark { background: var(--red-btn);
+}
+.view-quiz .mark svg { width: 16px; height: 16px; display: block;
+}
+.view-quiz .feedback {
+  border-radius: 20px;
+  padding: 15px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  animation: qz-rise .25s ease both;
+}
+.view-quiz .feedback.correct { background: var(--green-soft);
+}
+.view-quiz .feedback.wrong { background: var(--red-soft);
+}
+.view-quiz .fb-head {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.3;
+}
+.view-quiz .fb-head svg { flex: none; width: 22px; height: 22px; display: block;
+}
+.view-quiz .feedback.correct .fb-head { color: var(--green);
+}
+.view-quiz .feedback.wrong .fb-head { color: var(--red);
+}
+.view-quiz .fb-text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.58;
+  font-weight: 500;
+  color: var(--ink);
+}
+.view-quiz .feedback .btn { margin-top: 4px; align-self: stretch;
+}
+@keyframes qz-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.view-quiz .btn {
+  min-height: 52px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.25;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+.view-quiz .btn:active { transform: translateY(2px);
+}
+.view-quiz .btn.primary {
+  background: var(--red-btn);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--red-deep);
+}
+.view-quiz .btn.primary:active { box-shadow: 0 2px 0 var(--red-deep);
+}
+.view-quiz .btn.gold {
+  background: var(--gold);
+  color: var(--gold-ink);
+  box-shadow: 0 4px 0 var(--gold-deep);
+}
+.view-quiz .btn.gold:active { box-shadow: 0 2px 0 var(--gold-deep);
+}
+.view-quiz .btn.secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.view-quiz .btn.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 16px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.view-quiz .btn.big { width: 100%; min-height: 58px; font-size: 20px;
+}
+.view-quiz .result-card {
+  background: var(--card);
+  border-radius: 28px;
+  padding: 24px 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.view-quiz .result-kicker {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--red);
+}
+.view-quiz .result-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.25;
+}
+.view-quiz .score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-display);
+  margin-top: 2px;
+}
+.view-quiz .score-num { font-size: 64px; line-height: 1; color: var(--red);
+}
+.view-quiz .score-den { font-size: 25px; color: var(--ink-soft);
+}
+.view-quiz .score-label {
+  margin: -4px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.view-quiz .result-msg {
+  margin: 4px 0 0;
+  font-size: 16.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink-soft);
+  max-width: 28ch;
+}
+.view-quiz .result-stamp-text {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--red);
+}
+.view-quiz .result-stamp-text.off {
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+.view-quiz .result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 10px;
+}
+.view-quiz .result-actions .btn { width: 100%;
+}
+@media (min-width: 760px) {
+  .view-quiz .page {
+    max-width: 980px;
+    padding: calc(30px + env(safe-area-inset-top)) 28px calc(44px + env(safe-area-inset-bottom));
+    gap: 20px;
+  }
+  .view-quiz .page.quiz-page { max-width: 700px;
+  }
+  .view-quiz .hero { gap: 18px; padding-top: 8px;
+  }
+  .view-quiz .hero-balloon { width: 86px; height: 100px;
+  }
+  .view-quiz .hero h1 { font-size: 36px;
+  }
+  .view-quiz .hero p { font-size: 15px;
+  }
+  .view-quiz .passport { padding: 15px 20px;
+  }
+  .view-quiz .passport-title { font-size: 19px;
+  }
+  .view-quiz .slot { width: 48px; height: 48px; font-size: 14px;
+  }
+  .view-quiz .stage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .view-quiz .stub { width: 76px;
+  }
+  .view-quiz .ticket-title { font-size: 22px;
+  }
+  .view-quiz .ticket-topics { font-size: 13.5px;
+  }
+  .view-quiz .ticket-body { padding: 17px 17px 15px;
+  }
+  .view-quiz .go { font-size: 15.5px; padding: 9px 15px;
+  }
+  .view-quiz .story-card { padding: 28px 26px 24px; gap: 18px;
+  }
+  .view-quiz .story-head h2 { font-size: 24px;
+  }
+  .view-quiz .story-list li { padding: 14px 16px;
+  }
+  .view-quiz .story-list p { font-size: 17px;
+  }
+  .view-quiz .qcard { padding: 26px 26px 24px; gap: 18px;
+  }
+  .view-quiz .qtext { font-size: 24px;
+  }
+  .view-quiz .option { font-size: 18px; min-height: 62px;
+  }
+  .view-quiz .option.ox-opt { min-height: 132px; font-size: 20px;
+  }
+  .view-quiz .option.ox-opt svg { width: 50px; height: 50px;
+  }
+  .view-quiz .result-card { padding: 32px 28px 26px;
+  }
+  .view-quiz .result-title { font-size: 30px;
+  }
+  .view-quiz .result-msg { font-size: 17.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view-quiz *, .view-quiz *::before, .view-quiz *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ===== 박물관 앱 (nmk-guide) — .view-museum 로 스코핑 ===== */
+html[data-tab="museum"], .view-museum {
+  --stone: #ECE5D6;
+  --stone-2: #E2D8C4;
+  --card: #FBF8F1;
+  --card-2: #F3ECDD;
+  --ink: #221D17;
+  --ink-soft: #4D4437;
+  --muted: #685E50;
+  --line: #D8CEBA;
+  --brass: #74541A;
+  --brass-bright: #C79A3B;
+  --plaque-bg: #2E3A33;
+  --plaque-ink: #F4E3B2;
+  --seal: #B3261E;
+  --seal-btn: #B3261E;
+  --seal-deep: #7C140D;
+  --seal-soft: #FBE7E3;
+  --green: #1C6843;
+  --green-soft: #E3F1E8;
+  --focus: #1F5FBF;
+  --bar-bg: rgba(236, 229, 214, .9);
+  --case-glow: #FFFDF6;
+  --case-bg: #EAE1CD;
+  --shadow: 0 12px 26px rgba(60, 46, 24, .14);
+  --shadow-sm: 0 4px 12px rgba(60, 46, 24, .09);
+  --font-display: Jua, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-read: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-num: "Barlow Condensed", "DIN Condensed", "Apple SD Gothic Neo", sans-serif;
+  --ill-line: #3A3128;
+  --ill-stone1: #B4A992;
+  --ill-stone2: #D8CFBC;
+  --ill-bronze1: #5C8A79;
+  --ill-bronze2: #93B8A9;
+  --ill-gold1: #D9A532;
+  --ill-gold2: #F2CE76;
+  --ill-iron1: #59636E;
+  --ill-iron2: #8C97A3;
+  --ill-pot1: #B47A54;
+  --ill-pot2: #D8A67C;
+  --ill-paper: #E2D0A8;
+  --ill-red: #B3261E;
+  --ill-blue: #2F5EA8;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-tab="museum"], .view-museum {
+    --stone: #171512;
+    --stone-2: #1E1B17;
+    --card: #23201B;
+    --card-2: #2C2822;
+    --ink: #F3ECDD;
+    --ink-soft: #C9BFAE;
+    --muted: #A79C89;
+    --line: #3B342B;
+    --brass: #E2B65E;
+    --brass-bright: #C79A3B;
+    --plaque-bg: #3A3118;
+    --plaque-ink: #F7E6AF;
+    --seal: #FF7B6E;
+    --seal-btn: #C4382D;
+    --seal-deep: #7A140D;
+    --seal-soft: #3B1F1B;
+    --green: #6FD3A1;
+    --green-soft: #1B3829;
+    --focus: #8AB8FF;
+    --bar-bg: rgba(23, 21, 18, .9);
+    --case-glow: #3B3325;
+    --case-bg: #221E19;
+    --shadow: 0 12px 28px rgba(0, 0, 0, .5);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, .38);
+    --ill-line: #E8DFCC;
+    --ill-stone1: #8C8474;
+    --ill-stone2: #676054;
+    --ill-bronze1: #7BB1A0;
+    --ill-bronze2: #497B6B;
+    --ill-gold1: #EBBB52;
+    --ill-gold2: #A9802A;
+    --ill-iron1: #8E99A6;
+    --ill-iron2: #5E6976;
+    --ill-pot1: #C4906B;
+    --ill-pot2: #8E6244;
+    --ill-paper: #C4B28C;
+    --ill-red: #E0584C;
+    --ill-blue: #6FA3E8;
+  }
+}
+html[data-tab="museum"] {
+  background: var(--stone);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+html[data-tab="museum"], body[data-tab="museum"] { margin: 0; padding: 0;
+}
+body[data-tab="museum"] {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--stone);
+  background-image:
+    linear-gradient(180deg, var(--stone) 0%, var(--stone-2) 100%),
+    repeating-linear-gradient(180deg, transparent 0 132px, rgba(80, 60, 30, .05) 132px 134px);
+  background-blend-mode: normal, multiply;
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 16px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  body[data-tab="museum"] {
+    background-image:
+      linear-gradient(180deg, var(--stone) 0%, var(--stone-2) 100%),
+      repeating-linear-gradient(180deg, transparent 0 132px, rgba(255, 240, 210, .03) 132px 134px);
+  }
+}
+.view-museum button { font: inherit;
+}
+.view-museum :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px;
+}
+.view-museum .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+.view-museum .topbar-in {
+  max-width: 1040px;
+  margin: 0 auto;
+  height: 50px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.view-museum .topbar-title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.view-museum .topbar-count {
+  flex: none;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.view-museum .topbar-count b {
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--seal);
+  margin-right: 2px;
+}
+.view-museum .page {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 14px 16px calc(36px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.view-museum .hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px 0;
+}
+.view-museum .hero-mark {
+  flex: none;
+  width: 76px;
+  height: 56px;
+}
+.view-museum .hero-mark svg { display: block; width: 100%; height: 100%;
+}
+.view-museum .hero-mark .hs1 { fill: var(--ill-stone1); stroke: var(--ill-line); stroke-width: 2;
+}
+.view-museum .hero-mark .hs2 { fill: var(--ill-stone2); stroke: var(--ill-line); stroke-width: 2;
+}
+.view-museum .hero-mark .hopen { fill: var(--ill-line);
+}
+.view-museum .hero-mark .hgold { fill: var(--ill-gold1);
+}
+.view-museum .hero-mark .hbrass { stroke: var(--brass-bright); stroke-width: 3;
+}
+.view-museum .hero-mark .hline { stroke: var(--ill-line); stroke-width: 2.4; stroke-linecap: round;
+}
+.view-museum .hero-text { min-width: 0;
+}
+.view-museum .hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(23px, 6.4vw, 29px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.view-museum .hero p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.view-museum .tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  min-width: 0;
+}
+.view-museum .tab {
+  min-width: 0;
+  min-height: 62px;
+  padding: 8px 4px 7px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-family: var(--font-read);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1.15;
+  box-shadow: var(--shadow-sm);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.view-museum .tab:active { transform: translateY(1px) scale(.99);
+}
+.view-museum .tab-step {
+  font-family: var(--font-read);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--brass);
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.view-museum .tab-name {
+  font-family: var(--font-display);
+  font-size: clamp(11.5px, 3.5vw, 14.5px);
+  letter-spacing: -.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  max-width: 100%;
+}
+.view-museum .tab-count {
+  font-family: var(--font-num);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted);
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+.view-museum .tab[aria-selected="true"] {
+  background: var(--plaque-bg);
+  border-color: var(--plaque-bg);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .24);
+  transform: translateY(-1px);
+}
+.view-museum .tab[aria-selected="true"] .tab-step { color: var(--plaque-ink); opacity: .82;
+}
+.view-museum .tab[aria-selected="true"] .tab-name { color: var(--plaque-ink);
+}
+.view-museum .tab[aria-selected="true"] .tab-count { color: var(--brass-bright);
+}
+.view-museum .panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 15px 15px 13px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.view-museum .panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.view-museum .count {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.view-museum .count-num {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: .86;
+  color: var(--seal);
+  letter-spacing: .01em;
+}
+.view-museum .count-den {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.view-museum .next-btn {
+  flex: none;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--plaque-bg);
+  color: var(--plaque-ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  -webkit-appearance: none;
+  appearance: none;
+  white-space: nowrap;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+.view-museum .next-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .28);
+}
+.view-museum .next-btn.next-done {
+  background: var(--green-soft);
+  color: var(--green);
+  box-shadow: inset 0 0 0 2px var(--green);
+  cursor: default;
+}
+.view-museum .course-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+  border-top: 1px dashed var(--line);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.view-museum .course-line .course-label { color: var(--brass);
+}
+.view-museum .course-line b {
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--seal);
+  margin-right: 1px;
+}
+.view-museum .route {
+  list-style: none;
+  margin: 0;
+  padding: 2px 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  gap: 2px;
+}
+.view-museum .route::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.view-museum .dot {
+  position: relative;
+  z-index: 1;
+  width: clamp(26px, 7.4vw, 34px);
+  height: clamp(26px, 7.4vw, 34px);
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-num);
+  font-size: clamp(14px, 4vw, 19px);
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.view-museum .dot.done {
+  background: var(--seal-btn);
+  border-color: var(--seal-btn);
+  color: #FFFFFF;
+  transform: rotate(-8deg);
+  box-shadow: inset 0 0 0 2px var(--seal-btn), inset 0 0 0 3.2px rgba(255, 255, 255, .85);
+}
+.view-museum .panel-msg {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.view-museum .panel-msg.done {
+  color: var(--seal);
+  font-weight: 800;
+}
+.view-museum .course-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 3px 0;
+}
+.view-museum .course-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.view-museum .course-head p {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.view-museum .stops {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.view-museum .stop {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 15px 15px 15px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: calc(64px + env(safe-area-inset-top));
+  min-width: 0;
+}
+.view-museum .stop.found { border-color: var(--brass-bright);
+}
+.view-museum .stop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.view-museum .title-wrap { min-width: 0; display: flex; flex-direction: column; gap: 7px; align-items: flex-start;
+}
+.view-museum .room-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.view-museum .plaque {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  background: var(--plaque-bg);
+  color: var(--plaque-ink);
+  border-radius: 10px;
+  padding: 5px 10px 4px;
+  box-shadow: inset 0 0 0 1.5px rgba(244, 227, 178, .35);
+  line-height: 1;
+}
+.view-museum .plaque-num {
+  font-family: var(--font-num);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: .86;
+  letter-spacing: .02em;
+}
+.view-museum .plaque-ho { font-family: var(--font-display); font-size: 15px; line-height: 1;
+}
+.view-museum .hall { font-size: 13px; font-weight: 800; color: var(--brass); line-height: 1.35;
+}
+.view-museum .name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 6vw, 26px);
+  line-height: 1.22;
+  letter-spacing: -.005em;
+}
+.view-museum .case {
+  position: relative;
+  flex: none;
+  width: 98px;
+  height: 98px;
+  border-radius: 18px;
+  padding: 8px;
+  background: radial-gradient(circle at 50% 30%, var(--case-glow) 0%, var(--case-bg) 82%);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 4px 12px rgba(0, 0, 0, .07);
+}
+.view-museum .case .ill { width: 100%; height: 100%; display: block;
+}
+.view-museum .case::after {
+  content: "";
+  position: absolute;
+  inset: 7px 7px auto 7px;
+  height: 26%;
+  border-radius: 12px 12px 60% 60%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+@media (prefers-color-scheme: dark) {
+  .view-museum .case::after { background: linear-gradient(180deg, rgba(255, 245, 220, .1), rgba(255, 255, 255, 0));
+  }
+}
+.view-museum .ill .l { stroke: var(--ill-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+.view-museum .ill .l2 { stroke: var(--ill-line); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: .7;
+}
+.view-museum .ill .fs1 { fill: var(--ill-stone1);
+}
+.view-museum .ill .fs2 { fill: var(--ill-stone2);
+}
+.view-museum .ill .fb1 { fill: var(--ill-bronze1);
+}
+.view-museum .ill .fb2 { fill: var(--ill-bronze2);
+}
+.view-museum .ill .fg1 { fill: var(--ill-gold1);
+}
+.view-museum .ill .fg2 { fill: var(--ill-gold2);
+}
+.view-museum .ill .fi1 { fill: var(--ill-iron1);
+}
+.view-museum .ill .fi2 { fill: var(--ill-iron2);
+}
+.view-museum .ill .fp1 { fill: var(--ill-pot1);
+}
+.view-museum .ill .fp2 { fill: var(--ill-pot2);
+}
+.view-museum .ill .fpaper { fill: var(--ill-paper);
+}
+.view-museum .ill .fred { fill: var(--ill-red);
+}
+.view-museum .ill .fblue { fill: var(--ill-blue);
+}
+.view-museum .label {
+  display: block;
+  margin: 0 0 4px;
+  font-family: var(--font-read);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--brass);
+}
+.view-museum .where p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--ink);
+}
+.view-museum .mission {
+  margin: 0;
+  background: var(--card-2);
+  border-radius: 18px;
+  padding: 12px 14px 13px;
+}
+.view-museum .mission .label { margin-bottom: 5px;
+}
+.view-museum .mission p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.view-museum .story ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.view-museum .story li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 15.5px;
+  line-height: 1.58;
+  font-weight: 500;
+  color: var(--ink);
+}
+.view-museum .story .num {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--plaque-bg);
+  color: var(--plaque-ink);
+  font-family: var(--font-num);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.view-museum .obs { display: flex; flex-direction: column; gap: 8px;
+}
+.view-museum .obs-q {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 800;
+  color: var(--ink);
+}
+.view-museum .obs-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.view-museum .obs-btn {
+  min-height: 46px;
+  padding: 9px 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease, background .15s ease, border-color .15s ease;
+}
+.view-museum .obs-btn:active { transform: scale(.97);
+}
+.view-museum .obs-btn[aria-pressed="true"] {
+  background: var(--plaque-bg);
+  border-color: var(--plaque-bg);
+  color: var(--plaque-ink);
+}
+.view-museum .obs-btn[aria-pressed="true"].ok {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+.view-museum .obs-btn[aria-pressed="true"].retry {
+  background: var(--seal-soft);
+  border-color: var(--seal);
+  color: var(--seal);
+}
+.view-museum .reaction {
+  margin: 0;
+  border-radius: 13px;
+  padding: 9px 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--card-2);
+}
+.view-museum .reaction.ok { color: var(--green); background: var(--green-soft);
+}
+.view-museum .reaction.retry { color: var(--seal); background: var(--seal-soft);
+}
+.view-museum .memo { display: block;
+}
+.view-museum .memo .label { margin-bottom: 6px;
+}
+.view-museum .memo-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card-2);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.view-museum .memo-input::placeholder { color: var(--muted); opacity: 1;
+}
+.view-museum .memo-input:focus { border-color: var(--brass-bright);
+}
+.view-museum .seal {
+  position: absolute;
+  right: -9px;
+  top: -9px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--seal-btn);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  box-shadow:
+    inset 0 0 0 3px var(--seal-btn),
+    inset 0 0 0 4.4px rgba(255, 255, 255, .88),
+    0 4px 10px rgba(40, 20, 10, .24);
+  pointer-events: none;
+  z-index: 2;
+}
+.view-museum .seal.land { animation: mk-stampLand .5s cubic-bezier(.2, 1.35, .4, 1) both;
+}
+@keyframes mk-stampLand {
+  0% { transform: scale(2.2) rotate(-36deg); opacity: 0; }
+  60% { transform: scale(.9) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+}
+.view-museum .stamp-btn {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 2px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--seal-btn);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 0 var(--seal-deep);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease, box-shadow .1s ease, background .15s ease;
+}
+.view-museum .stamp-btn svg { flex: none; width: 22px; height: 22px; display: block;
+}
+.view-museum .stamp-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--seal-deep);
+}
+.view-museum .stamp-btn.done {
+  background: var(--green-soft);
+  color: var(--green);
+  font-family: var(--font-read);
+  font-weight: 800;
+  font-size: 16.5px;
+  box-shadow: inset 0 0 0 2px var(--green);
+}
+.view-museum .stamp-btn.done:active { transform: translateY(1px); box-shadow: inset 0 0 0 2px var(--green);
+}
+.view-museum .bonus {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: calc(64px + env(safe-area-inset-top));
+}
+.view-museum .bonus-toggle {
+  width: 100%;
+  min-height: 62px;
+  padding: 11px 14px 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .1s ease;
+}
+.view-museum .bonus-toggle:active { transform: scale(.99);
+}
+.view-museum .bonus-toggle .t { min-width: 0; display: flex; flex-direction: column; gap: 3px;
+}
+.view-museum .bonus-title { font-family: var(--font-display); font-size: 18px; line-height: 1.25;
+}
+.view-museum .bonus-sub { font-size: 13px; font-weight: 600; color: var(--ink-soft); line-height: 1.4;
+}
+.view-museum .chev {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brass);
+  transition: transform .2s ease;
+}
+.view-museum .bonus-toggle[aria-expanded="true"] .chev { transform: rotate(180deg);
+}
+.view-museum .tips {
+  background: var(--card-2);
+  border-radius: 22px;
+  padding: 16px 16px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.view-museum .tips[hidden] { display: none;
+}
+.view-museum .tips ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.view-museum .tips li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.view-museum .tips li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brass-bright);
+}
+.view-museum .tips li b { color: var(--ink); font-weight: 800;
+}
+.view-museum .foot {
+  margin: 2px 4px 0;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--muted);
+}
+@media (min-width: 820px) {
+  .view-museum .page {
+    max-width: 1040px;
+    padding: calc(22px + env(safe-area-inset-top)) 28px calc(48px + env(safe-area-inset-bottom));
+    gap: 18px;
+  }
+  .view-museum .hero-mark { width: 90px; height: 66px;
+  }
+  .view-museum .hero h1 { font-size: 34px;
+  }
+  .view-museum .hero p { font-size: 15px;
+  }
+  .view-museum .tabs { gap: 10px;
+  }
+  .view-museum .tab { min-height: 66px; flex-direction: row; gap: 8px; flex-wrap: wrap; padding: 8px 10px;
+  }
+  .view-museum .tab-step { font-size: 13px;
+  }
+  .view-museum .tab-name { font-size: 17px;
+  }
+  .view-museum .tab-count { font-size: 15px;
+  }
+  .view-museum .panel { padding: 18px 20px 15px;
+  }
+  .view-museum .stops { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start;
+  }
+  .view-museum .stop { padding: 18px 18px 17px;
+  }
+  .view-museum .case { width: 112px; height: 112px; padding: 9px;
+  }
+  .view-museum .tips { padding: 20px 22px 18px;
+  }
+  .view-museum .tips ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view-museum *, .view-museum *::before, .view-museum *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =====================================================================
+   통합 레이아웃 보정 — 상단 모드 바 높이만큼 각 앱의 상단 여백/고정바를 내림
+   ===================================================================== */
+.view-quiz .page { padding-top: 16px; }
+@media (min-width: 760px) {
+  .view-quiz .page { padding-top: 30px; }
+}
+.view-museum .topbar { top: var(--kh-bar-h); padding-top: 0; }
+.view-museum .stop,
+.view-museum .bonus { scroll-margin-top: calc(64px + var(--kh-bar-h)); }
+@media (min-width: 820px) {
+  .view-museum .page { padding-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+</style>
+</head>
+<body data-tab="quiz">
+<nav class="modebar" aria-label="한국사 학습 모드">
+  <div class="modebar-in" role="tablist" aria-label="한국사 학습 모드">
+    <button type="button" class="mode-tab" role="tab" id="mode-tab-quiz" data-mode="quiz" aria-controls="view-quiz" aria-selected="true" tabindex="0">📚 한국사 퀴즈</button>
+    <button type="button" class="mode-tab" role="tab" id="mode-tab-museum" data-mode="museum" aria-controls="view-museum" aria-selected="false" tabindex="-1">🏛️ 박물관 탐험</button>
+  </div>
+</nav>
+<section class="view view-quiz" id="view-quiz" role="tabpanel" aria-labelledby="mode-tab-quiz">
+<div id="app-quiz"></div>
+</section>
+<section class="view view-museum" id="view-museum" role="tabpanel" aria-labelledby="mode-tab-museum" hidden>
+<div id="app-museum"></div>
+</section>
+<script>
+
+(function () {
+  "use strict";
+  var KEY = "kh.tab";
+  var THEME = {
+    quiz: { light: "#9FD9F5", dark: "#0A1430" },
+    museum: { light: "#ECE5D6", dark: "#171512" }
+  };
+  var tabs = document.querySelectorAll(".mode-tab");
+  var views = {
+    quiz: document.getElementById("view-quiz"),
+    museum: document.getElementById("view-museum")
+  };
+  var metaLight = document.getElementById("meta-theme-light");
+  var metaDark = document.getElementById("meta-theme-dark");
+  var current = "quiz";
+  var scrollMem = { quiz: 0, museum: 0 };
+
+  try {
+    var saved = sessionStorage.getItem(KEY);
+    if (saved === "quiz" || saved === "museum") current = saved;
+  } catch (e) {}
+
+  function apply(mode, persist, restoreScroll) {
+    current = mode;
+    document.documentElement.setAttribute("data-tab", mode);
+    document.body.setAttribute("data-tab", mode);
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-mode") === mode;
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[i].setAttribute("tabindex", on ? "0" : "-1");
+    }
+    for (var k in views) {
+      if (views[k]) views[k].hidden = (k !== mode);
+    }
+    if (THEME[mode]) {
+      if (metaLight) metaLight.setAttribute("content", THEME[mode].light);
+      if (metaDark) metaDark.setAttribute("content", THEME[mode].dark);
+    }
+    if (persist) {
+      try { sessionStorage.setItem(KEY, mode); } catch (e) {}
+    }
+    if (restoreScroll) {
+      try { window.scrollTo(0, scrollMem[mode] || 0); } catch (e) {}
+    }
+  }
+
+  function switchTab(mode) {
+    if (mode === current || (mode !== "quiz" && mode !== "museum")) return;
+    scrollMem[current] = window.scrollY || window.pageYOffset || 0;
+    apply(mode, true, true);
+  }
+
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function () {
+      switchTab(this.getAttribute("data-mode"));
+    });
+  }
+
+  var bar = document.querySelector(".modebar");
+  if (bar) {
+    bar.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var next = current === "quiz" ? "museum" : "quiz";
+      switchTab(next);
+      var el = document.getElementById("mode-tab-" + next);
+      if (el && el.focus) el.focus();
+      if (e.preventDefault) e.preventDefault();
+    });
+  }
+
+  apply(current, false, false);
+})();
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+
+  var STAGES = [
+  {
+    "id": "stage1",
+    "num": 1,
+    "unit": 1,
+    "title": "선사 시대와 고조선",
+    "topics": "구석기·신석기 비교 · 청동기 계급 · 고조선 8조법 · 단군 이야기",
+    "story": [
+      "아주 먼 옛날, 지구의 기온이 오르고 빙하가 녹으면서 사람들의 살아가는 모습도 조금씩 달라졌어.",
+      "돌을 다루는 솜씨가 좋아지고, 강가에 자리를 잡아 농사로 먹거리를 얻는 사람들이 늘어났지.",
+      "사람들 사이에 힘의 차이가 생기고 부족을 아우르는 나라가 나타나면서, 함께 지켜야 할 약속이 법으로 남았단다."
+    ],
+    "questions": [
+      {
+        "id": "s1q1",
+        "type": "ox",
+        "q": "구석기 시대와 신석기 시대 사람들 모두, 한곳에 정착하지 않고 먹을거리를 찾아 옮겨 다니며 살았어.",
+        "options": [
+          "맞아요",
+          "아니에요"
+        ],
+        "answer": 1,
+        "explain": "옮겨 다니며 산 것은 구석기 시대까지야. 신석기 시대 사람들은 강가나 바닷가에 움집을 짓고 정착해 농사를 지었단다."
+      },
+      {
+        "id": "s1q2",
+        "type": "choice",
+        "q": "옛 마을 터에서 빗살무늬 토기, 가락바퀴, 움집터가 함께 발견되었어. 이 마을 사람들의 생활을 바르게 짐작한 것은?",
+        "options": [
+          "농사를 짓지 않고 사냥만 하며 옮겨 다녔다.",
+          "청동 무기로 다른 부족을 정복했다.",
+          "농사를 짓고 한곳에 정착해 살았다.",
+          "철제 농기구로 넓은 논밭을 갈았다."
+        ],
+        "answer": 2,
+        "explain": "빗살무늬 토기는 곡식을 담는 그릇, 가락바퀴는 실을 뽑는 도구, 움집터는 한곳에 머물렀다는 흔적이야. 모두 신석기 시대 사람들의 생활을 보여 준단다."
+      },
+      {
+        "id": "s1q3",
+        "type": "choice",
+        "q": "청동기 시대에 고인돌과 비파형 동검이 널리 만들어졌어. 이 유물들로 짐작할 수 있는 당시 사회의 모습으로 가장 알맞은 것은?",
+        "options": [
+          "큰 돌을 옮길 만큼 힘 있는 지배층이 나타나 계급이 생겼다.",
+          "모든 사람이 똑같이 일하고 똑같이 나누어 먹었다.",
+          "농사가 처음 시작되어 사람들이 한곳에 모여 살기 시작했다.",
+          "부족끼리 싸우지 않아 무기가 필요 없었다."
+        ],
+        "answer": 0,
+        "explain": "고인돌은 큰 돌을 옮기고 쌓을 힘 있는 지배층의 무덤이고, 비파형 동검은 지배층이 권위를 드러내며 쓴 청동 무기야. 계급이 생기고 지배자가 나타났음을 알 수 있지."
+      },
+      {
+        "id": "s1q4",
+        "type": "choice",
+        "q": "다음은 고조선의 8조법 중 오늘날까지 전해지는 조항이다. 이 법으로 알 수 있는 고조선 사회의 모습으로 옳지 않은 것은?\n• 사람을 죽인 자는 사형에 처한다.\n• 남에게 상처를 입힌 자는 곡식으로 갚는다.\n• 도둑질한 자는 노비로 삼는다.",
+        "options": [
+          "사람의 생명을 소중하게 여겼다.",
+          "곡식을 귀한 재산으로 여겨, 다치게 한 것은 곡식으로 갚게 했다.",
+          "개인의 재산을 빼앗으면 처벌받았고, 노비라는 신분도 있었다.",
+          "모든 사람이 신분과 상관없이 똑같은 처벌을 받았다."
+        ],
+        "answer": 3,
+        "explain": "도둑질한 사람을 ‘노비’로 삼는다는 것은 사람 사이에 신분 차이가 있었다는 뜻이야. 그래서 ‘모두 똑같이 처벌받았다’는 ④가 틀렸단다."
+      },
+      {
+        "id": "s1q5",
+        "type": "choice",
+        "q": "단군왕검이 고조선을 세웠다는 이야기에 담긴 뜻으로 가장 알맞은 것은?",
+        "options": [
+          "널리 사람을 이롭게 하려는 마음을 가졌고, 농사를 중요하게 여겼다.",
+          "바다에서만 먹을거리를 찾으며 다른 부족과 어울리지 않았다.",
+          "곰이 실제로 사람이 되어 나라를 세웠다는 사실을 정확히 적은 기록이다.",
+          "부족끼리 서로 싸우느라 하나로 뭉치지 못했다."
+        ],
+        "answer": 0,
+        "explain": "‘홍익인간(널리 사람을 이롭게 함)’과 비·바람·구름을 다스리는 이야기에는 농사와 의료를 중시한 고조선의 모습이 담겨 있어. 곰과 호랑이 이야기는 환웅과 단군의 신성함을 나타낸 것이란다."
+      },
+      {
+        "id": "s1q6",
+        "type": "ox",
+        "q": "고조선의 8조법은 8가지 조항이 모두 글자 그대로 오늘날까지 전해져.",
+        "options": [
+          "맞아요",
+          "아니에요"
+        ],
+        "answer": 1,
+        "explain": "오늘날 전해지는 것은 8조 중 3조뿐이야. 나머지 조항은 알 수 없지만, 이 법을 통해 생명과 재산을 중요하게 여긴 고조선의 모습을 알 수 있단다."
+      }
+    ]
+  },
+  {
+    "id": "stage2",
+    "num": 2,
+    "unit": 1,
+    "title": "삼국과 가야",
+    "topics": "한강 유역 다툼 · 삼국 전성기 순서 · 나당 전쟁 · 가야",
+    "story": [
+      "한반도 곳곳에 크고 작은 나라들이 들어서고, 각 나라의 왕은 군사를 이끌고 이웃 땅을 넓혀 나갔어.",
+      "바다와 맞닿고 배가 드나들기 좋은 땅은 어느 나라에게나 가장 갖고 싶은 자리였지.",
+      "힘을 키운 나라는 다른 나라와 손을 잡기도 하고, 마침내 여러 나라를 하나로 뭉치기까지 했단다."
+    ],
+    "questions": [
+      {
+        "id": "s2q1",
+        "type": "choice",
+        "q": "삼국의 왕과 그 왕 때의 일을 바르게 짝지은 것은?",
+        "options": [
+          "고구려 장수왕 – 수도를 웅진으로 옮기고 나라의 기틀을 다졌다.",
+          "신라 법흥왕 – 화랑도를 국가 조직으로 개편하고 한강 유역을 차지했다.",
+          "백제 근초고왕 – 중국·일본과 교류하며 백제의 전성기를 이끌었다.",
+          "고구려 광개토대왕 – 살수에서 수나라 군대를 크게 물리쳤다."
+        ],
+        "answer": 2,
+        "explain": "근초고왕 때 백제는 삼국 가운데 가장 먼저 전성기를 맞았어. ①은 장수왕이 한 일(평양 천도), ②는 법흥왕이 아니라 진흥왕이 한 일, ④는 고구려 을지문덕의 일이란다."
+      },
+      {
+        "id": "s2q2",
+        "type": "choice",
+        "q": "삼국이 가장 힘이 강했던 전성기의 순서로 바르게 나열한 것은?",
+        "options": [
+          "백제 근초고왕 → 고구려 광개토대왕 → 신라 진흥왕",
+          "고구려 광개토대왕 → 백제 근초고왕 → 신라 진흥왕",
+          "신라 진흥왕 → 백제 근초고왕 → 고구려 장수왕",
+          "백제 근초고왕 → 신라 진흥왕 → 고구려 장수왕"
+        ],
+        "answer": 0,
+        "explain": "4세기 백제 근초고왕 → 5세기 고구려 광개토대왕·장수왕 → 6세기 신라 진흥왕 순서야. 한강 유역의 주인이 백제 → 고구려 → 신라로 바뀐 것과 함께 기억해 둬!"
+      },
+      {
+        "id": "s2q3",
+        "type": "choice",
+        "q": "삼국이 한강 유역을 차지하기 위해 치열하게 다툰 까닭으로 가장 알맞은 것은?",
+        "options": [
+          "한강 유역에는 쇠가 많이 나서 무기를 만들기에 좋았기 때문에",
+          "고구려의 오래된 수도가 한강 유역에 있었기 때문에",
+          "한강 유역은 사람이 전혀 살지 않는 빈 땅이었기 때문에",
+          "땅이 비옥해 농사짓기 좋고, 강과 바다를 통해 중국과 교류하기에 유리했기 때문에"
+        ],
+        "answer": 3,
+        "explain": "한강 유역은 농사짓기 좋은 넓은 평야이고, 배를 타고 중국과 오가는 길목이었어. 농사와 교류, 군사 모두에 꼭 필요한 땅이었단다."
+      },
+      {
+        "id": "s2q4",
+        "type": "choice",
+        "q": "신라가 삼국을 통일해 가는 과정에 대한 설명으로 옳은 것은?",
+        "options": [
+          "신라는 백제와 손을 잡고 고구려를 먼저 무너뜨린 뒤 당을 공격했다.",
+          "신라는 당과 연합해 백제를 먼저 무너뜨리고, 이어 고구려도 무너뜨렸다.",
+          "당은 신라를 도와 매소성과 기벌포에서 백제군을 물리쳤다.",
+          "신라는 당과 사이좋게 한반도를 나누어 통일을 마쳤다."
+        ],
+        "answer": 1,
+        "explain": "신라는 당과 연합해 백제(660) → 고구려(668) 차례로 무너뜨렸어. 이어 당이 한반도 전체를 차지하려 하자 나당 전쟁을 벌여 매소성·기벌포에서 이기고 삼국을 통일했지."
+      },
+      {
+        "id": "s2q5",
+        "type": "choice",
+        "q": "가야에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "질 좋은 철이 많이 나서 철을 다루는 기술이 발달했다.",
+          "덩이쇠를 화폐처럼 쓰며 중국·일본과 바다를 통해 교역했다.",
+          "철갑옷과 투구 같은 뛰어난 철제 무기와 갑옷을 만들었다.",
+          "여러 가야 가운데 하나가 힘을 키워 삼국을 통일했다."
+        ],
+        "answer": 3,
+        "explain": "가야는 여러 작은 나라가 모인 연맹 왕국이었고, 결국 신라에 합쳐졌어. 삼국을 통일한 나라는 신라란다."
+      },
+      {
+        "id": "s2q6",
+        "type": "ox",
+        "q": "고구려는 광개토대왕 때 남진 정책을 펼쳐 한강 유역 전체를 차지했어.",
+        "options": [
+          "맞아요",
+          "아니에요"
+        ],
+        "answer": 1,
+        "explain": "한강 유역 전체를 차지한 것은 장수왕 때야. 장수왕은 수도를 평양으로 옮기고 남진 정책을 펼쳤지. 광개토대왕은 만주와 한반도 북쪽으로 영토를 크게 넓힌 왕이란다."
+      }
+    ]
+  },
+  {
+    "id": "stage3",
+    "num": 3,
+    "unit": 1,
+    "title": "통일신라와 발해",
+    "topics": "불국사·석굴암 · 장보고 청해진 · 발해 고구려 계승 · 해동성국",
+    "story": [
+      "하나로 뭉친 나라는 힘이 커져, 사람들은 커다란 절과 돌로 빚은 불상을 남겼어.",
+      "바다를 오가는 배가 늘어나자, 넘치는 바다를 지키며 먼 나라까지 무역을 펼친 인물이 나타났지.",
+      "북쪽에서는 먼저 있던 나라가 무너진 자리에 새 나라가 들어서며 그 문화와 전통을 이어받았단다."
+    ],
+    "questions": [
+      {
+        "id": "s3q1",
+        "type": "choice",
+        "q": "통일신라의 대표 문화유산인 불국사와 석굴암에 대한 설명으로 옳은 것은?",
+        "options": [
+          "불국사는 흙으로 빚은 동굴이고, 석굴암은 나무로 지은 궁궐이다.",
+          "두 유적은 고구려의 수도인 평양에 세워졌다.",
+          "두 유적은 신라가 삼국을 통일하기 전에 군사 시설로 만들었다.",
+          "불국사는 석가탑과 다보탑이 있고, 석굴암은 화강암을 다듬어 만든 인공 석굴 안에 부처님을 모셨다."
+        ],
+        "answer": 3,
+        "explain": "불국사와 석굴암은 경주에 있는 통일신라의 대표 불교 유적이야. 정교한 석조 건축과 조각이 어우러져 1995년 유네스코 세계 유산이 되었단다."
+      },
+      {
+        "id": "s3q2",
+        "type": "choice",
+        "q": "장보고가 청해진을 세운 까닭과 역할로 가장 알맞은 것은?",
+        "options": [
+          "거란의 침입에 대비해 북쪽 국경에 성을 쌓으려고",
+          "고구려의 유민을 이끌고 북쪽에 새 나라를 세우려고",
+          "해적을 없애고 신라·중국·일본을 잇는 해상 무역을 넓히려고",
+          "몽골의 침입을 부처님의 힘으로 막으려고"
+        ],
+        "answer": 2,
+        "explain": "장보고는 완도에 청해진을 세워 해적을 소탕하고, 신라·당·일본 세 나라를 오가는 해상 무역을 활발히 했어. 바다를 지키는 군사 기지이자 무역 기지였지."
+      },
+      {
+        "id": "s3q3",
+        "type": "choice",
+        "q": "발해가 고구려를 이은 나라임을 보여 주는 증거로 가장 알맞은 것은?",
+        "options": [
+          "온돌 시설, 연꽃무늬 수막새, 모줄임 천장 같은 고구려 문화를 이어받았다.",
+          "고인돌과 비파형 동검을 만들었다.",
+          "불국사와 석굴암을 지었다.",
+          "상감 기법으로 푸른빛 청자를 만들었다."
+        ],
+        "answer": 0,
+        "explain": "온돌과 연꽃무늬 수막새, 모줄임 천장은 고구려의 생활·건축 문화야. 발해가 이를 이어받고 스스로 고구려를 잇는다고 밝힌 것은 고구려를 계승했음을 보여 준단다."
+      },
+      {
+        "id": "s3q4",
+        "type": "choice",
+        "q": "발해가 ‘해동성국’이라고 불린 까닭으로 가장 알맞은 것은?",
+        "options": [
+          "바다 건너 일본을 정복하고 그 땅을 다스렸기 때문에",
+          "고구려를 무너뜨린 공으로 중국의 황제가 이름을 내렸기 때문에",
+          "전성기에 영토를 넓히고 문화를 꽃피워, 중국이 ‘바다 동쪽의 융성한 나라’라고 부를 만큼 강했기 때문에",
+          "신라의 경주를 다스리며 불국사를 지었기 때문에"
+        ],
+        "answer": 2,
+        "explain": "‘해동성국’은 중국이 발해를 부른 이름으로 ‘바다 동쪽의 번성한 나라’라는 뜻이야. 선왕 때 최대 영토를 이루고 문화가 크게 발전했단다."
+      },
+      {
+        "id": "s3q5",
+        "type": "ox",
+        "q": "발해는 고구려의 문화를 이어받으면서도 당의 문화를 받아들여 함께 발전시켰어.",
+        "options": [
+          "맞아요",
+          "아니에요"
+        ],
+        "answer": 0,
+        "explain": "발해는 고구려의 전통을 이으면서 당과 활발히 교류했어. 그래서 고구려식 온돌과 당의 영향을 받은 벽돌 건축 등이 함께 발전했단다."
+      },
+      {
+        "id": "s3q6",
+        "type": "choice",
+        "q": "다음 일이 일어난 순서를 바르게 나열한 것은?\n㉠ 신라의 삼국 통일   ㉡ 장보고의 청해진 설치   ㉢ 발해의 건국   ㉣ 발해의 멸망",
+        "options": [
+          "㉠ → ㉡ → ㉢ → ㉣",
+          "㉠ → ㉢ → ㉡ → ㉣",
+          "㉢ → ㉠ → ㉡ → ㉣",
+          "㉠ → ㉢ → ㉣ → ㉡"
+        ],
+        "answer": 1,
+        "explain": "삼국 통일(676) → 발해 건국(698) → 청해진 설치(828) → 발해 멸망(926) 순서야. 발해가 세워진 뒤에도 통일신라는 이어졌고, 장보고는 그 뒤에 활약했지."
+      }
+    ]
+  },
+  {
+    "id": "stage4",
+    "num": 4,
+    "unit": 1,
+    "title": "고려",
+    "topics": "왕건 · 서희 담판 · 귀주대첩 · 청자·직지·팔만대장경 · 삼별초",
+    "story": [
+      "혼란스러운 세상을 하나로 모으려는 여러 세력 가운데, 한 사람이 힘을 키워 새로운 나라를 열었어.",
+      "북쪽에서는 강한 이웃 나라가 자주 쳐들어와, 고려는 때로는 칼을 들고 때로는 말로 맞섰지.",
+      "오랜 세월 나라가 이어지며 사람들은 빼어난 그릇과 책, 그리고 세계가 놀랄 기록을 남겼단다."
+    ],
+    "questions": [
+      {
+        "id": "s4q1",
+        "type": "choice",
+        "q": "태조 왕건이 나라의 기반을 다지기 위해 한 일로 가장 알맞은 것은?",
+        "options": [
+          "노비안검법을 실시해 억울하게 노비가 된 사람들을 풀어 주었다.",
+          "과거제도를 처음으로 시행해 새로운 관리들을 뽑았다.",
+          "호족들의 딸과 혼인하고 왕의 성씨를 내리는 등 호족을 나라의 편으로 끌어들였다.",
+          "전국에 12목을 설치하고 지방관을 보내 지방을 직접 다스렸다."
+        ],
+        "answer": 2,
+        "explain": "왕건은 호족과 혼인하고 성씨를 내리며 호족을 포섭했어. 또 북진 정책을 펼쳐 고구려의 옛 땅을 되찾으려 했지. ①·②는 광종, ④는 성종의 일이란다."
+      },
+      {
+        "id": "s4q2",
+        "type": "choice",
+        "q": "거란의 침입 때 서희가 외교 담판에서 내세운 근거로 가장 알맞은 것은?",
+        "options": [
+          "고려는 신라를 이은 나라이므로, 한강 유역을 내놓아야 한다는 것",
+          "고려는 고구려를 이은 나라이므로, 고구려의 옛 땅은 고려의 땅이라는 것",
+          "고려가 발해의 영토를 모두 물려받았으니 요동을 넘겨주겠다는 것",
+          "거란과 오랜 세월 가족처럼 지내 왔으니 싸우지 말자는 것"
+        ],
+        "answer": 1,
+        "explain": "서희는 ‘고려는 고구려의 뒤를 이은 나라이고, 이 땅에는 고려 사람이 살고 있다’는 논리로 담판해 거란을 물러가게 하고 강동 6주를 차지했어. 외교로 이룬 큰 승리였지."
+      },
+      {
+        "id": "s4q3",
+        "type": "choice",
+        "q": "다음 전투를 일어난 순서대로 바르게 나열한 것은?\n㉠ 을지문덕이 수나라 군대를 물리친 전투\n㉡ 강감찬이 귀주에서 거란군을 물리친 전투\n㉢ 이순신이 한산도에서 왜군을 물리친 전투",
+        "options": [
+          "㉡ → ㉠ → ㉢",
+          "㉠ → ㉢ → ㉡",
+          "㉢ → ㉡ → ㉠",
+          "㉠ → ㉡ → ㉢"
+        ],
+        "answer": 3,
+        "explain": "살수대첩(고구려, 612) → 귀주대첩(고려, 1019) → 한산도대첩(조선, 1592) 순서야. 나라와 시대를 짝지어 기억하면 헷갈리지 않아!"
+      },
+      {
+        "id": "s4q4",
+        "type": "choice",
+        "q": "고려의 문화유산에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "고려청자는 상감 기법으로 무늬를 새긴 푸른빛 그릇으로 유명하다.",
+          "직지심체요절은 팔만대장경을 만들 때 쓴 나무판으로, 오늘날 해인사에 보관되어 있다.",
+          "직지심체요절은 고려 말에 금속활자로 인쇄한 책이다.",
+          "팔만대장경은 몽골의 침입을 부처님의 힘으로 막으려고 나무판에 새겼다."
+        ],
+        "answer": 1,
+        "explain": "직지는 1377년 청주 흥덕사에서 금속활자로 찍은 책이고(현존하는 세계에서 가장 오래된 금속활자 인쇄물), 해인사에 보관된 나무판은 팔만대장경이야. ②는 두 문화재를 섞어 놓은 설명이란다."
+      },
+      {
+        "id": "s4q5",
+        "type": "choice",
+        "q": "몽골에 맞서 싸운 삼별초가 이동한 경로를 바르게 나열한 것은?",
+        "options": [
+          "개경 → 강화도 → 제주도",
+          "강화도 → 개경 → 진도",
+          "강화도 → 진도 → 제주도",
+          "진도 → 강화도 → 제주도"
+        ],
+        "answer": 2,
+        "explain": "삼별초는 몽골과 화친한 정부에 반발해 강화도에서 항쟁을 시작해, 진도로 옮기고 다시 제주도로 가서 끝까지 맞섰어."
+      },
+      {
+        "id": "s4q6",
+        "type": "ox",
+        "q": "고려는 거란의 침입으로 개경이 함락되자, 도읍을 강화도로 옮기고 몽골에 맞서 싸웠어.",
+        "options": [
+          "맞아요",
+          "아니에요"
+        ],
+        "answer": 1,
+        "explain": "강화도로 도읍을 옮긴 것은 몽골의 침입 때야. 거란의 침입은 서희의 담판과 강동 6주, 강감찬의 귀주대첩으로 막아 냈단다."
+      }
+    ]
+  },
+  {
+    "id": "stage5",
+    "num": 5,
+    "unit": 2,
+    "title": "조선 건국과 세종",
+    "topics": "위화도 회군·한양 천도 · 유교 질서와 경국대전 · 훈민정음 · 장영실 과학 기구",
+    "story": [
+      "고려의 군사들이 큰 전투를 앞두고 돌아서자, 한 장수가 힘을 모아 나라의 주인이 바뀌었어.",
+      "새 나라는 유교를 바탕으로 예법과 가족 질서를 중요하게 여기며, 왕을 중심으로 나라의 틀을 다졌지.",
+      "백성을 위한 글자를 만들고 하늘과 땅을 재는 기구를 갖춘 임금의 시대에는 문화와 과학이 크게 꽃을 피웠단다."
+    ],
+    "questions": [
+      {
+        "id": "s5q1",
+        "type": "choice",
+        "q": "조선을 세운 태조 이성계가 나라를 열게 된 과정으로 가장 알맞은 것은?",
+        "options": [
+          "신라의 왕족이었으나 후백제를 무너뜨리고 새 나라를 세웠다.",
+          "몽골의 장수로 들어와 고려 왕을 몰아내고 나라를 세웠다.",
+          "위화도에서 군대를 돌려 권력을 잡고, 고려 왕을 밀어내고 새 나라를 세웠다.",
+          "거란의 침입을 막아 낸 공으로 백성들의 추대를 받아 왕이 되었다."
+        ],
+        "answer": 2,
+        "explain": "이성계는 요동 정벌에 나섰다가 위화도에서 군대를 돌린 뒤(위화도 회군) 권력을 잡았고, 1392년 고려를 무너뜨리고 조선을 세웠어. ①·②·④는 이성계와 관계없는 다른 시대의 이야기란다."
+      },
+      {
+        "id": "s5q2",
+        "type": "choice",
+        "q": "조선 태조가 도읍을 한양으로 옮겨 지은 시설을 바르게 짝지은 것은?",
+        "options": [
+          "경복궁 – 왕이 사는 궁궐, 종묘 – 왕실 조상에게 제사 지내는 곳, 사직 – 땅과 곡식의 신에게 제사 지내는 곳",
+          "경복궁 – 불교 사찰, 석굴암 – 왕의 거처, 사직 – 외국 사신을 맞이하던 곳",
+          "종묘 – 시장, 사직 – 군사 훈련장, 경복궁 – 유학을 가르치던 학교",
+          "불국사 – 왕의 궁궐, 종묘 – 의학을 배우는 곳, 사직 – 바다와 강의 신을 섬기던 성"
+        ],
+        "answer": 0,
+        "explain": "한양에는 왕이 정사를 보는 궁궐, 왕실 조상에게 제사 지내는 종묘, 땅과 곡식의 신에게 제사 지내는 사직을 두었어. 유교를 나라의 기본 정신으로 삼은 조선의 모습을 잘 보여 준단다. ②·③·④는 시설의 역할을 다른 것으로 바꿔 놓았어."
+      },
+      {
+        "id": "s5q3",
+        "type": "choice",
+        "q": "조선 사회가 유교 질서를 바탕으로 운영된 모습으로 옳지 않은 것은?",
+        "options": [
+          "성종 때 《경국대전》을 완성해 나라의 기본 법과 제도를 정리했다.",
+          "조상 제사를 소중히 여기고, 아버지와 아들·남편과 아내 등 가족 간의 예를 강조했다.",
+          "남존여비와 적서 차별로 여성과 첩의 자식에 대한 차별이 있었다.",
+          "모든 사람이 신분 차별 없이 과거 시험을 볼 수 있었다."
+        ],
+        "answer": 3,
+        "explain": "조선은 유교 윤리를 바탕으로 신분과 성별에 따른 질서를 엄격히 했어. 양반·중인·상민·천민의 신분이 있었고, 과거 시험은 주로 양반이 보았으며 상민과 천민은 관리가 되기 어려웠단다. 그래서 ‘모두가 차별 없이 시험을 봤다’는 ④가 틀렸어."
+      },
+      {
+        "id": "s5q4",
+        "type": "choice",
+        "q": "세종이 훈민정음을 만든 까닭과 그 의의로 가장 알맞은 것은?",
+        "options": [
+          "중국 한자의 발음을 정확히 적기 위해 만들었고, 관리들만 사용했다.",
+          "백성이 어려운 한자를 익히지 못하더라도 자기 생각을 쉽게 적을 수 있도록 만들었고, 오늘날 한글의 바탕이 되었다.",
+          "불교 경전을 번역해 절에 보급하기 위해 만들었고, 조선 후기에 사라졌다.",
+          "외국과 외교 문서를 주고받기 위해 만들었고, 왕실 기록에만 쓰였다."
+        ],
+        "answer": 1,
+        "explain": "훈민정음은 ‘백성을 가르치는 바른 소리’라는 뜻으로, 세종이 누구나 쉽게 배워 쓸 수 있도록 만들었어. 1443년에 창제하고 1446년에 반포했으며, 오늘날 한글의 뿌리가 되었단다."
+      },
+      {
+        "id": "s5q5",
+        "type": "choice",
+        "q": "세종 때 장영실이 만든 과학 기구와 그 쓰임을 바르게 짝지은 것은?",
+        "options": [
+          "측우기 – 비 온 양을 재는 기구, 자격루 – 시간을 알려 주는 물시계, 앙부일구 – 해 그림자로 시각을 알려 주는 해시계",
+          "측우기 – 하늘의 별을 관측하는 기구, 자격루 – 땅의 넓이를 재는 자, 앙부일구 – 비가 온 양을 재는 그릇",
+          "측우기 – 시간을 알려 주는 물시계, 자격루 – 해 그림자로 시각을 알려 주는 해시계, 앙부일구 – 비 온 양을 재는 기구",
+          "측우기 – 해 그림자로 시각을 알려 주는 해시계, 자격루 – 비 온 양을 재는 기구, 앙부일구 – 시간을 알려 주는 물시계"
+        ],
+        "answer": 0,
+        "explain": "측우기는 가뭄과 홍수에 대비하려고 전국에 보내 비 온 양을 잰 기구, 자격루는 시간을 알려 주는 물시계, 앙부일구는 해 그림자로 시각을 알려 주는 해시계야. ①이 바르게 짝지은 것이고, ②·③·④는 이름과 쓰임이 서로 뒤섞여 있단다."
+      },
+      {
+        "id": "s5q6",
+        "type": "choice",
+        "q": "조선 전기 왕과 그때 한 일을 짝지은 것으로 옳지 않은 것은?",
+        "options": [
+          "태조 – 한양으로 도읍을 옮기고 경복궁을 지었다.",
+          "태종 – 사병을 없애고 신문고를 설치해 왕권을 강화했다.",
+          "세종 – 훈민정음을 만들고 4군 6진을 개척했다.",
+          "태종 – 훈민정음을 만들고 측우기를 보급했다."
+        ],
+        "answer": 3,
+        "explain": "훈민정음과 측우기는 세종 때의 일이야. 태종은 사병을 없애고 신문고를 설치해 왕권을 강화했단다. ①은 태조, ②는 태종, ③은 세종의 일이 모두 바르고, ④만 다른 왕의 일을 가져왔어."
+      }
+    ]
+  },
+  {
+    "id": "stage6",
+    "num": 6,
+    "unit": 2,
+    "title": "왜란·호란과 조선 후기",
+    "topics": "임진왜란·병자호란 · 영조·정조 개혁 · 실학 · 사회 변화 · 서민 문화",
+    "story": [
+      "바다 건너와 기습한 적이 오래 이어지자, 백성들이 의병으로 일어섰고 바다에서는 거북선이 활약했어.",
+      "강한 이웃 나라의 공격을 받아 임금이 산성에 갇히기도 했지만, 그 뒤 나라는 새 제도로 백성을 아우르려 애썼지.",
+      "농사와 장사가 널리 퍼지고 신분이 흔들리자, 사람들은 노래와 그림, 이야기로 자기 생활과 마음을 담아내기 시작했단다."
+    ],
+    "questions": [
+      {
+        "id": "s6q1",
+        "type": "choice",
+        "q": "임진왜란 때 이순신이 이끄는 수군이 거둔 승리를 일어난 순서대로 바르게 나열한 것은?\n㉠ 한산도에서 왜군을 크게 물리쳤다.\n㉡ 명량에서 적의 배가 몰려오는 좁은 물길을 막아 냈다.\n㉢ 노량 바다에서 왜군과의 마지막 싸움을 벌였다.",
+        "options": [
+          "㉠ → ㉢ → ㉡",
+          "㉠ → ㉡ → ㉢",
+          "㉡ → ㉠ → ㉢",
+          "㉢ → ㉡ → ㉠"
+        ],
+        "answer": 1,
+        "explain": "한산도대첩(1592) → 명량대첩(1597) → 노량해전(1598) 순서야. 임진왜란은 1592년에 시작해 1598년에 끝났고, 이순신은 세 번의 큰 싸움에서 모두 적을 물리쳤단다. 그래서 ②가 정답이야."
+      },
+      {
+        "id": "s6q2",
+        "type": "choice",
+        "q": "병자호란에 대한 설명으로 옳은 것은?",
+        "options": [
+          "거란이 쳐들어와 서희의 담판으로 강동 6주를 얻었다.",
+          "몽골이 쳐들어와 도읍을 강화도로 옮기고 40여 년 동안 맞섰다.",
+          "청이 쳐들어와 인조가 남한산성에서 항복했고, 소현세자와 봉림대군이 청으로 끌려갔다.",
+          "왜가 쳐들어와 7년 동안 싸웠고, 조선은 훈련도감을 만들었다."
+        ],
+        "answer": 2,
+        "explain": "병자호란(1636)은 청의 침입으로 일어났어. 인조는 남한산성에서 맞서다 결국 항복했고(삼전도의 굴욕), 소현세자와 봉림대군이 청으로 인질로 끌려갔단다. ①은 고려와 거란, ②는 고려와 몽골, ④는 임진왜란이야."
+      },
+      {
+        "id": "s6q3",
+        "type": "choice",
+        "q": "조선 후기 영조와 정조가 나라를 다스린 모습으로 옳지 않은 것은?",
+        "options": [
+          "영조는 탕평비를 세워 붕당 싸움을 줄이려 했고, 균역법을 실시해 군역 부담을 덜어 주었다.",
+          "정조는 규장각을 두어 인재를 길러 내고, 거중기를 이용해 수원 화성을 쌓았다.",
+          "정조는 장용영을 만들어 왕권을 뒷받침하는 군대를 길렀다.",
+          "영조와 정조는 탕평책으로 한 붕당만 중용해 다른 붕당을 모두 몰아냈다."
+        ],
+        "answer": 3,
+        "explain": "탕평책은 어느 한쪽만 편드는 것이 아니라 여러 붕당을 고루 등용해 싸움을 줄이려는 정책이야. 영조는 균역법, 정조는 규장각·수원 화성·장용영으로 개혁을 이어 갔단다. 그래서 ④가 틀렸어."
+      },
+      {
+        "id": "s6q4",
+        "type": "choice",
+        "q": "조선 후기에 등장한 실학과 실학자에 대한 설명으로 가장 알맞은 것은?",
+        "options": [
+          "실학은 백성의 생활을 널리 이롭게 하려고 현실 문제를 연구한 학문이다.",
+          "실학자들은 중국의 옛 책만 외우며 농사와 상업을 천하게 여겼다.",
+          "정약용은 《열하일기》를 쓰고 청의 발달한 모습을 소개했다.",
+          "박지원은 《목민심서》에서 관리가 지켜야 할 도리를 적었다."
+        ],
+        "answer": 0,
+        "explain": "실학은 ‘실제로 쓸모 있는 학문’이라는 뜻으로, 백성의 생활을 나아지게 하려고 실제 문제를 연구했어. 《목민심서》는 정약용, 《열하일기》는 박지원의 책이란다. ②·③·④는 실학과 반대되거나 책과 인물을 엇갈리게 짝지었어."
+      },
+      {
+        "id": "s6q5",
+        "type": "choice",
+        "q": "조선 후기 사회 모습으로 옳지 않은 것은?",
+        "options": [
+          "모내기법이 널리 퍼져 벼농사 수확량이 늘고, 이모작도 가능해졌다.",
+          "장시가 열리고 보부상이 활약했으며, 상평통보가 널리 쓰였다.",
+          "상공업이 발달하면서 돈을 모은 상민이 양반 행세를 하려는 사람도 나타났다.",
+          "신분제가 더욱 굳어져 상민과 노비가 줄어드는 대신 양반 수가 크게 줄었다."
+        ],
+        "answer": 3,
+        "explain": "조선 후기에는 모내기와 이모작으로 농사가 늘고, 장시와 상평통보로 장사가 활발해졌어. 부를 얻은 상민이 양반을 사거나 족보를 만들었고, 노비가 줄어드는 등 신분제가 흔들렸단다. 양반 수는 오히려 늘었기에 ④가 틀렸어."
+      },
+      {
+        "id": "s6q6",
+        "type": "choice",
+        "q": "조선 후기 서민 문화에 대한 설명으로 가장 알맞은 것은?",
+        "options": [
+          "유교의 영향을 받은 양반들만 즐기는 글이 대부분이었다.",
+          "서민들은 글이 없어 자기 생각을 표현할 방법이 없었다.",
+          "한글 소설과 판소리, 탈춤이 서민들의 사랑을 받았고, 풍속화에는 시장과 일하는 모습이 담겼다.",
+          "김홍도와 신윤복은 궁궐을 그린 그림을 주로 남겼다."
+        ],
+        "answer": 2,
+        "explain": "한글을 아는 서민이 늘면서 《홍길동전》 같은 한글 소설, 판소리, 탈춤이 유행했어. 김홍도와 신윤복은 사람들이 일하고 노는 모습을 담은 풍속화를 그렸단다. 그래서 ③이 정답이고, ①·②는 서민 문화와 반대며 ④의 풍속화는 궁궐이 아니라 사람들의 생활 모습을 그렸어."
+      }
+    ]
+  },
+  {
+    "id": "stage7",
+    "num": 7,
+    "unit": 2,
+    "title": "개항기와 대한제국",
+    "topics": "흥선대원군 · 강화도 조약 · 갑신정변·동학농민운동 · 갑오개혁 · 대한제국·독립협회 · 개항 후 생활",
+    "story": [
+      "힘 있는 이웃 나라들이 바다를 열라며 다가오자, 조선은 문을 닫아걸기도 하고 다른 나라와 약속을 맺기도 했어.",
+      "새로운 세상을 배우려는 사람과 옛 질서를 지키려는 사람이 맞서며, 나라를 바꾸려는 움직임이 잇따라 일어났지.",
+      "마침내 임금이 스스로 황제라 하고 나라의 이름을 새로 지었지만, 다른 나라의 간섭으로 길을 잃어 가기도 했단다."
+    ],
+    "questions": [
+      {
+        "id": "s7q1",
+        "type": "choice",
+        "q": "흥선대원군의 정책에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "경복궁을 다시 지어 왕실의 권위를 높이려 했다.",
+          "강화도 조약을 맺어 나라의 문을 스스로 넓게 열었다.",
+          "서원을 철폐해 양반들의 세력을 줄이고 왕권을 강화했다.",
+          "병인양요와 신미양요를 겪은 뒤 척화비를 세워 외국과의 교류를 거부했다."
+        ],
+        "answer": 1,
+        "explain": "강화도 조약은 흥선대원군이 물러난 뒤 고종과 정부가 일본과 맺은 조약이야. 흥선대원군은 서원 철폐, 경복궁 중건, 척화비 건립으로 외세를 막고 왕권을 강화하려 했단다. 그래서 ②가 틀렸어."
+      },
+      {
+        "id": "s7q2",
+        "type": "choice",
+        "q": "1876년에 맺은 강화도 조약에 대한 설명으로 가장 알맞은 것은?",
+        "options": [
+          "조선이 일본과 맺은 첫 근대적 조약이지만, 일본에 해안 측량권과 치외법권을 주는 불평등 조약이었다.",
+          "조선과 청이 맺은 조약으로, 조선이 청의 보호를 받게 되었다.",
+          "조선이 스스로 원해서 맺은 평등 조약으로, 외국인의 국내 활동을 금지했다.",
+          "일본이 조선에 배상금을 물어 주고 부산항을 열게 한 조약이었다."
+        ],
+        "answer": 0,
+        "explain": "강화도 조약은 운요호 사건을 계기로 맺은 조선 최초의 근대적 조약이야. 부산·원산·인천을 열게 했지만, 해안 측량권과 치외법권 등 불평등한 조항이 있었단다. ②·③·④는 조약의 상대나 내용을 잘못 말했어."
+      },
+      {
+        "id": "s7q3",
+        "type": "choice",
+        "q": "갑신정변과 동학농민운동에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "갑신정변은 김옥균 등 급진 개화파가 우정총국 개국 축하연을 이용해 일으켰다.",
+          "갑신정변은 청군의 개입으로 3일 만에 실패로 끝났다.",
+          "동학농민운동은 성공해 조선을 자주 독립 국가로 바꾸어 놓았다.",
+          "동학농민운동은 전봉준을 중심으로 보국안민과 제폭구민을 내세우며 일어났다."
+        ],
+        "answer": 2,
+        "explain": "동학농민운동은 정부의 요청으로 들어온 청군과 일본군이 맞서고, 일본군이 궁궐을 차지하면서 실패로 끝났어. 다만 이 운동을 계기로 정부가 갑오개혁을 추진했지. 그래서 ③이 틀렸단다."
+      },
+      {
+        "id": "s7q4",
+        "type": "choice",
+        "q": "다음 일이 일어난 순서를 바르게 나열한 것은?\n㉠ 갑오개혁  ㉡ 강화도 조약  ㉢ 갑신정변  ㉣ 대한제국 수립",
+        "options": [
+          "㉡ → ㉢ → ㉠ → ㉣",
+          "㉢ → ㉡ → ㉠ → ㉣",
+          "㉡ → ㉠ → ㉢ → ㉣",
+          "㉢ → ㉡ → ㉣ → ㉠"
+        ],
+        "answer": 0,
+        "explain": "강화도 조약(1876) → 갑신정변(1884) → 갑오개혁(1894) → 대한제국 수립(1897) 순서야. 갑오개혁은 동학농민운동이 일어난 1894년에 시작되었단다."
+      },
+      {
+        "id": "s7q5",
+        "type": "choice",
+        "q": "대한제국의 수립과 독립협회의 활동에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "고종은 1897년 황제로 즉위하고 연호를 광무라 정했다.",
+          "대한제국은 구본신참을 내세워 신식 학교와 군대를 만들었다.",
+          "독립협회는 독립문을 세우고 만민공동회를 열어 자주국권을 주장했다.",
+          "독립협회는 러시아와 일본의 간섭을 모두 환영하며 그들을 도왔다."
+        ],
+        "answer": 3,
+        "explain": "독립협회는 러시아와 일본의 간섭을 배격하고 우리 힘으로 나라를 지키자고 외쳤어. ①·②·③은 대한제국과 독립협회의 모습을 바르게 적었고, ④만 틀렸단다."
+      },
+      {
+        "id": "s7q6",
+        "type": "choice",
+        "q": "개항 이후 사람들의 생활 모습으로 옳지 않은 것은?",
+        "options": [
+          "전신과 우편이 생겨 먼 곳까지 소식을 빨리 전할 수 있게 되었다.",
+          "개항 직후부터 전국 농촌에 기차가 먼저 깔려 농사짓는 방법이 바로 바뀌었다.",
+          "전차와 기차가 등장해 사람들이 더 멀리, 더 빠르게 오갈 수 있게 되었다.",
+          "신식 학교에서 영어와 과학을 배우는 학생들이 생겼다."
+        ],
+        "answer": 1,
+        "explain": "개항 이후 전차·기차·전신·우편이 생기고 신식 학교가 세워졌어. 하지만 이런 시설은 주로 도시와 큰 항구를 중심으로 들어왔고, 외국 상품이 들어오면서 우리의 전통 생활도 흔들렸단다. 그래서 ②가 틀렸어."
+      }
+    ]
+  },
+  {
+    "id": "stage8",
+    "num": 8,
+    "unit": 3,
+    "title": "일제강점기와 식민 통치",
+    "topics": "을사늑약·국권 피탈 · 무단 통치 · 문화 통치 · 민족 말살 통치 · 수탈과 생활",
+    "story": [
+      "다른 나라와 맺은 약속이 조금씩 나라의 주권을 빼앗아 가더니, 끝내 나라는 이웃 나라의 손아귀에 들어가고 말았어.",
+      "검은 제복을 입은 경찰이 마을을 돌며 감시하고, 겉으로는 자유를 조금 풀어 주는 듯하다가도 다시 더 강한 고삐를 씌웠지.",
+      "전쟁이 길어지자 사람들은 이름과 말과 옷까지 바꾸라는 요구를 받았고, 곡식은 빼앗기고 젊은이들은 먼 곳으로 끌려갔단다."
+    ],
+    "questions": [
+      {
+        "id": "s8q1",
+        "type": "choice",
+        "q": "일제가 우리나라의 국권을 빼앗아 가는 과정으로 옳은 것은?",
+        "options": [
+          "1897년 대한제국 수립 → 1905년 을사늑약으로 외교권 박탈 → 1910년 한일 병합으로 국권 상실",
+          "1905년 한일 병합 → 1910년 을사늑약으로 국권 상실",
+          "1876년 강화도 조약 → 1910년 대한제국 수립 → 1945년 국권 상실",
+          "1909년 안중근 의거 → 1910년 을사늑약 → 1919년 한일 병합"
+        ],
+        "answer": 0,
+        "explain": "대한제국이 세워진 1897년 뒤, 1905년 을사늑약으로 외교권을 빼앗기고 통감부가 설치되었어. 그리고 1910년 한일 병합 조약으로 국권을 완전히 빼앗겼단다. ②·③·④는 사건의 순서나 이름이 뒤섞여 있어."
+      },
+      {
+        "id": "s8q2",
+        "type": "choice",
+        "q": "을사늑약(1905)과 한일 병합 조약(1910)에 대한 설명으로 옳은 것은?",
+        "options": [
+          "을사늑약으로 국권이 완전히 빼앗기고 조선 총독부가 세워졌다.",
+          "을사늑약은 외교권을 빼앗은 조약이고, 한일 병합 조약으로 국권이 완전히 빼앗겼다.",
+          "두 조약 모두 우리나라가 일본에 크게 이겨서 맺은 평등 조약이다.",
+          "한일 병합 조약은 을사늑약보다 30년 앞서 맺어졌다."
+        ],
+        "answer": 1,
+        "explain": "을사늑약(1905)은 외교권을 빼앗고 통감부를 두게 한 조약이고, 한일 병합 조약(1910)으로 국권이 완전히 빼앗겨 조선 총독부가 세워졌어. ①·③·④는 두 조약을 섞거나 시기와 성격을 잘못 말했단다."
+      },
+      {
+        "id": "s8q3",
+        "type": "choice",
+        "q": "1910년대 일제의 무단 통치에 대한 설명으로 옳은 것은?",
+        "options": [
+          "조선 사람에게 회사 설립과 신문 발행을 마음대로 하도록 허락했다.",
+          "헌병 경찰이 조선 사람을 마음대로 잡아 가두고, 태형령으로 벌을 주었다.",
+          "총독은 문관 출신이 임명되어 조선 사람과 함께 정치를 했다.",
+          "학교에서 조선 역사와 한글을 자유롭게 가르치도록 했다."
+        ],
+        "answer": 1,
+        "explain": "1910년대 일제는 헌병 경찰을 앞세워 정치와 언론·출판을 심하게 탄압했고, 조선 사람에게만 태형령을 적용했어. ①·③·④는 1910년대와 정반대의 모습이란다."
+      },
+      {
+        "id": "s8q4",
+        "type": "choice",
+        "q": "1920년대 일제가 내세운 이른바 ‘문화 통치’에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "겉으로는 신문 발행과 회사 설립을 허락해 1910년대보다 조금 풀어 주는 듯했다.",
+          "실제로는 친일파를 길러 내고 우리 민족을 여러 갈래로 나누려 했다.",
+          "민족을 완전히 없애려고 창씨개명과 신사 참배를 강요했다.",
+          "허락한 신문에도 검열을 두어 마음대로 쓸 수 없게 했다."
+        ],
+        "answer": 2,
+        "explain": "창씨개명과 신사 참배 강요는 1930년대 후반부터 시작된 민족 말살 통치야. 문화 통치는 겉으로는 자유를 조금 풀어 준 듯했지만, 실제로는 친일파 양성과 민족 분열, 언론 검열로 식민 지배를 이어 가려 했단다. 그래서 ③이 틀렸어."
+      },
+      {
+        "id": "s8q5",
+        "type": "choice",
+        "q": "1930년대 후반 이후 일제의 민족 말살 통치에 해당하는 것으로 옳지 않은 것은?",
+        "options": [
+          "황국신민의 서사를 외우게 하고 신사 참배를 강요했다.",
+          "조선 사람의 성과 이름을 일본식으로 바꾸는 창씨개명을 시켰다.",
+          "조선어를 학교와 사회에서 쓰지 못하게 하고, 역사와 문화를 가르치지 못하게 했다.",
+          "조선 사람이 스스로 회사를 세워 공장을 늘리도록 적극 도왔다."
+        ],
+        "answer": 3,
+        "explain": "민족 말살 통치는 우리 겨레의 말과 역사를 지우고 일본인으로 만들려는 정책이었어. 창씨개명, 신사 참배, 황국신민화, 조선어 사용 금지, 청년 징병·징용이 대표적이란다. ④는 일제가 한 일이 아니야."
+      },
+      {
+        "id": "s8q6",
+        "type": "choice",
+        "q": "일제강점기 우리 민족이 겪은 수탈과 생활 모습으로 옳지 않은 것은?",
+        "options": [
+          "토지 조사 사업으로 땅의 넓이와 주인을 조사해 총독부와 일본인 지주가 땅을 차지했다.",
+          "산미 증식 계획으로 늘어난 쌀을 일본으로 실어 갔다.",
+          "일제는 조선인 공장 노동자에게 넓고 안전한 일터와 높은 임금을 보장했다.",
+          "농사를 잃은 농민들이 도시로 가거나 다른 나라로 떠나야 했다."
+        ],
+        "answer": 2,
+        "explain": "일제는 토지 조사 사업과 산미 증식 계획으로 땅과 쌀을 빼앗았고, 공장 노동자들은 열악한 환경에서 오래 일해야 했어. 그래서 ③이 틀렸단다."
+      }
+    ]
+  },
+  {
+    "id": "stage9",
+    "num": 9,
+    "unit": 3,
+    "title": "나라를 되찾으려는 노력",
+    "topics": "3·1 운동 · 대한민국 임시정부 · 안중근·유관순·윤봉길·김구 · 의열단·무장투쟁 · 실력 양성",
+    "story": [
+      "온 겨레가 거리로 나와 손을 맞잡고 만세를 부르던 날, 독립의 불꽃은 멀리 바다 건너까지 번져 나갔어.",
+      "고향을 등진 사람들은 다른 나라 땅에 우리 정부를 세우고, 총과 폭탄으로라도 적의 심장을 노렸지.",
+      "학교를 세우고 회사를 일으키며 힘을 기르려는 사람들도, 만주 벌판에서 적군과 맞서는 용사들도 모두 같은 마음이었단다."
+    ],
+    "questions": [
+      {
+        "id": "s9q1",
+        "type": "choice",
+        "q": "3·1 운동에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "1919년 3월 1일, 민족 대표 33인이 독립 선언서를 읽으며 시작되었다.",
+          "일본의 총독부가 먼저 만세 운동을 제안해 함께 벌인 평화 행사였다.",
+          "유관순을 비롯한 학생과 시민들이 전국 각지에서 만세 시위를 벌였다.",
+          "이 운동을 계기로 대한민국 임시정부가 세워지는 데 큰 힘이 되었다."
+        ],
+        "answer": 1,
+        "explain": "3·1 운동은 1919년 3월 1일 탑골 공원과 태화관 등에서 시작되어 전국과 해외로 퍼진 겨레 전체의 독립운동이야. 유관순은 아우내 장터에서 만세를 외쳤고, 이 운동은 대한민국 임시정부 수립의 계기가 되었단다. ②는 사실과 완전히 반대야."
+      },
+      {
+        "id": "s9q2",
+        "type": "choice",
+        "q": "대한민국 임시정부에 대한 설명으로 가장 알맞은 것은?",
+        "options": [
+          "1910년 한양에 세워져 조선 총독과 맞서 싸웠다.",
+          "처음부터 군대를 갖추고 압록강을 건너 일본을 정복했다.",
+          "1919년 상하이에 세워졌고, 오늘날 대한민국의 뿌리가 되었다.",
+          "김구가 세운 단체로, 미국 워싱턴에 본부를 두었다."
+        ],
+        "answer": 2,
+        "explain": "대한민국 임시정부는 1919년 3·1 운동을 계기로 상하이에 세워졌어. ‘대한민국’이라는 국호와 민주 공화제를 내세워 오늘날 대한민국의 뿌리가 되었고, 1940년에는 충칭에서 한국광복군을 창설했단다. ①·②·④는 세운 곳과 활동이 잘못되었어."
+      },
+      {
+        "id": "s9q3",
+        "type": "choice",
+        "q": "독립운동가와 그 활약을 바르게 짝지은 것은?",
+        "options": [
+          "유관순 – 1932년 상하이 훙커우 공원에서 폭탄을 던졌다.",
+          "안중근 – 1909년 하얼빈에서 이토 히로부미를 저격했다.",
+          "윤봉길 – 1919년 아우내 장터에서 만세 운동을 이끌었다.",
+          "김구 – 1592년 한산도에서 왜군을 물리쳤다."
+        ],
+        "answer": 1,
+        "explain": "안중근은 1909년 하얼빈에서 이토 히로부미를 저격했어(②). 유관순은 1919년 아우내 장터 만세 운동, 윤봉길은 1932년 상하이 훙커우 공원 의거, 김구는 대한민국 임시정부 주석과 한인애국단을 이끌었단다. ①·③·④는 인물과 일을 서로 바꿔 놓았어."
+      },
+      {
+        "id": "s9q4",
+        "type": "choice",
+        "q": "무장 독립투쟁과 독립운동 단체에 대한 설명으로 옳은 것은?",
+        "options": [
+          "의열단은 김원봉이 만든 단체로, 학교와 언론을 통해 실력을 기르는 일만 했다.",
+          "한국광복군은 1920년 상하이에서 창설되어 바로 미국으로 건너갔다.",
+          "봉오동 전투와 청산리 대첩은 홍범도·김좌진의 독립군이 일본군을 크게 물리친 승리였다.",
+          "봉오동 전투는 이순신이 거북선을 이끌고 거둔 승리이다."
+        ],
+        "answer": 2,
+        "explain": "봉오동 전투(1920)와 청산리 대첩(1920)은 홍범도·김좌진이 이끄는 독립군이 일본군을 크게 무찌른 싸움이야. 의열단은 김원봉이 조직해 총과 폭탄으로 의거를 벌였고, 한국광복군은 1940년 충칭에서 창설되었단다. 그래서 ③만 옳아."
+      },
+      {
+        "id": "s9q5",
+        "type": "choice",
+        "q": "실력 양성 운동과 경제적 저항에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "물산 장려 운동은 우리가 만든 물건을 사 쓰자고 외친 운동이다.",
+          "민립 대학 설립 운동은 우리 힘으로 대학을 세우려 한 운동이다.",
+          "문맹 퇴치와 한글 교육으로 글을 아는 사람을 늘리려 했다.",
+          "일본 상품을 많이 사서 일본 경제를 도와주자는 운동이었다."
+        ],
+        "answer": 3,
+        "explain": "실력 양성 운동은 학교를 세우고 우리 물건을 사 쓰며 힘을 기르려는 움직임이었어. 물산 장려 운동, 민립 대학 설립 운동, 문맹 퇴치 운동이 대표적이야. ④는 정반대의 내용이란다."
+      },
+      {
+        "id": "s9q6",
+        "type": "choice",
+        "q": "다음 독립운동이 일어난 순서를 바르게 나열한 것은?\n㉠ 3·1 운동  ㉡ 윤봉길의 훙커우 공원 의거  ㉢ 대한민국 임시정부 수립  ㉣ 봉오동 전투",
+        "options": [
+          "㉠ → ㉣ → ㉢ → ㉡",
+          "㉢ → ㉠ → ㉣ → ㉡",
+          "㉣ → ㉠ → ㉢ → ㉡",
+          "㉠ → ㉢ → ㉣ → ㉡"
+        ],
+        "answer": 3,
+        "explain": "3·1 운동(1919.3) → 대한민국 임시정부 수립(1919.4) → 봉오동 전투(1920.6) → 윤봉길 의거(1932.4) 순서야. 같은 1919년이라도 3·1 운동이 먼저이고 임시정부가 그 뒤에 세워졌단다. 그래서 ④가 정답이야."
+      }
+    ]
+  },
+  {
+    "id": "stage10",
+    "num": 10,
+    "unit": 3,
+    "title": "8·15 광복과 6·25 전쟁",
+    "topics": "8·15 광복과 38선 · 대한민국 정부 수립 · 6·25 전쟁 · 인천상륙작전·휴전 · 전후 생활",
+    "story": [
+      "오랫동안 기다린 소식이 들려온 날, 사람들은 태극기를 들고 거리로 쏟아져 나왔지만 기쁨도 잠시, 낯선 배들이 남과 북에 나란히 들어섰어.",
+      "서로 다른 생각을 가진 사람들이 맞서자, 마침내 투표로 정부를 세우고 나라의 이름과 대통령을 정했지.",
+      "평화롭던 어느 여름 새벽 총소리가 들리고, 세 해 넘게 이어진 전쟁으로 가족은 흩어지고 마을은 폐허가 되었단다."
+    ],
+    "questions": [
+      {
+        "id": "s10q1",
+        "type": "choice",
+        "q": "8·15 광복 직후 남북이 갈라지게 된 까닭으로 가장 알맞은 것은?",
+        "options": [
+          "우리 민족이 스스로 38선을 그어 두 나라로 나누기로 약속했기 때문에",
+          "일본군의 무장 해제를 위해 미군은 38선 이남에, 소련군은 38선 이북에 들어오면서",
+          "6·25 전쟁이 끝난 뒤 휴전 협정을 맺으면서 38선이 처음 생겼기 때문에",
+          "중국과 일본이 우리 땅을 나누어 다스리기로 정했기 때문에"
+        ],
+        "answer": 1,
+        "explain": "광복 직후 일본군의 무장 해제를 위해 미군과 소련군이 38선을 기준으로 남쪽과 북쪽에 각각 들어왔어. 그 뒤 총선거를 둘러싸고 의견이 맞서면서 남과 북에 각각 정부가 세워졌단다. ①·③·④는 시기와 이유가 틀렸어."
+      },
+      {
+        "id": "s10q2",
+        "type": "choice",
+        "q": "대한민국 정부가 세워지는 과정을 바르게 나열한 것은?\n㉠ 5·10 총선거 실시  ㉡ 대한민국 정부 수립  ㉢ 제헌 헌법 공포  ㉣ 8·15 광복",
+        "options": [
+          "㉣ → ㉢ → ㉠ → ㉡",
+          "㉣ → ㉠ → ㉢ → ㉡",
+          "㉠ → ㉣ → ㉢ → ㉡",
+          "㉣ → ㉠ → ㉡ → ㉢"
+        ],
+        "answer": 1,
+        "explain": "8·15 광복(1945) → 5·10 총선거(1948.5) → 제헌 헌법 공포(1948.7) → 대한민국 정부 수립(1948.8.15) 순서야. 총선거로 뽑힌 국회가 헌법을 만들고, 그 헌법에 따라 이승만을 초대 대통령으로 정부를 세웠단다. 그래서 ②가 정답이야."
+      },
+      {
+        "id": "s10q3",
+        "type": "choice",
+        "q": "6·25 전쟁 중 전세를 뒤집는 데 가장 큰 역할을 한 사건으로 알맞은 것은?",
+        "options": [
+          "1950년 6월 25일 북한군이 남침을 시작했다.",
+          "국군과 유엔군이 낙동강 방어선까지 밀려 후퇴했다.",
+          "1950년 9월 15일 인천상륙작전으로 서울을 되찾고 북쪽으로 나아갔다.",
+          "1953년 7월 27일 판문점에서 휴전 협정을 맺었다."
+        ],
+        "answer": 2,
+        "explain": "전쟁 초기 북한군의 남침으로 국군과 유엔군은 낙동강 방어선까지 밀렸어. 그때 인천상륙작전(1950.9.15)으로 서울을 되찾고 전세를 뒤집었지만, 중국군이 개입하면서 다시 밀려 내려왔고, 1953년 휴전 협정으로 싸움이 멈추었단다. 그래서 ③이 정답이야."
+      },
+      {
+        "id": "s10q4",
+        "type": "choice",
+        "q": "6·25 전쟁 때 일어난 일을 일어난 순서대로 바르게 나열한 것은?\n㉠ 인천상륙작전  ㉡ 6·25 전쟁 발발  ㉢ 휴전 협정 체결  ㉣ 1·4 후퇴",
+        "options": [
+          "㉠ → ㉡ → ㉣ → ㉢",
+          "㉡ → ㉣ → ㉠ → ㉢",
+          "㉡ → ㉠ → ㉣ → ㉢",
+          "㉡ → ㉠ → ㉢ → ㉣"
+        ],
+        "answer": 2,
+        "explain": "6·25 전쟁 발발(1950.6.25) → 인천상륙작전(1950.9.15) → 1·4 후퇴(1951.1.4) → 휴전 협정(1953.7.27) 순서야. 인천상륙작전으로 잠시 북쪽으로 나아갔다가 중국군이 개입하면서 다시 후퇴했단다. 그래서 ③이 정답이야."
+      },
+      {
+        "id": "s10q5",
+        "type": "choice",
+        "q": "1953년 7월 27일 판문점에서 맺은 휴전 협정에 대한 설명으로 옳은 것은?",
+        "options": [
+          "이 협정으로 남과 북이 하나의 나라로 다시 통일되었다.",
+          "이 협정은 전쟁이 완전히 끝났다는 평화 조약이다.",
+          "포로들은 모두 북한으로 보내졌다.",
+          "남과 북은 군사분계선을 정하고, 그 주위에 비무장지대를 두었다."
+        ],
+        "answer": 3,
+        "explain": "휴전 협정은 전쟁을 완전히 끝낸 평화 조약이 아니라, 무기를 잠시 멈추고 군사분계선과 비무장지대를 두기로 약속한 것이야. 포로들은 본인의 의사를 물어 송환했고, 남과 북은 오늘날까지도 휴전선을 사이에 두고 갈라져 있단다. 그래서 ④가 정답이야."
+      },
+      {
+        "id": "s10q6",
+        "type": "choice",
+        "q": "6·25 전쟁 이후 사람들의 생활 모습으로 옳지 않은 것은?",
+        "options": [
+          "고향을 떠난 이산가족이 생겨나 가족이 만나지 못하고 살았다.",
+          "부모를 잃은 전쟁 고아가 많아졌다.",
+          "도시로 피난 온 사람들이 판잣집에 모여 살았다.",
+          "전쟁 중에도 전국의 학교와 공장은 폭격을 받지 않아 바로 돌아갔다."
+        ],
+        "answer": 3,
+        "explain": "전쟁으로 많은 마을과 공장, 학교가 불에 타고 가족이 흩어져 이산가족과 전쟁 고아가 생겼어. 전쟁이 끝난 뒤에는 외국의 원조를 받으며 조금씩 집과 공장을 다시 세웠단다. 그래서 ④가 틀렸어."
+      }
+    ]
+  }
+];
+
+  var UNITS = [
+    { num: 1, short: "선사~고려", subtitle: "초5 사회 1단원 · 유적과 유물로 살펴본 옛사람들의 생활" },
+    { num: 2, short: "조선~대한제국", subtitle: "초5 사회 2단원 · 달라지는 시대, 변화하는 생활 모습" },
+    { num: 3, short: "일제~대한민국", subtitle: "초5 사회 3단원 · 식민 통치와 저항, 전쟁이 바꾼 사회와 생활" }
+  ];
+
+  var BALLOON_SVG =
+    '<svg viewBox="0 0 120 140" aria-hidden="true" focusable="false">' +
+      '<path d="M51 104 L48 113 M69 104 L72 113" stroke="#7A4A2B" stroke-width="2.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M60 3 C95 3 107 30 107 54 C107 79 78 95 71 104 L49 104 C42 95 13 79 13 54 C13 30 25 3 60 3 Z" fill="#D4271C"/>' +
+      '<path d="M60 3 C78 3 84 30 84 54 C84 76 72 94 66 104 L54 104 C48 94 36 76 36 54 C36 30 42 3 60 3 Z" fill="#FFE9C2"/>' +
+      '<rect x="49" y="100" width="22" height="6" rx="2.5" fill="#F2A000"/>' +
+      '<rect x="43" y="112" width="34" height="5" rx="2.5" fill="#A65C2E"/>' +
+      '<rect x="46" y="116" width="28" height="19" rx="4" fill="#8A4B24"/>' +
+      '<path d="M46 122 H74 M46 128 H74" stroke="#6E3A1A" stroke-width="1.5" opacity=".7"/>' +
+    '</svg>';
+
+  var O_SVG =
+    '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" stroke-width="6"/>' +
+    '</svg>';
+  var X_SVG =
+    '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M11 11 L37 37 M37 11 L11 37" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+    '</svg>';
+  var CHECK_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M5 12.5l4.5 4.5L19 7"/>' +
+    '</svg>';
+  var CROSS_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+      '<path d="M6 6l12 12M18 6L6 18"/>' +
+    '</svg>';
+
+  var app = document.getElementById("app-quiz");
+  var screen = "home";
+  var run = null;
+  var lastResult = null;
+  var currentUnit = 1;
+  try {
+    var savedUnit = parseInt(sessionStorage.getItem("hq2.unit"), 10);
+    if (savedUnit >= 1 && savedUnit <= UNITS.length) currentUnit = savedUnit;
+  } catch (e) {}
+
+  function unitStages(unitNum) {
+    return STAGES.filter(function (st) { return st.unit === unitNum; });
+  }
+  function saveUnit(unitNum) {
+    try { sessionStorage.setItem("hq2.unit", String(unitNum)); } catch (e) {}
+  }
+  function selectUnit(unitNum) {
+    if (!(unitNum >= 1 && unitNum <= UNITS.length)) return;
+    currentUnit = unitNum;
+    saveUnit(unitNum);
+    if (screen === "home") {
+      render();
+      window.scrollTo(0, 0);
+    } else {
+      goHome();
+    }
+  }
+  function stageById(id) {
+    for (var i = 0; i < STAGES.length; i++) {
+      if (STAGES[i].id === id) return STAGES[i];
+    }
+    return null;
+  }
+  function stageIndex(id) {
+    for (var i = 0; i < STAGES.length; i++) {
+      if (STAGES[i].id === id) return i;
+    }
+    return -1;
+  }
+  function questionById(st, qid) {
+    for (var i = 0; i < st.questions.length; i++) {
+      if (st.questions[i].id === qid) return st.questions[i];
+    }
+    return null;
+  }
+
+  /* 스테이지별로 localStorage 키를 나눠 저장한다.
+     hq2.stage1.best / hq2.stage1.cleared / hq2.stage1.wrong / hq2.stage1.stamp
+     v2: 문제가 초5 단원평가 수준으로 새로 바뀌어, 예전(입문) 기록과 섞이지 않게 새 키를 쓴다. */
+  function KEY(sid, part) { return "hq2." + sid + "." + part; }
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  function getArr(sid, part) {
+    var raw = store.get(KEY(sid, part));
+    if (!raw) return [];
+    try {
+      var val = JSON.parse(raw);
+      return Array.isArray(val) ? val : [];
+    } catch (e) { return []; }
+  }
+  function setArr(sid, part, arr) {
+    store.set(KEY(sid, part), JSON.stringify(arr));
+  }
+  function stageInfo(sid) {
+    var st = stageById(sid);
+    function valid(list) {
+      return list.filter(function (id) { return !!questionById(st, id); });
+    }
+    var cleared = valid(getArr(sid, "cleared"));
+    var wrong = valid(getArr(sid, "wrong"));
+    var bestRaw = store.get(KEY(sid, "best"));
+    var best = null;
+    if (bestRaw !== null) {
+      var n = parseInt(bestRaw, 10);
+      if (!isNaN(n)) best = n;
+    }
+    var stamp = store.get(KEY(sid, "stamp")) === "1";
+    return { cleared: cleared, wrong: wrong, best: best, stamp: stamp };
+  }
+
+  /* ---------- 동작 ---------- */
+  function goHome() {
+    run = null;
+    lastResult = null;
+    screen = "home";
+    render();
+    window.scrollTo(0, 0);
+  }
+  function startStage(sid) {
+    var st = stageById(sid);
+    if (!st) return;
+    if (st.unit !== currentUnit) {
+      currentUnit = st.unit;
+      saveUnit(currentUnit);
+    }
+    run = {
+      stageId: sid,
+      mode: "full",
+      queue: st.questions.map(function (q) { return q.id; }),
+      idx: 0,
+      results: [],
+      answered: null,
+      gotStamp: false
+    };
+    lastResult = null;
+    screen = "story";
+    render();
+    window.scrollTo(0, 0);
+  }
+  function beginQuiz() {
+    if (!run) return;
+    screen = "quiz";
+    render();
+    window.scrollTo(0, 0);
+  }
+  function startReview(sid) {
+    var info = stageInfo(sid);
+    if (!info.wrong.length) return;
+    run = {
+      stageId: sid,
+      mode: "review",
+      queue: info.wrong.slice(),
+      idx: 0,
+      results: [],
+      answered: null,
+      gotStamp: false
+    };
+    lastResult = null;
+    screen = "quiz";
+    render();
+    window.scrollTo(0, 0);
+  }
+  function choose(optIdx) {
+    if (!run || run.answered) return;
+    var st = stageById(run.stageId);
+    var q = questionById(st, run.queue[run.idx]);
+    if (!q) return;
+    var correct = optIdx === q.answer;
+    run.answered = { chosen: optIdx, correct: correct };
+    run.results.push({ id: q.id, correct: correct });
+
+    var cleared = getArr(st.id, "cleared");
+    var wrong = getArr(st.id, "wrong");
+    if (correct) {
+      if (cleared.indexOf(q.id) === -1) {
+        cleared.push(q.id);
+        setArr(st.id, "cleared", cleared);
+      }
+      var wi = wrong.indexOf(q.id);
+      if (wi !== -1) {
+        wrong.splice(wi, 1);
+        setArr(st.id, "wrong", wrong);
+      }
+    } else {
+      if (wrong.indexOf(q.id) === -1) {
+        wrong.push(q.id);
+        setArr(st.id, "wrong", wrong);
+      }
+    }
+    var stampedNow = store.get(KEY(st.id, "stamp")) === "1";
+    if (!stampedNow && cleared.length === st.questions.length && wrong.length === 0) {
+      store.set(KEY(st.id, "stamp"), "1");
+      run.gotStamp = true;
+    }
+
+    render();
+    var fb = document.querySelector(".feedback");
+    if (fb && fb.scrollIntoView) {
+      requestAnimationFrame(function () {
+        fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+  }
+  function nextQuestion() {
+    if (!run) return;
+    if (run.idx + 1 < run.queue.length) {
+      run.idx += 1;
+      run.answered = null;
+      render();
+      window.scrollTo(0, 0);
+    } else {
+      finishRun();
+    }
+  }
+  function finishRun() {
+    var st = stageById(run.stageId);
+    var correctCount = 0;
+    for (var i = 0; i < run.results.length; i++) {
+      if (run.results[i].correct) correctCount += 1;
+    }
+    if (run.mode === "full") {
+      var prevRaw = store.get(KEY(st.id, "best"));
+      var prev = prevRaw === null ? -1 : parseInt(prevRaw, 10);
+      if (isNaN(prev) || correctCount > prev) {
+        store.set(KEY(st.id, "best"), String(correctCount));
+      }
+    }
+    var info = stageInfo(st.id);
+    lastResult = {
+      stageId: st.id,
+      mode: run.mode,
+      correct: correctCount,
+      total: run.queue.length,
+      wrong: info.wrong.slice(),
+      gotStamp: !!run.gotStamp,
+      stamp: info.stamp
+    };
+    run = null;
+    screen = "result";
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- 그리기 ---------- */
+  function optionState(ans, i, answer) {
+    if (!ans) return "";
+    if (i === answer) return "correct";
+    if (i === ans.chosen) return "wrong";
+    return "dim";
+  }
+  function markHTML(state, isChoice) {
+    if (!isChoice) return "";
+    if (state === "correct") return '<span class="mark correct-mark">' + CHECK_SVG + '</span>';
+    if (state === "wrong") return '<span class="mark wrong-mark">' + CROSS_SVG + '</span>';
+    return "";
+  }
+
+  function homeHTML() {
+    var unit = UNITS[currentUnit - 1];
+    var list = unitStages(currentUnit);
+    var stampCount = 0;
+    var totalStamps = 0;
+    for (var si = 0; si < STAGES.length; si++) {
+      if (stageInfo(STAGES[si].id).stamp) totalStamps += 1;
+    }
+
+    var tabs = UNITS.map(function (u) {
+      var sel = u.num === currentUnit;
+      return (
+        '<button type="button" class="unit-tab" role="tab" aria-selected="' + (sel ? 'true' : 'false') + '"' +
+          ' data-action="select-unit" data-unit="' + u.num + '">' +
+          '<span class="u-num">' + u.num + '단원</span>' +
+          '<span class="u-name">' + u.short + '</span>' +
+        '</button>'
+      );
+    }).join("");
+
+    var tickets = list.map(function (st) {
+      var info = stageInfo(st.id);
+      if (info.stamp) stampCount += 1;
+      var total = st.questions.length;
+      var clearedN = info.cleared.length;
+      var pct = Math.round((clearedN / total) * 100);
+      var stat;
+      if (clearedN === 0 && info.best === null) {
+        stat = total + "문제 · 아직 도전 전";
+      } else {
+        stat = clearedN + "/" + total + " 문제" + (info.best === null ? "" : " · 최고 " + info.best + "/" + total);
+      }
+      var stampHTML = info.stamp
+        ? '<span class="stamp stub-stamp" aria-hidden="true"><span class="stamp-top">한국사</span><span class="stamp-main">통과</span></span>'
+        : "";
+      return (
+        '<button type="button" class="ticket" data-action="open-stage" data-stage="' + st.id + '">' +
+          '<span class="stub"><span class="num">' + st.num + '</span>' + stampHTML + '</span>' +
+          '<span class="ticket-body">' +
+            '<span class="ticket-title">' + st.title + '</span>' +
+            '<span class="ticket-topics">' + st.topics + '</span>' +
+            '<span class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+            '<span class="ticket-foot">' +
+              '<span class="ticket-stat">' + stat + '</span>' +
+              '<span class="go">' + (info.stamp ? '또 도전' : '도전!') + '</span>' +
+            '</span>' +
+          '</span>' +
+        '</button>'
+      );
+    }).join("");
+
+    var slots = list.map(function (st) {
+      var info = stageInfo(st.id);
+      if (info.stamp) {
+        return '<span class="slot filled" role="img" aria-label="' + st.num + '단계 도장 받음">통과</span>';
+      }
+      return '<span class="slot empty" aria-label="' + st.num + '단계 도장 자리 비어 있음">' + st.num + '</span>';
+    }).join("");
+
+    return (
+      '<div class="page home">' +
+        '<header class="hero">' +
+          '<div class="hero-balloon">' + BALLOON_SVG + '</div>' +
+          '<div class="hero-text">' +
+            '<h1>서진의 한국사 퀴즈</h1>' +
+            '<p>' + unit.subtitle + '</p>' +
+          '</div>' +
+        '</header>' +
+        '<div class="unit-tabs" role="tablist" aria-label="단원 선택">' + tabs + '</div>' +
+        '<section class="passport" aria-label="도장 수첩">' +
+          '<div class="passport-title">도장 수첩<span class="passport-count">' + stampCount + ' / ' + list.length + ' 개 모음</span></div>' +
+          '<div class="stamp-row">' + slots + '</div>' +
+        '</section>' +
+        '<div class="stage-grid">' + tickets + '</div>' +
+        '<p class="hint">초5 사회 단원평가 수준이야. 문제를 다 맞히고 틀린 문제까지 다시 풀면 스테이지마다 빨간 도장이 쾅 찍혀! (전체 ' + STAGES.length + '단계 · ' + totalStamps + '개 통과)</p>' +
+      '</div>'
+    );
+  }
+
+  function storyHTML() {
+    var st = stageById(run.stageId);
+    var info = stageInfo(st.id);
+    var note = info.stamp
+      ? '<p class="story-note">이미 도장을 받은 스테이지야. 다시 풀어서 최고 점수에 도전해 봐!</p>'
+      : "";
+    var lines = st.story.map(function (line, i) {
+      return '<li><span class="story-num">' + (i + 1) + '</span><p>' + line + '</p></li>';
+    }).join("");
+    return (
+      '<div class="page quiz-page">' +
+        '<header class="quiz-top">' +
+          '<button type="button" class="back" data-action="go-home">← 목록</button>' +
+          '<div class="quiz-title">' + st.num + '. ' + st.title + '</div>' +
+        '</header>' +
+        '<main class="story-card">' +
+          '<div class="story-head">' + BALLOON_SVG + '<h2>출발 전, 시대 배경 3줄</h2></div>' +
+          '<ol class="story-list">' + lines + '</ol>' +
+          note +
+          '<button type="button" class="btn primary big" data-action="start-quiz">퀴즈 시작! · ' + st.questions.length + '문제</button>' +
+        '</main>' +
+      '</div>'
+    );
+  }
+
+  function quizHTML() {
+    var st = stageById(run.stageId);
+    var q = questionById(st, run.queue[run.idx]);
+    var total = run.queue.length;
+    var ans = run.answered;
+    var pips = run.queue.map(function (qid, i) {
+      var cls = "";
+      if (i < run.results.length) cls = run.results[i].correct ? "correct" : "wrong";
+      else if (i === run.idx) cls = "now";
+      return '<span class="pip ' + cls + '"></span>';
+    }).join("");
+
+    var isLast = run.idx === run.queue.length - 1;
+    var optsHTML;
+    if (q.type === "ox") {
+      optsHTML = '<div class="options ox">' + q.options.map(function (label, i) {
+        var state = optionState(ans, i, q.answer);
+        var icon = i === 0 ? O_SVG : X_SVG;
+        var aria = i === 0 ? "맞아요 (O)" : "아니에요 (X)";
+        return (
+          '<button type="button" class="option ox-opt ' + state + '" data-action="choose" data-idx="' + i + '"' +
+            (ans ? ' disabled' : '') + ' aria-label="' + aria + '">' +
+            icon + '<span>' + label + '</span>' + markHTML(state, false) +
+          '</button>'
+        );
+      }).join("") + '</div>';
+    } else {
+      optsHTML = '<div class="options">' + q.options.map(function (label, i) {
+        var state = optionState(ans, i, q.answer);
+        return (
+          '<button type="button" class="option ' + state + '" data-action="choose" data-idx="' + i + '"' +
+            (ans ? ' disabled' : '') + '>' +
+            '<span class="badge">' + (i + 1) + '</span>' +
+            '<span class="opt-text">' + label + '</span>' +
+            markHTML(state, true) +
+          '</button>'
+        );
+      }).join("") + '</div>';
+    }
+
+    var fb = "";
+    if (ans) {
+      var correctLabel = q.type === "ox"
+        ? (q.answer === 0 ? "O (맞아요)" : "X (아니에요)")
+        : q.options[q.answer];
+      var head = ans.correct
+        ? CHECK_SVG + '<span>정답이야!</span>'
+        : CROSS_SVG + '<span>아쉬워! 정답은 ‘' + correctLabel + '’</span>';
+      fb =
+        '<div class="feedback ' + (ans.correct ? "correct" : "wrong") + '" role="status">' +
+          '<p class="fb-head">' + head + '</p>' +
+          '<p class="fb-text">' + q.explain + '</p>' +
+          '<button type="button" class="btn primary" data-action="next">' + (isLast ? "결과 보기" : "다음 문제") + ' →</button>' +
+        '</div>';
+    }
+
+    var typeLabel = q.type === "ox" ? "O / X 퀴즈" : (q.options.length === 3 ? "3지 선다" : "4지 선다");
+
+    return (
+      '<div class="page quiz-page">' +
+        '<header class="quiz-top">' +
+          '<button type="button" class="back" data-action="go-home">← 목록</button>' +
+          '<div class="quiz-title">' + st.num + '. ' + st.title +
+            (run.mode === "review" ? ' <span class="mode-tag">오답 복습</span>' : '') +
+          '</div>' +
+          '<div class="quiz-counter">' + (run.idx + 1) + ' / ' + total + '</div>' +
+        '</header>' +
+        '<div class="pips" aria-hidden="true">' + pips + '</div>' +
+        '<main class="qcard">' +
+          '<p class="qtype">' + typeLabel + '</p>' +
+          '<h2 class="qtext">' + q.q + '</h2>' +
+          optsHTML +
+          fb +
+        '</main>' +
+      '</div>'
+    );
+  }
+
+  function resultHTML() {
+    var r = lastResult;
+    var st = stageById(r.stageId);
+    var siblings = unitStages(st.unit);
+    var idx = -1;
+    for (var k = 0; k < siblings.length; k++) {
+      if (siblings[k].id === st.id) idx = k;
+    }
+    var nextStage = siblings[idx + 1] || null;
+    var nextUnit = nextStage ? null : (UNITS[st.unit] || null);
+    var info = stageInfo(st.id);
+    var isReview = r.mode === "review";
+
+    var msg;
+    if (isReview) {
+      msg = r.wrong.length === 0
+        ? "틀린 문제를 모두 해결했어! 진짜 실력이야!"
+        : "좋아, 하나씩 해결 중이야! 남은 문제도 다시 도전해 봐.";
+    } else {
+      var ratio = r.total ? r.correct / r.total : 0;
+      if (ratio === 1) msg = "완벽해! 넌 이미 역사 박사야!";
+      else if (ratio >= 0.8) msg = "정말 잘했어! 한 문제만 더 맞히면 완벽해!";
+      else if (ratio >= 0.6) msg = "좋아! 틀린 문제만 다시 풀면 완벽해져!";
+      else msg = "괜찮아! 틀린 문제만 다시 풀고 도장을 노려 보자!";
+    }
+
+    var stampBlock = "";
+    if (r.stamp) {
+      stampBlock =
+        '<div class="stamp stamp-big' + (r.gotStamp ? " land" : "") + '" role="img" aria-label="도장 받음">' +
+          '<span class="stamp-top">한국사 탐험</span>' +
+          '<span class="stamp-main">통과</span>' +
+        '</div>' +
+        '<p class="result-stamp-text">' + (r.gotStamp ? "짠! 빨간 도장이 쾅 찍혔어!" : "이 스테이지 도장을 이미 받았어!") + '</p>';
+    } else if (r.wrong.length > 0) {
+      stampBlock = '<p class="result-stamp-text off">틀린 문제를 다 맞히면 도장을 받을 수 있어!</p>';
+    }
+
+    var actions = "";
+    if (r.wrong.length > 0) {
+      actions +=
+        '<button type="button" class="btn gold" data-action="review" data-stage="' + st.id + '">틀린 문제만 다시 풀기 (' + r.wrong.length + '개)</button>';
+      if (nextStage) {
+        actions +=
+          '<button type="button" class="btn secondary" data-action="open-stage" data-stage="' + nextStage.id + '">다음 스테이지: ' + nextStage.title + ' →</button>';
+      } else if (nextUnit) {
+        actions +=
+          '<button type="button" class="btn secondary" data-action="open-unit" data-unit="' + nextUnit.num + '">다음 단원: ' + nextUnit.num + '단원 ' + nextUnit.short + ' →</button>';
+      }
+    } else if (nextStage) {
+      actions +=
+        '<button type="button" class="btn primary" data-action="open-stage" data-stage="' + nextStage.id + '">다음 스테이지: ' + nextStage.title + ' →</button>';
+    } else if (nextUnit) {
+      actions +=
+        '<button type="button" class="btn primary" data-action="open-unit" data-unit="' + nextUnit.num + '">다음 단원: ' + nextUnit.num + '단원 ' + nextUnit.short + ' →</button>';
+    }
+    actions += '<button type="button" class="btn ghost" data-action="go-home">여행 목록으로</button>';
+
+    return (
+      '<div class="page quiz-page">' +
+        '<main class="result-card">' +
+          '<p class="result-kicker">' + (isReview ? "오답 복습 완료!" : "스테이지 도착!") + '</p>' +
+          '<h2 class="result-title">' + st.num + '. ' + st.title + '</h2>' +
+          '<div class="score"><span class="score-num">' + r.correct + '</span><span class="score-den">/ ' + r.total + '</span></div>' +
+          '<p class="score-label">' + (isReview ? "이번 복습에서 맞힌 문제" : "이번에 맞힌 문제") + '</p>' +
+          '<p class="result-msg">' + msg + '</p>' +
+          stampBlock +
+          '<div class="result-actions">' + actions + '</div>' +
+        '</main>' +
+      '</div>'
+    );
+  }
+
+  function render() {
+    if (screen === "home") app.innerHTML = homeHTML();
+    else if (screen === "story") app.innerHTML = storyHTML();
+    else if (screen === "quiz") app.innerHTML = quizHTML();
+    else if (screen === "result") app.innerHTML = resultHTML();
+  }
+
+  app.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-action]") : null;
+    if (!el) return;
+    var action = el.getAttribute("data-action");
+    if (action === "open-stage") startStage(el.getAttribute("data-stage"));
+    else if (action === "select-unit") selectUnit(parseInt(el.getAttribute("data-unit"), 10));
+    else if (action === "open-unit") selectUnit(parseInt(el.getAttribute("data-unit"), 10));
+    else if (action === "start-quiz") beginQuiz();
+    else if (action === "choose") choose(parseInt(el.getAttribute("data-idx"), 10));
+    else if (action === "next") nextQuestion();
+    else if (action === "review") startReview(el.getAttribute("data-stage"));
+    else if (action === "go-home") goHome();
+  });
+
+  render();
+})();
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+
+  /* ---------- 유물 그림 (인라인 SVG) ---------- */
+  var ILL = {
+    handaxe:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fs2 l" d="M50 7 C65 15 79 35 75 55 C71 75 58 89 50 93 C42 89 29 75 25 55 C21 35 35 15 50 7 Z"/>' +
+        '<path class="fs1" d="M50 7 C43 24 46 38 50 50 C54 62 52 79 50 93 C42 89 29 75 25 55 C21 35 35 15 50 7 Z"/>' +
+        '<path class="l" d="M50 9 L43 22 L53 33 L42 45 L54 57 L43 69 L50 89"/>' +
+        '<path class="l" d="M50 9 L58 22 L48 34 L58 46 L47 58 L57 70 L50 89"/>' +
+      '</svg>',
+    pottery:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fp1 l" d="M28 20 H72 L63 32 C72 42 72 56 62 68 C57 75 54 82 52 93 H48 C46 82 43 75 38 68 C28 56 28 42 37 32 Z"/>' +
+        '<ellipse class="fp2 l" cx="50" cy="20" rx="22" ry="5"/>' +
+        '<path class="l" d="M35 34 H65 M34 50 H66 M36 63 H64"/>' +
+        '<path class="l2" d="M40 38 L44 48 M46 36 L50 47 M52 36 L56 47 M58 38 L62 48"/>' +
+        '<path class="l2" d="M36 53 L41 62 M43 51 L48 61 M50 51 L55 61 M57 51 L62 61 M63 53 L66 60"/>' +
+        '<path class="l2" d="M40 66 L45 76 M46 65 L51 77 M52 65 L57 77 M58 66 L61 74"/>' +
+      '</svg>',
+    sword:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fb1 l" d="M56 5 C64 14 71 28 68 40 C66 47 62 51 61 56 H51 C50 51 46 47 44 40 C41 28 48 14 56 5 Z"/>' +
+        '<path class="l2" d="M56 7 V 56"/>' +
+        '<path class="fb2 l" d="M51 56 C42 59 38 66 44 71 H68 C74 66 70 59 61 56 Z"/>' +
+        '<rect class="fb2 l" x="51" y="71" width="10" height="15" rx="3"/>' +
+        '<rect class="fb2 l" x="8" y="66" width="30" height="24" rx="5"/>' +
+        '<path class="l2" d="M13 82 H33 M16 80 L21 76 L26 80 M21 76 V 82 M28 80 V 75 M28 75 L31 78"/>' +
+      '</svg>',
+    hou:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fs2 l" d="M64 92 V30 C64 22 72 17 78 21 C84 25 87 34 85 42 V92 Z"/>' +
+        '<path class="l2" d="M70 36 H78 M70 44 H80 M71 52 H78 M72 60 H77 M72 68 H76"/>' +
+        '<path class="fb1 l" d="M15 61 C15 77 27 88 43 88 C59 88 71 77 71 61 Z"/>' +
+        '<rect class="fb2 l" x="33" y="87" width="20" height="6" rx="2"/>' +
+        '<path class="fb2 l" d="M12 61 H74 C74 57 70 54 64 53 H22 C16 54 12 57 12 61 Z"/>' +
+        '<path class="fb2 l" d="M43 53 V 47"/>' +
+        '<circle class="fb2 l" cx="43" cy="45" r="4.5"/>' +
+        '<path class="l2" d="M24 74 C36 78 50 78 62 74"/>' +
+      '</svg>',
+    brick:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<rect class="fs2 l" x="13" y="13" width="74" height="74" rx="4"/>' +
+        '<path class="fs1 l" d="M20 74 L34 44 L44 58 L52 34 L62 54 L70 44 L80 74 Z"/>' +
+        '<path class="l2" d="M34 44 V 70 M52 34 V 68 M70 44 V 70"/>' +
+        '<path class="l2" d="M19 74 H81 V 79 H19 Z"/>' +
+        '<path class="l2" d="M21 82 C29 78 37 86 45 82 C53 78 61 86 69 82 C74 79 77 80 80 82"/>' +
+        '<path class="l2" d="M22 27 C30 21 38 26 46 23 C54 20 62 25 78 24"/>' +
+        '<path class="fg1 l" d="M48 38 C42 30 33 26 25 28 C33 32 40 37 46 42 Z"/>' +
+        '<path class="fg1 l" d="M52 38 C58 30 67 26 75 28 C67 32 60 37 54 42 Z"/>' +
+        '<path class="fg1 l" d="M50 31 C46 31 44 35 46 39 C48 43 52 44 54 42 C56 40 56 36 54 32 Z"/>' +
+        '<circle class="fg1 l" cx="50" cy="28" r="3"/>' +
+        '<path class="fg1 l" d="M50 43 L46 49 M50 43 V 50 M50 43 L54 49"/>' +
+        '<rect class="fs2 l2" x="15" y="15" width="6" height="6"/>' +
+        '<rect class="fs2 l2" x="79" y="15" width="6" height="6"/>' +
+        '<rect class="fs2 l2" x="15" y="79" width="6" height="6"/>' +
+        '<rect class="fs2 l2" x="79" y="79" width="6" height="6"/>' +
+      '</svg>',
+    armor:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fi1 l" d="M26 36 C26 20 38 11 52 11 C66 11 76 20 76 34 V40 H26 Z"/>' +
+        '<path class="fi2 l" d="M54 40 H82 C84 47 81 53 76 57 H54 Z"/>' +
+        '<path class="l2" d="M32 27 H70 M28 34 H74"/>' +
+        '<path class="fi1 l" d="M30 48 H72 L68 90 H34 Z"/>' +
+        '<path class="l2" d="M31 56 H71 M32 64 H70 M33 72 H69 M34 80 H68"/>' +
+        '<circle class="fi2" cx="40" cy="52" r="1.8"/><circle class="fi2" cx="62" cy="52" r="1.8"/>' +
+        '<circle class="fi2" cx="41" cy="60" r="1.8"/><circle class="fi2" cx="61" cy="60" r="1.8"/>' +
+        '<circle class="fi2" cx="42" cy="68" r="1.8"/><circle class="fi2" cx="60" cy="68" r="1.8"/>' +
+      '</svg>',
+    crown:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fg2 l" d="M34 70 V44 M34 56 L26 46 M34 52 L42 42"/>' +
+        '<path class="fg2 l" d="M50 70 V30 M50 46 L40 32 M50 40 L60 26 M50 54 L60 46"/>' +
+        '<path class="fg2 l" d="M66 70 V44 M66 56 L58 46 M66 52 L74 42"/>' +
+        '<path class="fg2 l" d="M42 70 C44 58 46 50 50 44 M58 70 C56 58 54 50 50 44"/>' +
+        '<circle class="fg1 l" cx="26" cy="46" r="3.2"/><circle class="fg1 l" cx="42" cy="42" r="3.2"/>' +
+        '<circle class="fg1 l" cx="40" cy="32" r="3.2"/><circle class="fg1 l" cx="60" cy="26" r="3.2"/>' +
+        '<circle class="fg1 l" cx="60" cy="46" r="3.2"/><circle class="fg1 l" cx="74" cy="42" r="3.2"/>' +
+        '<path class="fg1 l" d="M24 70 H76 L74 84 C60 88 40 88 26 84 Z"/>' +
+        '<path class="l2" d="M31 77 C41 80 59 80 69 77"/>' +
+      '</svg>',
+    boneJar:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fs2 l" d="M24 44 L36 34 H64 L76 44 V82 L70 88 H30 L24 82 Z"/>' +
+        '<path class="l2" d="M36 34 L42 44 H58 L64 34 M42 44 V 80 M58 44 V 80"/>' +
+        '<path class="fb1 l" d="M40 56 C34 60 32 68 35 74 C37 78 41 81 44 84 H56 C59 81 63 78 65 74 C68 68 66 60 60 56 Z"/>' +
+        '<rect class="fb1 l" x="45" y="84" width="10" height="4" rx="1.5"/>' +
+        '<path class="fb2 l" d="M39 56 C39 50 44 47 50 47 C56 47 61 50 61 56 Z"/>' +
+        '<circle class="fb2 l" cx="50" cy="45" r="3"/>' +
+        '<path class="l2" d="M37 66 C44 68 56 68 63 66 M39 75 C45 77 55 77 61 75"/>' +
+        '<path class="fs1 l" d="M78 78 H96 V91 H78 Z"/>' +
+        '<path class="l2" d="M81 86 C83 82 86 82 88 86 C90 82 92 82 93 86"/>' +
+      '</svg>',
+    woodblock:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<rect class="fp1 l" x="12" y="18" width="76" height="64" rx="5"/>' +
+        '<rect class="fpaper l" x="20" y="26" width="60" height="48" rx="2"/>' +
+        '<path class="l2" d="M26 66 L34 52 L41 60 L50 40 L58 56 L65 46 L74 66"/>' +
+        '<path class="l2" d="M26 70 C38 66 48 74 60 69 C66 67 70 68 74 70"/>' +
+        '<path class="l2" d="M30 34 C40 30 50 36 60 32 C65 30 68 31 72 33 M30 43 C38 40 44 46 52 43"/>' +
+      '</svg>',
+    sundial:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fb1 l" d="M18 46 C18 66 32 80 50 80 C68 80 82 66 82 46 Z"/>' +
+        '<ellipse class="fb2 l" cx="50" cy="46" rx="32" ry="9"/>' +
+        '<path class="l2" d="M26 52 C32 58 42 61 50 61 C58 61 68 58 74 52"/>' +
+        '<path class="l2" d="M50 55 V 74 M36 54 L42 66 M64 54 L58 66 M28 49 L38 60 M72 49 L62 60"/>' +
+        '<path class="fi1 l" d="M50 46 L58 30"/>' +
+        '<rect class="fb2 l" x="36" y="80" width="28" height="7" rx="2.5"/>' +
+        '<circle class="fg1" cx="82" cy="18" r="6"/>' +
+        '<path class="fg2 l2" d="M82 8 V 5 M82 28 V 31 M72 18 H 69 M92 18 H 95 M75 11 L73 9 M89 25 L91 27 M89 11 L91 9 M75 25 L73 27"/>' +
+      '</svg>',
+    geumtak:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="l" d="M50 8 V 18"/>' +
+        '<path class="fb1 l" d="M50 18 C36 18 30 30 28 46 C27 54 24 62 18 68 C32 74 68 74 82 68 C76 62 73 54 72 46 C70 30 64 18 50 18 Z"/>' +
+        '<ellipse class="fb2 l" cx="50" cy="68" rx="32" ry="7"/>' +
+        '<path class="l2" d="M38 28 H62 M36 33 H64"/>' +
+        '<path class="l2" d="M31 48 C40 44 60 44 69 48 M28 58 C40 54 60 54 72 58"/>' +
+        '<path class="fb2 l" d="M70 50 C78 50 84 44 88 34 C82 40 76 42 70 42 Z"/>' +
+        '<path class="fb2 l" d="M70 50 C76 56 82 60 88 62 C82 62 76 58 70 56 Z"/>' +
+      '</svg>',
+    yongbi:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fpaper l" d="M12 22 H48 V80 H19 L12 73 Z"/>' +
+        '<path class="fpaper l" d="M88 22 H52 V80 H81 L88 73 Z"/>' +
+        '<path class="l2" d="M52 22 V 80 M12 73 L19 73 V 80"/>' +
+        '<path class="l2" d="M21 30 V 66 M27 30 V 68 M33 30 V 66 M39 30 V 68 M45 30 V 66"/>' +
+        '<path class="l2" d="M57 30 V 66 M63 30 V 68 M69 30 V 66 M75 30 V 68 M81 30 V 66"/>' +
+        '<rect class="fred" x="42" y="69" width="10" height="10" rx="1.5"/>' +
+        '<path class="l2" d="M18 22 H46 M54 22 H82"/>' +
+      '</svg>',
+    coin:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<circle class="fb1 l" cx="50" cy="50" r="36"/>' +
+        '<circle class="fb2 l2" cx="50" cy="50" r="30"/>' +
+        '<rect class="fs2 l" x="41" y="41" width="18" height="18" rx="1"/>' +
+        '<path class="l2" d="M36 23 H44 M40 20 V 32 M35 33 H45 M36 33 V 38 M44 33 V 38"/>' +
+        '<path class="l2" d="M56 23 H64 M60 20 V 32 M56 33 H64 M56 33 V 38 M64 33 V 38"/>' +
+        '<path class="l2" d="M36 58 H44 M40 55 V 76 M35 66 H45 M35 73 H45"/>' +
+        '<path class="l2" d="M56 60 C60 56 66 56 68 60 C64 64 60 66 56 66 M58 58 V 78 M66 56 V 78"/>' +
+        '<circle class="fs2" cx="50" cy="50" r="2"/>' +
+      '</svg>',
+    seal:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<rect class="fpaper l" x="14" y="14" width="72" height="72" rx="5"/>' +
+        '<rect class="fred l" x="22" y="22" width="56" height="56" rx="5"/>' +
+        '<path d="M50 24 V 76 M24 50 H 76" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".85" fill="none"/>' +
+        '<path d="M30 30 H42 M36 26 V 45 M30 40 H42 M58 30 H70 M64 26 V 45 M58 40 H70 M30 57 H42 M36 53 V 72 M30 67 H42 M58 57 H70 M64 53 V 72 M58 67 H70" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+        '<path class="fg1 l" d="M36 84 H64 L60 93 H40 Z"/>' +
+        '<circle class="fg2 l" cx="50" cy="84" r="4"/>' +
+      '</svg>',
+    taegukgi:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<rect class="fpaper l" x="12" y="22" width="76" height="56" rx="3"/>' +
+        '<circle class="fred l" cx="50" cy="50" r="15"/>' +
+        '<path class="fblue l" d="M50 35 A15 15 0 0 0 50 65 A7.5 7.5 0 0 1 50 50 A7.5 7.5 0 0 0 50 35 Z"/>' +
+        '<path class="l" d="M20 30 H33 M20 35 H33 M20 40 H33"/>' +
+        '<path class="l" d="M67 60 H80 M67 65 H80 M67 70 H80"/>' +
+        '<path class="l" d="M67 30 H72 M76 30 H80 M67 35 H72 M76 35 H80 M67 40 H72 M76 40 H80"/>' +
+        '<path class="l" d="M20 60 H24 M28 60 H33 M20 65 H24 M28 65 H33 M20 70 H24 M28 70 H33"/>' +
+      '</svg>',
+    treaty:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fpaper l" d="M22 10 H68 L82 24 V 90 H22 Z"/>' +
+        '<path class="l2" d="M68 10 V 24 H 82"/>' +
+        '<path class="l2" d="M30 32 H73 M30 40 H73 M30 48 H73 M30 56 H66 M30 64 H73 M30 72 H58"/>' +
+        '<rect class="fred l" x="58" y="68" width="16" height="16" rx="2"/>' +
+        '<path d="M62 72 H70 M66 72 V 80 M62 76 H70" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>' +
+      '</svg>',
+    photo:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<rect class="fpaper l" x="13" y="13" width="74" height="74" rx="3"/>' +
+        '<rect class="fs1 l" x="19" y="19" width="62" height="62" rx="1"/>' +
+        '<circle class="fs2 l" cx="38" cy="40" r="9"/>' +
+        '<path class="fs2 l" d="M24 74 C24 60 30 52 38 52 C46 52 52 60 52 74 Z"/>' +
+        '<circle class="fs2 l" cx="63" cy="44" r="8"/>' +
+        '<path class="fs2 l" d="M52 74 C52 62 57 56 63 56 C70 56 76 62 76 74 Z"/>' +
+        '<path class="l2" d="M22 22 H78 M22 78 H78"/>' +
+      '</svg>',
+    badge:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="fi1 l" d="M50 9 C64 15 76 17 81 17 C81 46 74 70 50 87 C26 70 19 46 19 17 C24 17 36 15 50 9 Z"/>' +
+        '<path class="fg1 l" d="M50 19 C60 23 68 24 71 24 C71 46 66 62 50 75 C34 62 29 46 29 24 C32 24 40 23 50 19 Z"/>' +
+        '<path class="l" d="M44 36 C56 36 60 40 60 45 C60 50 52 51 42 58 H61"/>' +
+        '<path class="l2" d="M36 31 H44 M56 31 H64 M44 27 V 34 M56 27 V 34"/>' +
+        '<path class="l2" d="M40 64 H60"/>' +
+      '</svg>',
+    ballotBox:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<rect class="fp1 l" x="18" y="38" width="64" height="46" rx="4"/>' +
+        '<rect class="fp2 l" x="14" y="28" width="72" height="12" rx="3"/>' +
+        '<rect class="fi1" x="38" y="32" width="24" height="4" rx="1"/>' +
+        '<rect class="fpaper l" x="44" y="13" width="16" height="19" rx="1"/>' +
+        '<path class="l2" d="M25 50 H75 M25 60 H75 M25 70 H75"/>' +
+        '<rect class="fs2 l" x="34" y="56" width="32" height="22" rx="2"/>' +
+        '<path class="l2" d="M40 63 H60 M40 69 H54"/>' +
+        '<path class="l2" d="M32 84 H68"/>' +
+      '</svg>',
+    shoebox:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<rect class="fp1 l" x="16" y="44" width="68" height="40" rx="4"/>' +
+        '<path class="l2" d="M16 55 H84 M16 67 H84"/>' +
+        '<path class="fp2 l" d="M30 44 C30 35 40 31 50 31 C60 31 70 35 70 44 Z"/>' +
+        '<path class="l2" d="M50 31 V 22 M41 20 H59"/>' +
+        '<path class="fs1 l" d="M24 74 C30 67 46 67 52 71 C56 73 60 78 58 82 H26 C22 82 22 78 24 74 Z"/>' +
+        '<rect class="fg1 l" x="60" y="66" width="18" height="8" rx="2"/>' +
+        '<path class="l2" d="M64 74 V 81 M68 74 V 81 M72 74 V 81"/>' +
+      '</svg>',
+    tv:
+      '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">' +
+        '<path class="l" d="M42 20 L30 7 M58 20 L70 7"/>' +
+        '<rect class="fp1 l" x="11" y="20" width="78" height="56" rx="8"/>' +
+        '<rect class="fs1 l" x="18" y="29" width="46" height="38" rx="7"/>' +
+        '<path class="l2" d="M24 36 C34 32 44 34 56 38"/>' +
+        '<circle class="fg1 l" cx="74" cy="37" r="5.5"/><circle class="fg1 l" cx="74" cy="55" r="5.5"/>' +
+        '<path class="l2" d="M68 65 H80"/>' +
+        '<path class="l" d="M25 76 V 87 M75 76 V 87 M20 87 H80"/>' +
+      '</svg>'
+  };
+
+  function pagodaSVG() {
+    var s = '<svg viewBox="0 0 100 100" class="ill" aria-hidden="true" focusable="false">';
+    s += '<rect class="fs2 l" x="19" y="85" width="62" height="8" rx="1.5"/>';
+    for (var i = 0; i < 10; i++) {
+      var top = 80 - i * 6.6;
+      var hw = 27 - i * 1.95;
+      var bw = Math.max(hw - 5, 3.2);
+      s += '<path class="fs1 l" d="M' + (50 - hw).toFixed(1) + ' ' + (top + 3.1).toFixed(1) +
+           ' L' + (50 - hw + 3).toFixed(1) + ' ' + top.toFixed(1) +
+           ' L' + (50 + hw - 3).toFixed(1) + ' ' + top.toFixed(1) +
+           ' L' + (50 + hw).toFixed(1) + ' ' + (top + 3.1).toFixed(1) + ' Z"/>';
+      if (i <= 9) {
+        s += '<rect class="fs2" x="' + (50 - bw).toFixed(1) + '" y="' + (top + 3.1).toFixed(1) +
+             '" width="' + (bw * 2).toFixed(1) + '" height="3.5"/>';
+      }
+    }
+    var topY = 80 - 9 * 6.6;
+    s += '<path class="fg2 l" d="M50 ' + topY.toFixed(1) + ' V ' + (topY - 8).toFixed(1) + '"/>';
+    s += '<circle class="fg1 l" cx="50" cy="' + (topY - 10).toFixed(1) + '" r="2.4"/>';
+    s += '</svg>';
+    return s;
+  }
+
+  var FACADE_SVG =
+    '<svg viewBox="0 0 120 84" aria-hidden="true" focusable="false">' +
+      '<rect class="hs2" x="8" y="36" width="34" height="42"/>' +
+      '<rect class="hs2" x="78" y="36" width="34" height="42"/>' +
+      '<rect class="hs1" x="42" y="22" width="36" height="56"/>' +
+      '<path class="hopen" d="M52 78 V42 C52 32 57 26 60 26 C63 26 68 32 68 42 V78 Z"/>' +
+      '<rect class="hgold" x="57" y="70" width="6" height="4"/>' +
+      '<rect class="hgold" x="57.7" y="65" width="4.6" height="4"/>' +
+      '<rect class="hgold" x="58.4" y="60" width="3.2" height="4"/>' +
+      '<path class="hbrass" d="M43 22 H77"/>' +
+      '<path class="hline" d="M4 78 H116"/>' +
+    '</svg>';
+
+  var STAMP_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<circle cx="12" cy="9" r="3.4"/><path d="M9 12.4L8 16h8l-1-3.6"/><path d="M5 20h14"/>' +
+    '</svg>';
+  var CHECK_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M5 12.5l4.5 4.5L19 7"/>' +
+    '</svg>';
+  var CHEV_ICON =
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M6 9l6 6 6-6"/>' +
+    '</svg>';
+
+  /* ---------- 코스와 보물 목록 ----------
+     저장 키 규칙
+      1코스 기존 8개 스톱: 도장 nmk.stop1~8, 관찰 nmk.obs1~8, 메모 nmk.note1~8 (예전 그대로!)
+      1코스 새 백제실: 도장 nmk.c1_baekje, 관찰 nmk.obs.c1_baekje, 메모 nmk.note.c1_baekje
+      2코스: 도장 nmk.c2_1~7, 관찰 nmk.obs.c2_1~7, 메모 nmk.note.c2_1~7
+      3코스: 도장 nmk.c3_1~7, 관찰 nmk.obs.c3_1~7, 메모 nmk.note.c3_1~7
+     (예전 보너스였던 118호 앙부일구·119호 대동여지도 목판은 2코스 스톱으로 옮겼고,
+      새 키를 써서 다른 스톱과 겹치지 않아.) */
+  var COURSES = [
+    {
+      id: "c1",
+      step: "1코스",
+      short: "선사·고려",
+      tab: "1코스 선사·고려",
+      museum: "국립중앙박물관 1층 · 선사·고대관 & 역사의 길",
+      sub: "초5 사회 1단원 · 유적과 유물로 살펴본 옛사람들의 생활",
+      startMsg: "1층 입구(으뜸홀) 오른쪽, 101호 구석기실에서 첫 보물을 찾아라!",
+      doneMsg: "1코스 보물을 모두 찾았다! 이제 2코스 조선·대한제국으로 가 볼까?",
+      info: {
+        title: "탐험 전에 알아 둘 것 · 국립중앙박물관",
+        summary: "09:30–17:30 (수·토 21:00) · 상설 무료 · 1층 101~120호 모두 운영 중",
+        items: [
+          "<b>관람시간</b> · 월·화·목·금·일 09:30–17:30 (입장 마감 17:00) / 수·토 09:30–21:00 (입장 마감 20:30)",
+          "<b>쉬는 날</b> · 1월 1일, 설날, 추석. 상설전시관은 3·6·9·12월 첫째 월요일에도 쉬어(야외 정원은 열려).",
+          "<b>입장료</b> · 상설전시는 무료야. 특별전만 돈을 내고, 관람 종료 30분 전까지 들어갈 수 있어.",
+          "<b>지금 쉬는 곳 (2026.12.21 확인)</b> · 2~3층 일부만 공사 중이야 — 불교조각실(301)·금속공예실(302)·불교회화실(203)·목칠공예실(204)은 2027.3.18까지, 서화실 202-3·4호는 2027.2.21까지. 1층 101~120호는 모두 열려 있어!",
+          "<b>1층 방 지도</b> · 101 구석기 · 102 신석기 · 103 청동기 · 104 고조선·부여·삼한 · 105 고구려 · 106 백제 · 107 가야 · 108~110 신라 · 111 통일신라 · 112 발해 · 113 고려1 · 114·115 디지털 실감 영상관 1·3 · 116 고려2 · 117~119 조선 1~3 · 120 대한제국",
+          "<b>1코스 길</b> · 상설전시관 입구(으뜸홀) → 101 → 102 → 103 → 104 → 105 → 106 → 107 → 108~110 → 111~112 → 1층 ‘역사의 길’ 경천사 십층석탑",
+          "<b>기억해 둘 것</b> · 106호 산수무늬 벽돌은 진짜 보물이야. 같은 방에서 손으로 만져 보는 백제금동대향로는 복제품이고, 진짜는 국립부여박물관에 있단다."
+        ]
+      },
+      stops: [
+        {
+          id: "stop1",
+          key: "nmk.stop1",
+          obsKey: "nmk.obs1",
+          noteKey: "nmk.note1",
+          room: "101",
+          hall: "구석기실",
+          name: "주먹도끼",
+          ill: ILL.handaxe,
+          mission: "101호 구석기실에서 주먹도끼를 찾아라!",
+          where: "1층 입구로 들어와 오른쪽 첫 전시실, 101호 구석기실 한가운데. 끝이 뾰족한 타원형 돌도끼를 찾아라.",
+          story: [
+            "한국사 퀴즈 1단계에서 본 구석기 사람들처럼, 먹을거리를 찾아 옮겨 다니며 이 돌을 손에 쥐고 썼어. 사냥한 짐승을 자르고 가죽을 다루는 데 두루 썼지.",
+            "1978년 연천 전곡리에서 이 주먹도끼가 발견되면서 ‘동아시아에는 주먹도끼가 없다’던 옛 생각이 뒤집혔어."
+          ],
+          obs: {
+            q: "주먹도끼는 어떤 모양일까?",
+            options: [
+              { t: "양쪽이 뾰족한 타원형", ok: true, r: "맞아! 양쪽에 날이 선 타원형 돌도끼야." },
+              { t: "네모난 벽돌 모양", ok: false, r: "다시 봐! 네모가 아니라 양쪽이 뾰족한 타원형이야." },
+              { t: "동그란 공 모양", ok: false, r: "다시 봐! 공이 아니라 양쪽이 뾰족한 타원형이야." }
+            ]
+          }
+        },
+        {
+          id: "stop2",
+          key: "nmk.stop2",
+          obsKey: "nmk.obs2",
+          noteKey: "nmk.note2",
+          room: "102",
+          hall: "신석기실",
+          name: "빗살무늬 토기",
+          ill: ILL.pottery,
+          mission: "102호 신석기실에서 빗살무늬 토기를 찾아라!",
+          where: "101호 바로 옆 102호 신석기실. 바닥이 V자처럼 뾰족하고 빗살 무늬가 새겨진 토기를 찾아라. 움집 모형도 함께 있어.",
+          story: [
+            "바닥이 뾰족한 건 강가의 모래나 무른 흙에 푹 꽂아 흔들리지 않게 쓰려고 만든 거야. 한곳에 정착해 농사를 지은 신석기 사람들의 생활을 보여 주지.",
+            "빗으로 긁은 듯한 무늬는 그릇을 더 단단하게 했어. 곡식을 저장하고 음식을 끓이는 데도 썼어."
+          ],
+          obs: {
+            q: "빗살무늬 토기의 바닥 모양은?",
+            options: [
+              { t: "뾰족해요", ok: true, r: "맞아! V자처럼 뾰족해서 모래에 꽂아 두고 썼어." },
+              { t: "평평해요", ok: false, r: "아니야, 바닥이 뾰족해. 모래나 무른 흙에 꽂아 두고 썼어." }
+            ]
+          }
+        },
+        {
+          id: "stop3",
+          key: "nmk.stop3",
+          obsKey: "nmk.obs3",
+          noteKey: "nmk.note3",
+          room: "103~104",
+          hall: "청동기·고조선실",
+          name: "농경문 청동기와 비파형 동검",
+          ill: ILL.sword,
+          mission: "103~104호 청동기·고조선실에서 농경문 청동기와 비파형 동검을 찾아라!",
+          where: "102호 다음 103호 청동기실과 104호 고조선실. 밭갈이하는 사람 무늬가 있는 청동기와, 악기 ‘비파’처럼 생긴 칼을 찾아라.",
+          story: [
+            "비파형 동검은 지배층만 가질 수 있던 힘의 상징이야. 큰 고인돌을 만들 만큼 힘 있는 사람들이 나타나 계급이 생겼다는 뜻이지. (한국사 퀴즈 1단계 청동기 계급!)",
+            "농경문 청동기에는 밭을 갈고 수확하는 사람들이 새겨져 있어. 벼농사가 시작된 청동기 시대의 생활을 그대로 보여 줘."
+          ],
+          obs: {
+            q: "비파형 동검은 무엇을 닮았을까?",
+            options: [
+              { t: "악기 비파", ok: true, r: "맞아! 윗부분이 넓고 잘록한 모양이 악기 비파를 닮았어." },
+              { t: "부채", ok: false, r: "다시 봐! 부채가 아니라 악기 ‘비파’를 닮았어." },
+              { t: "숟가락", ok: false, r: "다시 봐! 숟가락이 아니라 악기 ‘비파’를 닮았어." }
+            ]
+          }
+        },
+        {
+          id: "stop4",
+          key: "nmk.stop4",
+          obsKey: "nmk.obs4",
+          noteKey: "nmk.note4",
+          room: "105",
+          hall: "고구려실",
+          name: "호우명 청동합과 디지털 광개토대왕릉비",
+          ill: ILL.hou,
+          mission: "105호 고구려실에서 호우명 청동합과 디지털 광개토대왕릉비를 찾아라!",
+          where: "103~104호를 지나 105호 고구려실. 넓어진 전시실에서 뚜껑 달린 청동 그릇과 디지털로 재현한 광개토대왕릉비를 찾아라. 광개토대왕릉비 화면도 한번 눌러 봐.",
+          story: [
+            "그릇 바닥에 ‘을묘년(415년), 광개토대왕을 기리며 만든 호우’라는 글자가 새겨져 있어. 경주 신라 무덤에서 나온 고구려 그릇이지.",
+            "왕이 돌아가신 뒤 추모 행사에 갔던 신라 사신이 받아 온 그릇으로 보여. 한국사 퀴즈 2단계에서 본 대로 광개토대왕은 영토를 크게 넓히고, 신라가 왜의 공격을 받았을 때 5만 대군을 보내 도와주기도 했어."
+          ],
+          obs: {
+            q: "호우명 청동합 바닥에 새겨진 왕의 이름은?",
+            options: [
+              { t: "광개토대왕", ok: true, r: "맞아! 415년 광개토대왕을 기리며 만들었다는 글이 새겨져 있어." },
+              { t: "근초고왕", ok: false, r: "다시 찾아봐! 바닥에 ‘광개토대왕’ 이름이 새겨져 있어." },
+              { t: "장보고", ok: false, r: "다시 찾아봐! 바닥에 ‘광개토대왕’ 이름이 새겨져 있어." }
+            ]
+          }
+        },
+        {
+          id: "c1_baekje",
+          key: "nmk.c1_baekje",
+          obsKey: "nmk.obs.c1_baekje",
+          noteKey: "nmk.note.c1_baekje",
+          room: "106",
+          hall: "백제실",
+          name: "산수무늬 벽돌",
+          ill: ILL.brick,
+          mission: "106호 백제실에서 산수무늬 벽돌을 찾아라!",
+          where: "105호 고구려실을 지나 107호 가야실로 가기 전, 106호 백제실이야. 산봉우리와 물결, 봉황과 구름이 새겨진 벽돌을 찾아라. 산수무늬 벽돌은 진짜 보물이고, 같은 방에서 손으로 만질 수 있는 백제금동대향로는 복제품이야. 진짜 금동대향로는 국립부여박물관에 있단다.",
+          story: [
+            "부여 외리 절터에서 나온 백제 7세기 무늬벽돌이야. 산봉우리와 물결, 구름 사이로 봉황이 날아오르는 모습을 새겼어. 보물 제343호 ‘부여 외리 문양전 일괄’ 가운데 하나란다.",
+            "이 벽돌에 새긴 산은 신선들이 산다는 삼신산이야. 네 모서리에 홈이 파여 있어서 같은 크기의 벽돌을 서로 이어 붙일 수 있었어."
+          ],
+          obs: {
+            q: "산수무늬 벽돌에는 무엇이 새겨져 있을까?",
+            options: [
+              { t: "산봉우리와 물결, 봉황과 구름", ok: true, r: "맞아! 산봉우리와 일렁이는 물결, 구름 사이로 날아오르는 봉황이 보여." },
+              { t: "사람 얼굴과 글자", ok: false, r: "다시 봐! 사람 얼굴이 아니라 산봉우리와 물결, 봉황과 구름이 새겨져 있어." },
+              { t: "물고기와 배", ok: false, r: "다시 봐! 물고기와 배가 아니라 산봉우리와 물결, 봉황과 구름이야." }
+            ]
+          }
+        },
+        {
+          id: "stop5",
+          key: "nmk.stop5",
+          obsKey: "nmk.obs5",
+          noteKey: "nmk.note5",
+          room: "107",
+          hall: "가야실",
+          name: "투구와 판갑옷",
+          ill: ILL.armor,
+          mission: "107호 가야실에서 투구와 판갑옷을 찾아라!",
+          where: "106호 백제실을 지나 107호 가야실. 전시실 가운데 독립 진열장에 있는 쇠로 만든 갑옷과 투구를 찾아라.",
+          story: [
+            "가야는 낙동강 하류에서 질 좋은 철이 많이 나 ‘철의 나라’라고 불렸어. 덩이쇠를 화폐처럼 써서 중국·일본과 교역했지. (한국사 퀴즈 2단계 가야!)",
+            "판갑옷과 투구는 가야 장수가 입던 갑옷이야. 가야의 뛰어난 철 다루는 기술을 그대로 보여 주지."
+          ],
+          obs: {
+            q: "판갑옷은 무엇을 하나하나 이어 붙였을까?",
+            options: [
+              { t: "쇠판", ok: true, r: "맞아! 작은 쇠판을 하나하나 이어 붙인 갑옷이야." },
+              { t: "나무판", ok: false, r: "아니야, 나무가 아니라 쇠판을 이어 붙였어." },
+              { t: "종이", ok: false, r: "아니야, 종이가 아니라 쇠판을 이어 붙였어." }
+            ]
+          }
+        },
+        {
+          id: "stop6",
+          key: "nmk.stop6",
+          obsKey: "nmk.obs6",
+          noteKey: "nmk.note6",
+          room: "108~110",
+          hall: "신라실",
+          name: "금관과 금허리띠",
+          ill: ILL.crown,
+          mission: "108~110호 신라실에서 금관과 금허리띠를 찾아라!",
+          where: "107호 가야실을 지나 108~110호 신라실. 불빛이 환하게 비치는 진열장 속 금관과 금허리띠를 찾아라. 금관 위의 나뭇가지와 사슴뿔 장식, 매달린 옥도 자세히 봐.",
+          story: [
+            "금관에는 나뭇가지 모양과 사슴뿔 모양 장식, 작은 금판(영락)이 달려 있어. 하늘과 땅을 이어 주는 신성한 힘을 상징했어.",
+            "금관과 금허리띠는 신라 왕과 왕비만 가질 수 있었어. 경주의 큰 무덤에서 나온 반짝이는 보물이지."
+          ],
+          obs: {
+            q: "금관에 매달린 초록빛 옥 모양은?",
+            options: [
+              { t: "콤마처럼 꼬부라진 모양", ok: true, r: "맞아! 곱은옥이라고 부르는 콤마 모양 옥이 매달려 있어." },
+              { t: "동그란 공 모양", ok: false, r: "다시 봐! 동그란 공이 아니라 콤마처럼 꼬부라진 곱은옥이야." },
+              { t: "네모난 막대 모양", ok: false, r: "다시 봐! 네모 막대가 아니라 콤마처럼 꼬부라진 곱은옥이야." }
+            ]
+          }
+        },
+        {
+          id: "stop7",
+          key: "nmk.stop7",
+          obsKey: "nmk.obs7",
+          noteKey: "nmk.note7",
+          room: "111~112",
+          hall: "통일신라·발해실",
+          name: "뼈단지와 발해 유물",
+          ill: ILL.boneJar,
+          mission: "111~112호 통일신라·발해실에서 뼈단지와 발해 유물을 찾아라!",
+          where: "109호 신라실 다음 111호 통일신라실과 112호 발해실. 111호에서 꽃잎처럼 각이 진 돌상자와 초록빛 뼈단지를 찾고, 이어서 112호 발해 유물도 보아라.",
+          story: [
+            "뼈단지는 불교가 퍼진 통일신라에서, 시신을 화장한 뒤 남은 뼈를 담아 묻던 항아리야. 꽃잎처럼 각이 진 돌상자 안에 초록빛 뼈단지가 쏙 들어 있지.",
+            "이 돌상자와 뼈단지는 국보야. 112호 발해실에는 고구려를 이어받은 발해의 온돌·수막새·벽돌이 있어. 한국사 퀴즈 3단계에서 본 대로 고구려 문화를 이어받았지!"
+          ],
+          obs: {
+            q: "초록빛 뼈단지는 어디에 들어 있을까?",
+            options: [
+              { t: "꽃잎처럼 각이 진 돌상자", ok: true, r: "맞아! 꽃잎처럼 각이 진 돌상자 안에 초록빛 뼈단지가 쏙 들어 있어." },
+              { t: "나무 상자", ok: false, r: "다시 봐! 나무 상자가 아니라 꽃잎처럼 각이 진 돌상자야." },
+              { t: "유리병", ok: false, r: "다시 봐! 유리병이 아니라 꽃잎처럼 각이 진 돌상자야." }
+            ]
+          }
+        },
+        {
+          id: "stop8",
+          key: "nmk.stop8",
+          obsKey: "nmk.obs8",
+          noteKey: "nmk.note8",
+          room: "역사의 길",
+          hall: "→ 113 고려실",
+          name: "경천사 십층석탑",
+          ill: pagodaSVG(),
+          mission: "‘역사의 길’에서 경천사 십층석탑을 찾아라!",
+          where: "111~112호를 지나 1층 중앙 복도 ‘역사의 길’ 끝. 천장 가까이 솟은 13.5m 대리석 탑을 올려다보아라. 113호 고려실 입구야.",
+          story: [
+            "경천사 십층석탑은 고려 후기인 1348년에 대리석으로 만든 10층 탑이야. 높이가 13.5m나 돼.",
+            "일제강점기에 일본으로 강제로 옮겨졌다가 1960년에 돌아왔어. 지금은 1층 ‘역사의 길’ 한가운데에 서 있어."
+          ],
+          obs: {
+            q: "경천사 십층석탑은 몇 층일까?",
+            options: [
+              { t: "10층", ok: true, r: "맞아! 10층 대리석 탑이야. 높이는 13.5m!" },
+              { t: "5층", ok: false, r: "다시 세어 봐! 10층이야." },
+              { t: "13층", ok: false, r: "13은 높이(13.5m)야! 층은 10층이지." }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id: "c2",
+      step: "2코스",
+      short: "조선·대한제국",
+      tab: "2코스 조선·대한제국",
+      museum: "국립중앙박물관 1층 · 중·근세관 117~120호",
+      sub: "초5 사회 2단원 · 달라지는 시대, 변화하는 생활 모습",
+      startMsg: "1층 중·근세관 117호 조선1실에서 첫 보물을 찾아라!",
+      doneMsg: "2코스 보물을 모두 찾았다! 이제 3코스 일제·대한민국으로 가 볼까?",
+      info: {
+        title: "탐험 전에 알아 둘 것 · 국립중앙박물관 중·근세관",
+        summary: "09:30–17:30 (수·토 21:00) · 상설 무료 · 1층 117~120호 모두 운영 중",
+        items: [
+          "<b>관람시간</b> · 월·화·목·금·일 09:30–17:30 (입장 마감 17:00) / 수·토 09:30–21:00 (입장 마감 20:30)",
+          "<b>쉬는 날</b> · 1월 1일, 설날, 추석. 상설전시관은 3·6·9·12월 첫째 월요일에도 쉬어.",
+          "<b>입장료</b> · 상설전시는 무료야.",
+          "<b>지금 쉬는 곳 (2026.12.21 확인)</b> · 2~3층 일부 전시실만 공사 중이고, 1층 중·근세관(113~120호)은 모두 정상 운영돼. 대한제국실(120호)은 2026.7.30 새 단장을 마치고 다시 문을 열었어.",
+          "<b>114~120호 방 지도</b> · 114·115 디지털 실감 영상관 1·3(영상 보는 방) · 116 고려2(정몽주 초상 등 고려 후기) · 117 조선1(15세기 통치 체제) · 118 조선2(세종·16세기 유교 사회) · 119 조선3(조선 후기~19세기) · 120 대한제국(1897~1910)",
+          "<b>2코스 길</b> · 117 → 118 → 119 → 120. 114·115호는 유물이 없는 영상관이고, 116호 고려2는 지나가는 방이야(정몽주 초상이 있는 고려 전시실).",
+          "<b>이어서 볼 것</b> · 1층 ‘역사의 길’에는 2026년 2월부터 김정호의 《대동여지도》 22첩 전체(세로 6.7m×가로 3.8m)를 펼쳐 전시하고 있어. 119호 목판을 찾은 다음 이어서 보면 좋아!"
+        ]
+      },
+      stops: [
+        {
+          id: "c2_1",
+          key: "nmk.c2_1",
+          obsKey: "nmk.obs.c2_1",
+          noteKey: "nmk.note.c2_1",
+          room: "117",
+          hall: "조선 1실",
+          name: "‘조선국왕’ 글자가 새겨진 청동금탁",
+          ill: ILL.geumtak,
+          mission: "117호 조선1실에서 ‘조선국왕’ 글자가 새겨진 청동금탁을 찾아라!",
+          where: "1층 중·근세관 117호 조선1실. 유교를 바탕으로 세운 조선의 첫 전시실이야. 종처럼 생긴 커다란 청동 그릇에 ‘조선국왕’이라고 새긴 글씨를 찾아라.",
+          story: [
+            "1394년(태조 3)에 회암사 보광전 처마에 달았던 커다란 풍탁이야. ‘조선국왕’·‘왕현비’·‘세자’라는 글자가 새겨져 있어.",
+            "조선국왕은 태조 이성계, 왕현비는 신덕왕후, 세자는 방석이야. 새 왕조 조선의 첫 왕실 이름이 그대로 남아 있지."
+          ],
+          obs: {
+            q: "청동금탁에 새겨진 ‘조선국왕’은 누구일까?",
+            options: [
+              { t: "태조 이성계", ok: true, r: "맞아! 조선을 세운 태조 이성계야." },
+              { t: "세종대왕", ok: false, r: "다시 봐! 세종이 아니라 조선을 세운 태조 이성계야." },
+              { t: "정조", ok: false, r: "다시 봐! 정조가 아니라 조선을 세운 태조 이성계야." }
+            ]
+          }
+        },
+        {
+          id: "c2_2",
+          key: "nmk.c2_2",
+          obsKey: "nmk.obs.c2_2",
+          noteKey: "nmk.note.c2_2",
+          room: "118",
+          hall: "조선 2실",
+          name: "휴대용 앙부일구",
+          ill: ILL.sundial,
+          mission: "118호 조선2실에서 휴대용 앙부일구를 찾아라!",
+          where: "117호 바로 옆 118호 조선2실. 손바닥 위에 올려놓을 만큼 작은 돌그릇 해시계를 찾아라. 오목한 안쪽에 청동 바늘과 나침반이 함께 있어.",
+          story: [
+            "세종 때 만든 앙부일구는 오목한 가마솥처럼 생긴 해시계야. 해가 움직이면 바늘 그림자가 눈금을 따라 움직여 시간을 알려 줘.",
+            "이건 손바닥에 올라가는 휴대용으로, 1871년 강건이 대리석으로 만들었어. 방향을 맞추는 나침반도 함께 들어 있는 보물이야."
+          ],
+          obs: {
+            q: "휴대용 앙부일구는 무엇으로 시간을 알까?",
+            options: [
+              { t: "해가 만든 바늘 그림자", ok: true, r: "맞아! 해가 움직이면 바늘 그림자가 눈금을 따라 움직여." },
+              { t: "물의 높이", ok: false, r: "다시 봐! 물이 아니라 해가 만든 바늘 그림자로 시간을 알았어." },
+              { t: "바람의 세기", ok: false, r: "다시 봐! 바람이 아니라 해가 만든 바늘 그림자로 시간을 알았어." }
+            ]
+          }
+        },
+        {
+          id: "c2_3",
+          key: "nmk.c2_3",
+          obsKey: "nmk.obs.c2_3",
+          noteKey: "nmk.note.c2_3",
+          room: "118",
+          hall: "조선 2실",
+          name: "용비어천가",
+          ill: ILL.yongbi,
+          mission: "118호 조선2실에서 용비어천가를 찾아라!",
+          where: "118호 조선2실에서 해시계를 찾은 다음, 한글과 한자가 나란히 적힌 옛 책 『용비어천가』를 찾아라. 두툼한 책장을 넘기는 듯한 화면도 있어.",
+          story: [
+            "세종이 만든 한글(훈민정음)으로 쓴 첫 책이야. 조선 왕조의 창업을 노래한 글이 장마다 이어져.",
+            "1443년 한글을 만들고 1447년에 펴냈어. 한글과 한자를 나란히 적어 백성도 쉽게 읽을 수 있었단다."
+          ],
+          obs: {
+            q: "용비어천가는 어떤 글자로 쓴 책일까?",
+            options: [
+              { t: "세종이 만든 한글(훈민정음)", ok: true, r: "맞아! 훈민정음으로 쓴 첫 책이야." },
+              { t: "한자만", ok: false, r: "다시 봐! 한글과 한자를 함께 적었어." },
+              { t: "일본 글자", ok: false, r: "다시 봐! 일본 글자가 아니라 한글과 한자로 썼어." }
+            ]
+          }
+        },
+        {
+          id: "c2_4",
+          key: "nmk.c2_4",
+          obsKey: "nmk.obs.c2_4",
+          noteKey: "nmk.note.c2_4",
+          room: "119",
+          hall: "조선 3실",
+          name: "대동여지도 목판",
+          ill: ILL.woodblock,
+          mission: "119호 조선3실에서 대동여지도 목판을 찾아라!",
+          where: "118호 다음 119호 조선3실. 산줄기와 강, 고을과 길이 빼곡히 새겨진 나무판을 찾아라. 100년 넘은 피나무 판의 앞면과 뒷면을 모두 써서 새겼어.",
+          story: [
+            "김정호가 1861년에 전국 지도 《대동여지도》를 찍으려고 새긴 나무판이야. 산줄기와 강, 고을과 길이 빼곡히 새겨져 있어.",
+            "판 하나에 남북 약 47km(120리), 동서 약 63km(160리)가 담겼어. 전국을 다 담으려면 60매가 필요하고, 100년 넘은 피나무 판 앞뒤를 모두 썼단다."
+          ],
+          obs: {
+            q: "대동여지도 목판에는 무엇이 새겨져 있을까?",
+            options: [
+              { t: "산줄기와 강, 고을과 길", ok: true, r: "맞아! 산줄기와 강, 고을과 길이 빼곡히 새겨져 있어." },
+              { t: "사람 얼굴", ok: false, r: "다시 봐! 산줄기와 강, 고을과 길이 새겨져 있어." },
+              { t: "글자만", ok: false, r: "다시 봐! 글자만이 아니라 산줄기와 강, 길이 새겨져 있어." }
+            ]
+          }
+        },
+        {
+          id: "c2_5",
+          key: "nmk.c2_5",
+          obsKey: "nmk.obs.c2_5",
+          noteKey: "nmk.note.c2_5",
+          room: "119",
+          hall: "조선 3실",
+          name: "상평통보",
+          ill: ILL.coin,
+          mission: "119호 조선3실에서 상평통보를 찾아라!",
+          where: "119호 조선3실. 가운데가 네모나게 뚫린 동그란 동전을 찾아라. 동전에 네 글자가 새겨져 있어.",
+          story: [
+            "조선 후기에는 세금을 쌀과 베로 내는 대동법이 퍼지고 장이 커지면서 동전이 필요해졌어. 그래서 만든 동전이 상평통보야.",
+            "동전이 널리 돌면서 물건을 사고파는 상품 화폐 경제가 쑥쑥 자랐어. 조선 후기 경제가 달라지는 모습을 동전 한 닢으로 보는 거야."
+          ],
+          obs: {
+            q: "상평통보는 무엇일까?",
+            options: [
+              { t: "조선 후기에 널리 쓴 동전", ok: true, r: "맞아! 가운데가 네모난 조선 후기의 동전이야." },
+              { t: "조선 왕의 도장", ok: false, r: "다시 봐! 도장이 아니라 동전이야." },
+              { t: "해시계", ok: false, r: "다시 봐! 해시계가 아니라 동전이야." }
+            ]
+          }
+        },
+        {
+          id: "c2_6",
+          key: "nmk.c2_6",
+          obsKey: "nmk.obs.c2_6",
+          noteKey: "nmk.note.c2_6",
+          room: "120",
+          hall: "대한제국실",
+          name: "대한제국 황제의 인장 (국새 칙명지보)",
+          ill: ILL.seal,
+          mission: "120호 대한제국실에서 대한제국 황제의 인장을 찾아라!",
+          where: "120호 대한제국실. 1층 중·근세관의 맨 끝 방이야. 2026년 7월에 새로 단장했어. 대한제국 황제가 명령을 내릴 때 쓴 큰 인장 ‘국새 칙명지보’를 찾아라.",
+          story: [
+            "1897년 고종이 황제에 오르고 국호를 대한제국으로 바꾼 뒤, 황제의 명령을 내릴 때 찍던 도장이야. 거북 대신 용 모양으로 새로 만들었어.",
+            "보물 국새 칙명지보야. 일제강점기에 빼앗겼다가 돌아왔지만 한국전쟁을 지나며 많은 어새가 사라졌고, 지금은 3점만 남아 있어."
+          ],
+          obs: {
+            q: "국새 칙명지보는 무엇에 쓰던 도장일까?",
+            options: [
+              { t: "황제의 명령을 내릴 때", ok: true, r: "맞아! 황제의 명령인 ‘칙명’을 내릴 때 찍던 도장이야." },
+              { t: "편지를 보낼 때", ok: false, r: "다시 봐! 편지가 아니라 황제의 명령을 내릴 때 쓴 도장이야." },
+              { t: "그림에 낙관을 찍을 때", ok: false, r: "다시 봐! 그림 낙관이 아니라 황제의 명령을 내릴 때 쓴 도장이야." }
+            ]
+          }
+        },
+        {
+          id: "c2_7",
+          key: "nmk.c2_7",
+          obsKey: "nmk.obs.c2_7",
+          noteKey: "nmk.note.c2_7",
+          room: "120",
+          hall: "대한제국실",
+          name: "데니 태극기",
+          ill: ILL.taegukgi,
+          mission: "120호 대한제국실에서 데니 태극기를 찾아라!",
+          where: "120호 대한제국실 안쪽, 대한제국이 국권을 빼앗기던 시기 코너. 사람 키보다 훨씬 큰 태극기를 찾아라. 가로 262cm, 세로 182.5cm야.",
+          story: [
+            "고종이 외교 고문 데니에게 준 태극기야. 가로 262cm, 세로 182.5cm로 우리나라에 남은 태극기 가운데 가장 오래되고 가장 커.",
+            "흰 광목 두 폭을 이어 붙이고 붉은천과 푸른천을 오려 붙여 태극을 만들었어. 대한제국의 국기이자 독립을 알리는 상징이었지."
+          ],
+          obs: {
+            q: "데니 태극기는 얼마나 클까?",
+            options: [
+              { t: "사람 키보다 더 크다 (가로 262cm)", ok: true, r: "맞아! 가로 262cm, 세로 182.5cm로 남은 태극기 가운데 가장 커." },
+              { t: "손바닥만 하다", ok: false, r: "다시 봐! 훨씬 커. 사람 키보다 더 크단다." },
+              { t: "손수건만 하다", ok: false, r: "다시 봐! 손수건이 아니라 사람 키보다 더 큰 태극기야." }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id: "c3",
+      step: "3코스",
+      short: "일제·대한민국",
+      tab: "3코스 일제·대한민국",
+      museum: "대한민국역사박물관 5층 · 역사관 1부 & 2부",
+      sub: "초5 사회 3단원 · 식민 통치와 저항, 전쟁이 바꾼 사회와 생활",
+      startMsg: "5층 역사관 입구로 올라가 1부 첫 코너에서 첫 보물을 찾아라!",
+      doneMsg: "3코스 보물까지 모두 찾았다! 서진아, 진짜 박물관 탐험가야!",
+      info: {
+        title: "탐험 전에 알아 둘 것 · 대한민국역사박물관",
+        summary: "10:00–18:00 (수·토 21:00) · 무료 · 5층 역사관 · 지금 휴실 없음",
+        items: [
+          "<b>위치</b> · 서울 종로구 세종대로 198 (5호선 광화문역 2번 출구에서 걸어서 약 250m)",
+          "<b>관람시간</b> · 월·화·목·금·일 10:00–18:00 / 수·토 10:00–21:00 (입장 마감은 문 닫기 30분 전: 17:30 / 20:30)",
+          "<b>쉬는 날</b> · 1월 1일, 설날 당일, 추석 당일. 월요일에도 열어!",
+          "<b>입장료</b> · 무료야 (기획특별전도 무료).",
+          "<b>역사관 가는 길</b> · 5층 역사관 입구에서 시작해 1부(1894~1945) → 2부(1945~1987) → 3부(1987~현재) 순서야. 마지막 에필로그는 계단으로 내려가 3층 출구로 나와.",
+          "<b>오늘의 전시실 (2026.12.21 확인)</b> · 2026.9.29~10.25에 했던 역사관 일부(5층·3층 출구) 개선 공사는 끝났고, 지금 따로 휴실 공지는 없어. 3층 주제관에는 기획특별전 〈일구이륙 무한이륙〉(2026.10.2~2027.2.9, 무료)이 열리고 있어. 4층에는 말랑말랑 현대사 놀이터, 8층에는 옥상정원이 있어.",
+          "<b>3코스가 다루는 곳</b> · 5층 역사관 1부 전체(근대국가를 향한 노력과 좌절 → 민의 성장과 민국 선포 → 경제구조의 변화와 민의 삶 → 신교육과 신문화 → 강제동원과 저항)와 2부 앞부분(광복과 대한민국 정부 수립 → 6·25전쟁과 그 영향 → 전후 생활). 3부(1987~현재)는 6학년 1학기에 배워."
+        ]
+      },
+      stops: [
+        {
+          id: "c3_1",
+          key: "nmk.c3_1",
+          obsKey: "nmk.obs.c3_1",
+          noteKey: "nmk.note.c3_1",
+          room: "5층",
+          hall: "역사관 1부 · 근대국가를 향한 노력과 좌절",
+          name: "한일병합조약문",
+          ill: ILL.treaty,
+          mission: "5층 역사관 1부에서 한일병합조약문을 찾아라!",
+          where: "5층 역사관 입구로 들어가 1부 ‘근대국가를 향한 노력과 좌절’ 첫 코너. 1910년 8월, 이완용과 데라우치가 서명한 조약 문서를 찾아라.",
+          story: [
+            "1910년 8월 22일 이완용과 일본 통감 데라우치가 서명한 ‘한국병합에 관한 협정문’이야. 이 조약으로 한국은 일본의 식민지가 됐어.",
+            "8월 29일 공포된 날을 우리는 ‘경술국치’라고 불러. 나라를 빼앗긴 날이지. 그 뒤 35년 동안 일본의 지배를 받았단다."
+          ],
+          obs: {
+            q: "한일병합조약문으로 우리나라는 어떻게 됐을까?",
+            options: [
+              { t: "일본의 식민지가 됐다", ok: true, r: "맞아! 이 조약으로 나라를 빼앗겨 일본의 식민지가 됐어." },
+              { t: "나라가 둘로 나뉘었다", ok: false, r: "다시 봐! 둘로 나뉜 건 광복 뒤 38선 때문이야." },
+              { t: "스스로 황제국이 됐다", ok: false, r: "다시 봐! 황제국이 된 건 1897년 대한제국 선포 때야." }
+            ]
+          }
+        },
+        {
+          id: "c3_2",
+          key: "nmk.c3_2",
+          obsKey: "nmk.obs.c3_2",
+          noteKey: "nmk.note.c3_2",
+          room: "5층",
+          hall: "역사관 1부 · 민의 성장과 민국 선포",
+          name: "대한민국임시의정원 태극기",
+          ill: ILL.taegukgi,
+          mission: "5층 역사관 1부에서 대한민국임시의정원 태극기를 찾아라!",
+          where: "5층 역사관 1부 ‘민의 성장과 민국 선포’ 코너. 대한민국 임시정부와 임시의정원이 쓰던 태극기를 찾아라.",
+          story: [
+            "1920년대 대한민국 임시정부와 임시의정원에서 쓰던 태극기야. 김붕준의 아내 노영재가 직접 바느질해서 만들었어.",
+            "1919년 3·1 운동으로 세워진 대한민국 임시정부는 중국 상하이에서 나라를 이어 가며 독립을 위해 싸웠어."
+          ],
+          obs: {
+            q: "대한민국 임시정부는 어느 도시에서 세워졌을까?",
+            options: [
+              { t: "중국 상하이", ok: true, r: "맞아! 1919년 중국 상하이에서 세워졌어." },
+              { t: "서울", ok: false, r: "다시 봐! 서울이 아니라 중국 상하이에서 세워졌어." },
+              { t: "평양", ok: false, r: "다시 봐! 평양이 아니라 중국 상하이에서 세워졌어." }
+            ]
+          }
+        },
+        {
+          id: "c3_3",
+          key: "nmk.c3_3",
+          obsKey: "nmk.obs.c3_3",
+          noteKey: "nmk.note.c3_3",
+          room: "5층",
+          hall: "역사관 1부 · 강제동원과 저항",
+          name: "입대 전 형제 사진",
+          ill: ILL.photo,
+          mission: "5층 역사관 1부에서 입대 전 형제 사진을 찾아라!",
+          where: "5층 역사관 1부 ‘강제동원과 저항’ 코너. 형제가 나란히 어깨를 맞대고 찍은 오래된 사진을 찾아라.",
+          story: [
+            "일본군에 동원되기 전, 형제가 작별 인사로 함께 찍은 사진이야. 두 사람은 각각 일본 해군과 만주 관동군으로 갔고, 한 명은 1944년 만주에서 세상을 떠났어.",
+            "일제는 중일전쟁과 태평양전쟁 때 한국인을 강제로 동원했어. 성까지 일본식으로 바꾸게 하고 우리말 사용도 막았지."
+          ],
+          obs: {
+            q: "이 형제는 왜 헤어져 입대해야 했을까?",
+            options: [
+              { t: "일제가 한국인을 강제로 동원해서", ok: true, r: "맞아! 일제가 전쟁에 쓸 사람을 강제로 끌고 갔어." },
+              { t: "자원해서 더 돈을 벌려고", ok: false, r: "다시 봐! 스스로가 아니라 일제가 강제로 동원했어." },
+              { t: "군대 놀이를 하려고", ok: false, r: "다시 봐! 놀이가 아니라 전쟁에 강제로 동원된 거야." }
+            ]
+          }
+        },
+        {
+          id: "c3_4",
+          key: "nmk.c3_4",
+          obsKey: "nmk.obs.c3_4",
+          noteKey: "nmk.note.c3_4",
+          room: "5층",
+          hall: "역사관 1부 · 강제동원과 저항",
+          name: "한국광복군 제2지대 배지",
+          ill: ILL.badge,
+          mission: "5층 역사관 1부에서 한국광복군 제2지대 배지를 찾아라!",
+          where: "5층 역사관 1부 ‘강제동원과 저항’ 코너 후반부. 방패 모양 배지에 ‘K.I.A’와 숫자 2가 새겨진 것을 찾아라.",
+          story: [
+            "1940년 중국 충칭에서 만들어진 한국광복군 제2지대의 배지야. ‘K.I.A’와 숫자 2가 새겨져 있어.",
+            "대한민국 임시정부는 광복군을 만들어 직접 무장 투쟁에 나섰어. 3·1 운동 이후에도 독립을 위해 다양한 방법으로 저항했지."
+          ],
+          obs: {
+            q: "한국광복군은 어디에서 만들어졌을까?",
+            options: [
+              { t: "중국 충칭", ok: true, r: "맞아! 1940년 중국 충칭에서 창설됐어." },
+              { t: "서울", ok: false, r: "다시 봐! 서울이 아니라 중국 충칭에서 만들어졌어." },
+              { t: "도쿄", ok: false, r: "다시 봐! 도쿄가 아니라 중국 충칭이야." }
+            ]
+          }
+        },
+        {
+          id: "c3_5",
+          key: "nmk.c3_5",
+          obsKey: "nmk.obs.c3_5",
+          noteKey: "nmk.note.c3_5",
+          room: "5층",
+          hall: "역사관 2부 · 광복과 대한민국 정부 수립",
+          name: "5·10총선거 투표함",
+          ill: ILL.ballotBox,
+          mission: "5층 역사관 2부에서 5·10총선거 투표함을 찾아라!",
+          where: "5층 역사관 2부 ‘광복과 대한민국 정부 수립’ 코너. 나뭇결이 살아 있는 네모난 투표함을 찾아라. 1948년 5월 10일 첫 총선거 때 쓴 함이야.",
+          story: [
+            "1948년 5월 10일, 제헌의원을 뽑는 첫 총선거 때 쓰던 나무 투표함이야. 이 선거를 거쳐 대한민국 정부가 세워졌어.",
+            "1945년 8월 15일 광복을 맞은 뒤 38선을 사이에 두고 남북이 갈라졌어. 1948년 8월 15일 대한민국 정부가 수립됐단다."
+          ],
+          obs: {
+            q: "5·10 총선거는 무엇을 뽑는 선거였을까?",
+            options: [
+              { t: "대한민국 헌법을 만들 제헌의원", ok: true, r: "맞아! 헌법을 만들 제헌의원을 뽑는 첫 총선거였어." },
+              { t: "조선의 왕", ok: false, r: "다시 봐! 왕이 아니라 헌법을 만들 제헌의원을 뽑았어." },
+              { t: "일본 총리", ok: false, r: "다시 봐! 일본 총리가 아니라 대한민국 제헌의원이야." }
+            ]
+          }
+        },
+        {
+          id: "c3_6",
+          key: "nmk.c3_6",
+          obsKey: "nmk.obs.c3_6",
+          noteKey: "nmk.note.c3_6",
+          room: "5층",
+          hall: "역사관 2부 · 6·25전쟁과 그 영향",
+          name: "구두닦이통",
+          ill: ILL.shoebox,
+          mission: "5층 역사관 2부에서 구두닦이통을 찾아라!",
+          where: "5층 역사관 2부 ‘6·25전쟁과 그 영향’ 코너. 사과 궤짝으로 만든 작은 나무 상자와 그 안의 구두닦이 도구를 찾아라.",
+          story: [
+            "6·25전쟁 때 국민학생이었던 사람이 사과 궤짝으로 직접 만든 구두닦이통이야. 행방불명된 아버지 대신 구두를 닦아 어머니와 동생 네 명을 먹여 살렸어.",
+            "전쟁 중에는 구두를 닦거나 가판에서 물건을 파는 어린이들이 많았어. 미군이 준 초콜릿도 먹지 않고 모았다가 팔았다고 해."
+          ],
+          obs: {
+            q: "구두닦이통은 무엇으로 만들었을까?",
+            options: [
+              { t: "사과 궤짝", ok: true, r: "맞아! 사과 궤짝을 얻어서 직접 만든 통이야." },
+              { t: "쇠로 만든 상자", ok: false, r: "다시 봐! 쇠가 아니라 사과 궤짝으로 만들었어." },
+              { t: "가죽 가방", ok: false, r: "다시 봐! 가죽 가방이 아니라 사과 궤짝으로 만들었어." }
+            ]
+          }
+        },
+        {
+          id: "c3_7",
+          key: "nmk.c3_7",
+          obsKey: "nmk.obs.c3_7",
+          noteKey: "nmk.note.c3_7",
+          room: "5층",
+          hall: "역사관 2부 · 전후 생활의 변화",
+          name: "금성 텔레비전 VD-191",
+          ill: ILL.tv,
+          mission: "5층 역사관 2부에서 금성 텔레비전 VD-191을 찾아라!",
+          where: "5층 역사관 2부 후반부, 라디오와 텔레비전이 늘어선 코너. 앞면에 유리 화면과 둥근 손잡이가 달린 옛날 흑백 텔레비전을 찾아라.",
+          story: [
+            "1966년 금성사(지금의 LG)에서 만든 우리나라 최초의 국산 흑백 텔레비전이야. 제조업 근로자 1년 치 수입만큼 비싸서 공개추첨으로 팔았어.",
+            "전쟁이 끝난 뒤 나라가 다시 일어서면서 라디오와 텔레비전, 국산 공산품이 빠르게 늘었어. 생활이 조금씩 달라지기 시작했지."
+          ],
+          obs: {
+            q: "금성 텔레비전 VD-191은 무엇이 특별할까?",
+            options: [
+              { t: "우리나라 최초의 국산 흑백 텔레비전", ok: true, r: "맞아! 1966년에 나온 우리나라 최초의 국산 흑백 텔레비전이야." },
+              { t: "세계 최초의 컬러 텔레비전", ok: false, r: "다시 봐! 컬러가 아니라 흑백이고, 우리나라 최초의 국산 TV야." },
+              { t: "손에 들고 다니는 텔레비전", ok: false, r: "다시 봐! 들고 다니는 TV가 아니라 집에 놓는 TV야." }
+            ]
+          }
+        }
+      ]
+    }
+  ];
+
+  var app = document.getElementById("app-museum");
+  var infoOpen = false;
+  var justStamped = null;
+
+  /* ---------- 저장: 항목마다 키를 따로 써요 ---------- */
+  function readVal(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function writeVal(key, val) {
+    try {
+      if (val === null || val === "") localStorage.removeItem(key);
+      else localStorage.setItem(key, val);
+    } catch (e) {}
+  }
+  function readSession(key) {
+    try { return sessionStorage.getItem(key); } catch (e) { return null; }
+  }
+  function writeSession(key, val) {
+    try {
+      if (val === null || val === "") sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, val);
+    } catch (e) {}
+  }
+  function isFound(key) {
+    return readVal(key) === "1";
+  }
+  function setFound(key, on) {
+    writeVal(key, on ? "1" : "");
+  }
+  function courseById(id) {
+    for (var i = 0; i < COURSES.length; i++) if (COURSES[i].id === id) return COURSES[i];
+    return null;
+  }
+  function courseFound(crs) {
+    var n = 0;
+    for (var i = 0; i < crs.stops.length; i++) if (isFound(crs.stops[i].key)) n += 1;
+    return n;
+  }
+  function totalStops() {
+    var n = 0;
+    for (var i = 0; i < COURSES.length; i++) n += COURSES[i].stops.length;
+    return n;
+  }
+  function totalFound() {
+    var n = 0;
+    for (var i = 0; i < COURSES.length; i++) n += courseFound(COURSES[i]);
+    return n;
+  }
+  function firstUnfound(crs) {
+    for (var i = 0; i < crs.stops.length; i++) {
+      if (!isFound(crs.stops[i].key)) return crs.stops[i];
+    }
+    return null;
+  }
+  function nextCourseWithRemaining(fromId) {
+    var start = 0;
+    for (var i = 0; i < COURSES.length; i++) if (COURSES[i].id === fromId) start = i;
+    for (var k = 1; k < COURSES.length; k++) {
+      var c = COURSES[(start + k) % COURSES.length];
+      if (courseFound(c) < c.stops.length) return c;
+    }
+    return null;
+  }
+
+  var initId = readSession("nmk.course");
+  var currentCourse = courseById(initId) || COURSES[0];
+
+  /* ---------- HTML 조각 ---------- */
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function topbarHTML() {
+    return (
+      '<header class="topbar"><div class="topbar-in">' +
+        '<span class="topbar-title">서진의 한국사 박물관 탐험 수첩</span>' +
+        '<span class="topbar-count"><b>' + totalFound() + '</b>/ ' + totalStops() + ' 찾음</span>' +
+      '</div></header>'
+    );
+  }
+
+  function heroHTML() {
+    return (
+      '<header class="hero">' +
+        '<div class="hero-mark" aria-hidden="true">' + FACADE_SVG + '</div>' +
+        '<div class="hero-text">' +
+          '<h1>서진의 한국사 박물관 탐험 수첩</h1>' +
+          '<p>초5 사회 1~3단원 · 박물관 3곳 · 보물 ' + totalStops() + '개</p>' +
+        '</div>' +
+      '</header>'
+    );
+  }
+
+  function tabsHTML() {
+    var out = '<nav class="tabs" role="tablist" aria-label="탐험 코스">';
+    for (var i = 0; i < COURSES.length; i++) {
+      var c = COURSES[i];
+      var on = c.id === currentCourse.id;
+      out += '<button type="button" class="tab" role="tab" id="tab-' + c.id + '" data-act="tab" data-course="' + c.id + '"' +
+             ' aria-selected="' + (on ? 'true' : 'false') + '" aria-controls="course-panel">' +
+               '<span class="tab-step">' + esc(c.step) + '</span>' +
+               '<span class="tab-name">' + esc(c.short) + '</span>' +
+               '<span class="tab-count">' + courseFound(c) + '/' + c.stops.length + '</span>' +
+             '</button>';
+    }
+    out += '</nav>';
+    return out;
+  }
+
+  function progressHTML() {
+    var crs = currentCourse;
+    var all = totalStops();
+    var overall = totalFound();
+    var n = courseFound(crs);
+    var k = crs.stops.length;
+    var courseDone = n === k;
+    var allDone = overall === all;
+    var next = firstUnfound(crs);
+    var dots = crs.stops.map(function (st, i) {
+      return '<li class="dot' + (isFound(st.key) ? ' done' : '') + '">' + (i + 1) + '</li>';
+    }).join("");
+    var actionBtn;
+    if (allDone) {
+      actionBtn = '<span class="next-btn next-done">모두 찾았다!</span>';
+    } else if (!courseDone) {
+      actionBtn = '<button type="button" class="next-btn" data-act="next">다음 보물 →</button>';
+    } else {
+      actionBtn = '<button type="button" class="next-btn" data-act="next">다음 코스 →</button>';
+    }
+    var msg;
+    var msgDone = false;
+    if (allDone) {
+      msg = "보물 " + all + "개를 모두 찾았다! 서진아, 최고의 박물관 탐험가야! 수첩에 남긴 메모도 잊지 말고 다시 읽어 봐.";
+      msgDone = true;
+    } else if (courseDone) {
+      msg = crs.doneMsg;
+      msgDone = true;
+    } else if (n === 0) {
+      msg = crs.startMsg;
+    } else {
+      msg = "다음 미션: " + next.mission;
+    }
+    return (
+      '<section class="panel" id="course-panel" role="tabpanel" aria-labelledby="tab-' + crs.id + '" aria-label="탐험 진행도">' +
+        '<div class="panel-row">' +
+          '<p class="count"><span class="count-num">' + overall + '</span><span class="count-den">/ ' + all + ' 전체 찾음</span></p>' +
+          actionBtn +
+        '</div>' +
+        '<div class="course-line">' +
+          '<span class="course-label">' + esc(crs.tab) + '</span>' +
+          '<span class="course-count">이 코스 <b>' + n + '</b> / ' + k + ' 찾음</span>' +
+        '</div>' +
+        '<ol class="route" aria-label="이 코스에서 찾은 보물 ' + n + '곳 / ' + k + '곳">' + dots + '</ol>' +
+        '<p class="panel-msg' + (msgDone ? ' done' : '') + '">' + esc(msg) + '</p>' +
+      '</section>'
+    );
+  }
+
+  function courseHeadHTML() {
+    var crs = currentCourse;
+    return (
+      '<div class="course-head">' +
+        '<h2>' + esc(crs.museum) + '</h2>' +
+        '<p>' + esc(crs.sub) + '</p>' +
+      '</div>'
+    );
+  }
+
+  function obsHTML(st) {
+    var chosen = readVal(st.obsKey);
+    var chosenIdx = -1;
+    if (chosen !== null && /^\d+$/.test(chosen)) chosenIdx = parseInt(chosen, 10);
+    var picked = (chosenIdx >= 0 && chosenIdx < st.obs.options.length) ? st.obs.options[chosenIdx] : null;
+    var qid = "obsq-" + st.id;
+    var btns = st.obs.options.map(function (op, i) {
+      var on = i === chosenIdx;
+      var cls = "obs-btn" + (on ? (op.ok ? " ok" : " retry") : "");
+      return '<button type="button" class="' + cls + '" data-act="obs" data-id="' + st.id +
+             '" data-opt="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(op.t) + '</button>';
+    }).join("");
+    var reactHTML = picked
+      ? '<p class="reaction ' + (picked.ok ? 'ok' : 'retry') + '" role="status">' + esc(picked.r) + '</p>'
+      : "";
+    return (
+      '<div class="obs">' +
+        '<span class="label" id="' + qid + '">관찰 포인트</span>' +
+        '<p class="obs-q">' + esc(st.obs.q) + '</p>' +
+        '<div class="obs-opts" role="group" aria-labelledby="' + qid + '">' + btns + '</div>' +
+        reactHTML +
+      '</div>'
+    );
+  }
+
+  function memoHTML(st) {
+    var saved = readVal(st.noteKey);
+    if (saved === null) saved = "";
+    return (
+      '<label class="memo" for="note-' + st.id + '">' +
+        '<span class="label">한 줄 탐험 메모</span>' +
+        '<input type="text" class="memo-input" id="note-' + st.id + '" data-note="' + st.id +
+        '" maxlength="100" autocomplete="off" placeholder="직접 본 느낌을 한 줄 적어 봐!" value="' + esc(saved) + '">' +
+      '</label>'
+    );
+  }
+
+  function stopCardHTML(st) {
+    var found = isFound(st.key);
+    var plaqueHTML = /^\d+$/.test(st.room)
+      ? '<span class="plaque"><span class="plaque-num">' + st.room + '</span><span class="plaque-ho">호</span></span>'
+      : '<span class="plaque"><span class="plaque-ho">' + esc(st.room) + '</span></span>';
+    var sealHTML = found
+      ? '<span class="seal' + (justStamped === st.key ? ' land' : '') + '" role="img" aria-label="찾음 도장">찾음</span>'
+      : "";
+    var storyItems = st.story.map(function (line, i) {
+      return '<li><span class="num" aria-hidden="true">' + (i + 1) + '</span><p style="margin:0">' + esc(line) + '</p></li>';
+    }).join("");
+    var btnHTML = found
+      ? '<button type="button" class="stamp-btn done" data-act="toggle" data-id="' + st.id + '" aria-pressed="true">' + CHECK_ICON + '<span>찾았어요 · 다시 누르면 취소</span></button>'
+      : '<button type="button" class="stamp-btn" data-act="toggle" data-id="' + st.id + '" aria-pressed="false">' + STAMP_ICON + '<span>찾았다! 도장 찍기</span></button>';
+    return (
+      '<article class="stop' + (found ? ' found' : '') + '" id="' + st.id + '">' +
+        '<div class="stop-head">' +
+          '<div class="title-wrap">' +
+            '<div class="room-row">' + plaqueHTML + '<span class="hall">' + esc(st.hall) + '</span></div>' +
+            '<h2 class="name">' + esc(st.name) + '</h2>' +
+          '</div>' +
+          '<div class="case">' + st.ill + sealHTML + '</div>' +
+        '</div>' +
+        '<div class="mission"><span class="label">미션</span><p>' + esc(st.mission) + '</p></div>' +
+        '<div class="where"><span class="label">어디서 찾나요?</span><p>' + esc(st.where) + '</p></div>' +
+        '<div class="story"><span class="label">딱 2줄 이야기</span><ol>' + storyItems + '</ol></div>' +
+        obsHTML(st) +
+        memoHTML(st) +
+        btnHTML +
+      '</article>'
+    );
+  }
+
+  function stopsHTML() {
+    var cards = currentCourse.stops.map(function (st) { return stopCardHTML(st); }).join("");
+    return '<section class="stops" aria-label="' + esc(currentCourse.tab) + ' 보물 ' + currentCourse.stops.length + '곳">' + cards + '</section>';
+  }
+
+  function infoHTML() {
+    var crs = currentCourse;
+    var items = crs.info.items.map(function (line) {
+      return '<li>' + line + '</li>';
+    }).join("");
+    return (
+      '<section class="bonus" aria-label="탐험 전 안내">' +
+        '<button type="button" class="bonus-toggle" data-act="info" aria-expanded="' + (infoOpen ? 'true' : 'false') + '" aria-controls="info-body">' +
+          '<span class="t">' +
+            '<span class="bonus-title">' + esc(crs.info.title) + '</span>' +
+            '<span class="bonus-sub">' + esc(crs.info.summary) + '</span>' +
+          '</span>' +
+          '<span class="chev" aria-hidden="true">' + CHEV_ICON + '</span>' +
+        '</button>' +
+        '<div id="info-body" class="tips"' + (infoOpen ? '' : ' hidden') + '>' +
+          '<ul>' + items + '</ul>' +
+        '</div>' +
+      '</section>'
+    );
+  }
+
+  function footHTML() {
+    return '<p class="foot">서진의 찾음 도장, 관찰 선택, 한 줄 탐험 메모는 이 페이지에 저장돼. 앱을 닫았다 다시 열어도 그대로 남고, 도장을 다시 누르면 취소돼. 보물 3코스 23개는 2026년 12월 21일 박물관 공식 안내를 확인해 만들었어.</p>';
+  }
+
+  /* 입력 중인 메모를 저장한다. 다시 그리기 전에 불러 값이 사라지지 않게 한다. */
+  function syncNotes() {
+    if (!app.querySelectorAll) return;
+    var inputs = app.querySelectorAll("input[data-note]");
+    for (var i = 0; i < inputs.length; i++) {
+      var inp = inputs[i];
+      var rec = byId(inp.getAttribute("data-note"));
+      if (rec) writeVal(rec.noteKey, inp.value);
+    }
+  }
+
+  function render(keepScroll, focusSel) {
+    syncNotes();
+    var y = keepScroll ? (window.scrollY || window.pageYOffset || 0) : 0;
+    app.innerHTML =
+      topbarHTML() +
+      '<main class="page">' +
+        heroHTML() +
+        tabsHTML() +
+        progressHTML() +
+        courseHeadHTML() +
+        stopsHTML() +
+        infoHTML() +
+        footHTML() +
+      '</main>';
+    if (keepScroll) window.scrollTo(0, y);
+    justStamped = null;
+    if (focusSel) {
+      var el = document.querySelector(focusSel);
+      if (el && el.focus) el.focus({ preventScroll: true });
+    }
+  }
+
+  function byId(id) {
+    for (var i = 0; i < COURSES.length; i++) {
+      var stops = COURSES[i].stops;
+      for (var j = 0; j < stops.length; j++) if (stops[j].id === id) return stops[j];
+    }
+    return null;
+  }
+
+  function scrollToEl(el) {
+    if (!el) return;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function switchCourse(course, focusSel) {
+    currentCourse = course;
+    writeSession("nmk.course", course.id);
+    infoOpen = false;
+    render(false, focusSel);
+  }
+
+  app.addEventListener("input", function (e) {
+    var el = e.target;
+    if (!el || !el.getAttribute) return;
+    var id = el.getAttribute("data-note");
+    if (!id) return;
+    var rec = byId(id);
+    if (rec) writeVal(rec.noteKey, el.value);
+  });
+
+  app.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+
+    if (act === "tab") {
+      var cid = el.getAttribute("data-course");
+      var target = courseById(cid);
+      if (!target || target.id === currentCourse.id) return;
+      switchCourse(target, '#tab-' + target.id);
+      return;
+    }
+
+    if (act === "toggle") {
+      var id = el.getAttribute("data-id");
+      var found = byId(id);
+      if (!found) return;
+      var nowOn = !isFound(found.key);
+      setFound(found.key, nowOn);
+      if (nowOn) justStamped = found.key;
+      render(true, "#" + id + " .stamp-btn");
+      return;
+    }
+
+    if (act === "obs") {
+      var oid = el.getAttribute("data-id");
+      var orec = byId(oid);
+      if (!orec) return;
+      var opt = el.getAttribute("data-opt");
+      if (opt === null) return;
+      writeVal(orec.obsKey, opt);
+      render(true, "#" + oid + ' .obs-btn[data-opt="' + opt + '"]');
+      return;
+    }
+
+    if (act === "next") {
+      var next = firstUnfound(currentCourse);
+      if (next) {
+        scrollToEl(document.getElementById(next.id));
+        return;
+      }
+      var other = nextCourseWithRemaining(currentCourse.id);
+      if (other) {
+        switchCourse(other);
+        var firstInOther = firstUnfound(other);
+        if (firstInOther) scrollToEl(document.getElementById(firstInOther.id));
+      }
+      return;
+    }
+
+    if (act === "info") {
+      infoOpen = !infoOpen;
+      render(true, '[data-act="info"]');
+      return;
+    }
+  });
+
+  render(false);
+})();
+
+</script>
+</body>
+</html>
