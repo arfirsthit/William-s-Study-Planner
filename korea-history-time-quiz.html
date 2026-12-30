@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한국사 시간여행">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<title>한국사 시간여행 퀴즈</title>
+<style>
+  :root{
+    --bg:#f4f8f7; --card:#fff; --ink:#17201d; --muted:#68736f; --line:#dfe8e4;
+    --mint:#dff3ec; --green:#138a68; --green-dark:#0d6b50; --yellow:#fff0b8;
+    --coral:#ff7a66; --blue:#e7f0ff; --shadow:0 18px 45px rgba(31,64,54,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Pretendard,system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 8% 0%,rgba(255,240,184,.85),transparent 34%),
+      radial-gradient(circle at 100% 12%,rgba(223,243,236,.95),transparent 38%),
+      var(--bg);
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit}
+  .page{width:min(760px,100%);margin:0 auto;padding:22px 16px calc(34px + env(safe-area-inset-bottom))}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .back{color:var(--muted);text-decoration:none;font-size:14px;font-weight:700;padding:10px 2px}
+  .best{color:var(--green-dark);background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800}
+  .hero{text-align:center;padding:18px 8px 22px}
+  .eyebrow{display:inline-block;background:var(--yellow);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:900;letter-spacing:.02em}
+  h1{margin:16px 0 10px;font-size:clamp(36px,8vw,58px);line-height:1.08;letter-spacing:-.045em}
+  .subtitle{margin:0 auto;max-width:560px;color:var(--muted);font-size:17px;line-height:1.65;word-break:keep-all}
+  .route{display:flex;align-items:center;justify-content:center;gap:7px;margin:26px auto 6px;max-width:620px}
+  .stop{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #b9d8cd;flex:0 0 auto}
+  .stop:nth-child(4n+1){border-color:var(--coral)}
+  .stop:nth-child(4n+3){border-color:#f2bd38}
+  .route-line{height:3px;flex:1;background:#cfe2da;border-radius:99px;min-width:8px}
+  .route-labels{display:flex;justify-content:space-between;max-width:620px;margin:0 auto;color:var(--muted);font-size:13px;font-weight:700}
+  .card{background:rgba(255,255,255,.94);border:1px solid rgba(223,232,228,.9);border-radius:28px;box-shadow:var(--shadow);padding:clamp(20px,5vw,34px)}
+  .start-card{text-align:center}
+  .start-points{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 22px}
+  .point{background:#f7faf8;border:1px solid var(--line);border-radius:18px;padding:16px 10px}
+  .point strong{display:block;font-size:22px;margin-bottom:4px}
+  .point span{color:var(--muted);font-size:13px;font-weight:700}
+  .primary{width:100%;border:0;border-radius:18px;background:var(--green);color:#fff;padding:17px 20px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 22px rgba(19,138,104,.22)}
+  .primary:active,.choice:active,.secondary:active{transform:scale(.985)}
+  .hint{margin:14px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+  .mission-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .mission-badge{background:var(--mint);color:var(--green-dark);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:900}
+  .score{color:var(--muted);font-size:14px;font-weight:800;white-space:nowrap}
+  .progress{height:10px;background:#e8efec;border-radius:999px;overflow:hidden;margin-bottom:26px}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),#42b883);border-radius:999px;transition:width .35s ease}
+  .scene{color:var(--green);font-size:14px;font-weight:900;margin-bottom:8px}
+  .question{margin:0 0 22px;font-size:clamp(23px,5vw,32px);line-height:1.42;letter-spacing:-.025em;word-break:keep-all}
+  .choices{display:grid;gap:11px}
+  .choice{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:#fbfcfb;border:2px solid var(--line);border-radius:18px;padding:16px;color:var(--ink);font-size:17px;line-height:1.45;font-weight:700;cursor:pointer;word-break:keep-all}
+  .letter{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:var(--blue);font-size:14px;font-weight:900}
+  .choice.correct{border-color:var(--green);background:#edf8f3}
+  .choice.correct .letter{background:var(--green);color:#fff}
+  .choice.wrong{border-color:#f0b4aa;background:#fff4f1;color:#8b4a40}
+  .choice.wrong .letter{background:var(--coral);color:#fff}
+  .choice:disabled{cursor:default;opacity:1}
+  .feedback{margin-top:18px;border-radius:18px;padding:17px;background:#f4f8f6;line-height:1.65;font-size:16px;word-break:keep-all}
+  .feedback strong{display:block;font-size:18px;margin-bottom:4px}
+  .feedback.good{background:#edf8f3}
+  .feedback.bad{background:#fff6f2}
+  .next{margin-top:14px}
+  .final{text-align:center}
+  .final-badge{display:inline-block;background:var(--yellow);border-radius:999px;padding:8px 13px;font-weight:900;font-size:13px}
+  .final-score{font-size:clamp(58px,14vw,88px);font-weight:950;letter-spacing:-.06em;line-height:1;margin:22px 0 8px}
+  .rank{font-size:26px;font-weight:950;margin-bottom:10px}
+  .final-copy{color:var(--muted);line-height:1.65;margin:0 auto 22px;max-width:520px;word-break:keep-all}
+  .review{text-align:left;background:#f7faf8;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;line-height:1.6}
+  .review strong{display:block;margin-bottom:6px}
+  .actions{display:grid;gap:10px}
+  .secondary{width:100%;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);padding:15px 18px;font-size:16px;font-weight:900;cursor:pointer}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  .piece{position:absolute;top:-18px;width:9px;height:15px;border-radius:3px;animation:fall 1.15s ease-in forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(560deg);opacity:.15}}
+  @media (max-width:560px){
+    .page{padding-top:14px}
+    .hero{padding-top:8px}
+    .start-points{grid-template-columns:1fr 1fr 1fr;gap:7px}
+    .point{padding:13px 6px}
+    .point strong{font-size:19px}
+    .choice{font-size:16px;padding:15px 14px}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar">
+    <a class="back" href="index.html">← 스터디 플래너</a>
+    <div class="best" id="bestScore">최고 기록 없음</div>
+  </div>
+  <div id="app"></div>
+</main>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+const QUESTIONS = [
+  {
+    scene:"미션 1 · 동굴 앞",
+    q:"뗀석기를 들고 사냥하러 가는 구석기 사람을 만났어요. 왜 자꾸 다른 곳으로 이동할까요?",
+    choices:["먹을 것을 찾아다녀야 해서","학교가 너무 멀어서","집값이 계속 올라서"],
+    answer:0,
+    explain:"구석기 사람들은 사냥과 채집으로 먹을 것을 구했기 때문에 먹을 것을 찾아 이동하며 살았어요."
+  },
+  {
+    scene:"미션 2 · 씨앗을 심은 마을",
+    q:"신석기 사람들이 농사를 짓기 시작하자 가장 크게 달라진 점은 무엇일까요?",
+    choices:["매일 더 멀리 이동하게 됐다","한곳에 정착해 마을을 이루게 됐다","청동으로 자동차를 만들게 됐다"],
+    answer:1,
+    explain:"농사와 가축 기르기로 식량을 비교적 안정적으로 얻을 수 있어 정착 생활이 시작됐어요."
+  },
+  {
+    scene:"미션 3 · 거대한 돌무덤",
+    q:"엄청나게 큰 고인돌을 만들려면 많은 사람이 필요해요. 여기서 짐작할 수 있는 것은 무엇일까요?",
+    choices:["모두 똑같은 일을 했다","지배자와 계급이 생겼다","아직 돌을 사용할 줄 몰랐다"],
+    answer:1,
+    explain:"많은 사람을 동원해 큰 무덤을 만들 수 있었다는 것은 지배자와 계급이 생겼다는 뜻이에요."
+  },
+  {
+    scene:"미션 4 · 한강 쟁탈전",
+    q:"삼국의 전성기가 찾아온 순서를 맞혀 보세요.",
+    choices:["신라 → 백제 → 고구려","고구려 → 신라 → 백제","백제 → 고구려 → 신라"],
+    answer:2,
+    explain:"4세기 백제, 5세기 고구려, 6세기 신라 순으로 전성기를 맞았고 한강 유역을 두고 경쟁했어요."
+  },
+  {
+    scene:"미션 5 · 힘을 합친 신라",
+    q:"신라는 어떻게 삼국 통일을 완성했을까요?",
+    choices:["당과 연합해 백제와 고구려를 멸망시킨 뒤 당까지 몰아냈다","가야와 연합해 고려를 세웠다","일본과 연합해 발해를 멸망시켰다"],
+    answer:0,
+    explain:"신라는 당과 연합해 백제와 고구려를 멸망시켰고, 이후 당을 몰아내며 통일을 완성했어요."
+  },
+  {
+    scene:"미션 6 · 북쪽의 또 다른 나라",
+    q:"통일 신라와 발해가 함께 있던 시대를 무엇이라고 할까요?",
+    choices:["삼국 시대","남북국 시대","조선 시대"],
+    answer:1,
+    explain:"남쪽의 통일 신라와 북쪽의 발해가 함께 있어 남북국 시대라고 불러요."
+  },
+  {
+    scene:"미션 7 · 푸른 도자기 공방",
+    q:"고려청자와 금속활자로 찍은 『직지』를 보면 무엇을 알 수 있을까요?",
+    choices:["고려의 기술과 문화가 뛰어났다","고려 사람들은 책을 읽지 않았다","고려에는 장인이 없었다"],
+    answer:0,
+    explain:"청자 제작과 금속활자 인쇄를 통해 고려의 뛰어난 기술과 문화를 알 수 있어요."
+  },
+  {
+    scene:"미션 8 · 조선의 집안 행사",
+    q:"조선 시대에 관혼상제 같은 예절이 중요했던 까닭은 무엇일까요?",
+    choices:["유교가 생활의 기준이 됐기 때문에","불교가 나라의 중심이었기 때문에","서양 문물이 들어왔기 때문에"],
+    answer:0,
+    explain:"조선은 유교를 바탕으로 나라를 다스렸고, 유교 예절이 일상생활에도 영향을 미쳤어요."
+  },
+  {
+    scene:"미션 9 · 북적이는 장터",
+    q:"조선 후기 장시와 화폐 사용이 늘어나자 어떤 변화가 나타났을까요?",
+    choices:["신분 질서가 더 단단해졌다","돈을 번 사람이 늘며 신분 질서가 흔들렸다","상업이 완전히 사라졌다"],
+    answer:1,
+    explain:"농업과 상업이 발달하고 부농과 상인이 성장하면서 신분 질서가 흔들리기 시작했어요."
+  },
+  {
+    scene:"미션 10 · 기차가 달리는 거리",
+    q:"개항 이후 생활의 변화로 알맞은 짝은 무엇일까요?",
+    choices:["편리해졌지만 외국의 간섭도 커졌다","편리해졌고 아무 문제도 없었다","불편해졌고 외국과 교류도 없었다"],
+    answer:0,
+    explain:"철도와 전화 같은 근대 문물로 생활은 편리해졌지만 외국의 간섭과 경제적 어려움도 커졌어요."
+  },
+  {
+    scene:"미션 11 · 나라를 되찾는 사람들",
+    q:"일제 강점기에 우리 민족이 한 노력으로 알맞은 것은 무엇일까요?",
+    choices:["3·1 운동과 대한민국 임시정부 활동","강화도 조약 체결","훈민정음 창제"],
+    answer:0,
+    explain:"우리 민족은 3·1 운동, 임시정부 활동, 무장 투쟁과 민족문화 지키기 등 여러 방법으로 저항했어요."
+  },
+  {
+    scene:"미션 12 · 광복 이후",
+    q:"8·15 광복 뒤에도 생활이 곧바로 안정되지 못한 가장 큰 까닭은 무엇일까요?",
+    choices:["농사가 금지됐기 때문에","남북 분단과 6·25 전쟁이 이어졌기 때문에","조선이 다시 세워졌기 때문에"],
+    answer:1,
+    explain:"광복 뒤 남북이 분단되고 6·25 전쟁까지 일어나 사람들의 생활이 크게 흔들렸어요."
+  }
+];
+
+const app = document.getElementById("app");
+const bestScoreEl = document.getElementById("bestScore");
+let queue = QUESTIONS.map((_, i) => i);
+let position = 0;
+let score = 0;
+let selected = -1;
+let wrong = [];
+let retryMode = false;
+
+function updateBest() {
+  const best = Number(localStorage.getItem("korea-history-time-quiz-best") || 0);
+  bestScoreEl.textContent = best ? `최고 기록 ${best} / 12` : "최고 기록 없음";
+}
+
+function routeHTML() {
+  let html = '<div class="route" aria-hidden="true">';
+  for (let i = 0; i < 12; i++) {
+    if (i) html += '<span class="route-line"></span>';
+    html += '<span class="stop"></span>';
+  }
+  return html + '</div><div class="route-labels"><span>구석기</span><span>고려</span><span>조선</span><span>광복</span></div>';
+}
+
+function showStart() {
+  app.innerHTML = `
+    <section class="hero">
+      <span class="eyebrow">12개 미션 · 시간여행 출발</span>
+      <h1>한국사<br>시간여행 퀴즈</h1>
+      <p class="subtitle">연도를 외우는 퀴즈가 아니에요.<br>시대가 바뀌면서 사람들의 생활이 어떻게 달라졌는지 찾아가는 여행이에요.</p>
+      ${routeHTML()}
+    </section>
+    <section class="card start-card">
+      <div class="start-points">
+        <div class="point"><strong>12</strong><span>미션</span></div>
+        <div class="point"><strong>3</strong><span>선택지</span></div>
+        <div class="point"><strong>바로</strong><span>해설 확인</span></div>
+      </div>
+      <button class="primary" id="startBtn">시간여행 시작하기</button>
+      <p class="hint">틀려도 괜찮아요. 해설을 읽고 다음 미션으로 가면 돼요.</p>
+    </section>`;
+  document.getElementById("startBtn").addEventListener("click", () => startQuiz(false));
+}
+
+function startQuiz(onlyWrong) {
+  retryMode = onlyWrong;
+  queue = onlyWrong ? [...wrong] : QUESTIONS.map((_, i) => i);
+  position = 0;
+  score = 0;
+  selected = -1;
+  wrong = [];
+  showQuestion();
+}
+
+function showQuestion() {
+  const questionIndex = queue[position];
+  const item = QUESTIONS[questionIndex];
+  const answered = selected >= 0;
+  const progress = ((position + (answered ? 1 : 0)) / queue.length) * 100;
+  const choices = item.choices.map((choice, i) => {
+    let cls = "choice";
+    if (answered && i === item.answer) cls += " correct";
+    if (answered && i === selected && i !== item.answer) cls += " wrong";
+    return `<button class="${cls}" data-choice="${i}" ${answered ? "disabled" : ""}>
+      <span class="letter">${String.fromCharCode(65 + i)}</span><span>${choice}</span>
+    </button>`;
+  }).join("");
+
+  const feedback = answered ? `
+    <div class="feedback ${selected === item.answer ? "good" : "bad"}">
+      <strong>${selected === item.answer ? "정답! 시간여행 성공" : "아쉬워요. 그래도 단서는 찾았어요"}</strong>
+      ${item.explain}
+    </div>
+    <button class="primary next" id="nextBtn">${position === queue.length - 1 ? "결과 보기" : "다음 미션으로"}</button>` : "";
+
+  app.innerHTML = `
+    <section class="card">
+      <div class="mission-head">
+        <span class="mission-badge">${retryMode ? "다시 도전" : "미션"} ${position + 1} / ${queue.length}</span>
+        <span class="score">점수 ${score}</span>
+      </div>
+      <div class="progress"><div class="progress-fill" style="width:${progress}%"></div></div>
+      <div class="scene">${item.scene}</div>
+      <h2 class="question">${item.q}</h2>
+      <div class="choices">${choices}</div>
+      ${feedback}
+    </section>`;
+
+  app.querySelectorAll("[data-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+      selected = Number(button.dataset.choice);
+      if (selected === item.answer) {
+        score += 1;
+        celebrate(18);
+      } else {
+        wrong.push(questionIndex);
+      }
+      showQuestion();
+    });
+  });
+
+  const next = document.getElementById("nextBtn");
+  if (next) {
+    next.addEventListener("click", () => {
+      position += 1;
+      selected = -1;
+      if (position >= queue.length) showResult();
+      else showQuestion();
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  }
+}
+
+function showResult() {
+  const total = queue.length;
+  let rank = "연표 다시 보기 요원";
+  if (!retryMode && score === 12) rank = "한국사 시간여행 대장";
+  else if (score / total >= .75) rank = "역사 탐험가";
+  else if (score / total >= .5) rank = "시간여행 연습생";
+
+  if (!retryMode) {
+    const best = Number(localStorage.getItem("korea-history-time-quiz-best") || 0);
+    if (score > best) localStorage.setItem("korea-history-time-quiz-best", String(score));
+    updateBest();
+  }
+  if (score / total >= .75) celebrate(70);
+
+  const review = wrong.length
+    ? `<div class="review"><strong>다시 보면 좋은 미션</strong>${wrong.map(i => `미션 ${i + 1}`).join(", ")}</div>`
+    : `<div class="review"><strong>완벽해요.</strong>시대의 흐름과 생활 변화를 모두 잡았어요.</div>`;
+
+  app.innerHTML = `
+    <section class="card final">
+      <span class="final-badge">시간여행 완료</span>
+      <div class="final-score">${score} / ${total}</div>
+      <div class="rank">${rank}</div>
+      <p class="final-copy">연도를 외운 점수가 아니라, 시대가 바뀌며 생활이 어떻게 달라졌는지 이해한 점수예요.</p>
+      ${review}
+      <div class="actions">
+        ${wrong.length ? '<button class="primary" id="retryWrongBtn">틀린 미션만 다시 하기</button>' : ''}
+        <button class="${wrong.length ? "secondary" : "primary"}" id="restartBtn">처음부터 다시 하기</button>
+      </div>
+    </section>`;
+
+  const retry = document.getElementById("retryWrongBtn");
+  if (retry) retry.addEventListener("click", () => startQuiz(true));
+  document.getElementById("restartBtn").addEventListener("click", () => startQuiz(false));
+}
+
+function celebrate(count) {
+  const box = document.getElementById("confetti");
+  const colors = ["#138a68","#f2bd38","#ff7a66","#6aa9ff"];
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement("span");
+    piece.className = "piece";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDelay = (Math.random() * .18) + "s";
+    piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+    box.appendChild(piece);
+    setTimeout(() => piece.remove(), 1500);
+  }
+}
+
+updateBest();
+showStart();
+</script>
+</body>
+</html>
