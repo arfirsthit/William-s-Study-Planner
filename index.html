@@ -798,7 +798,7 @@ function loadRoutines() {
 
 function applyWinterTaekwondo(schedule) {
   const isWinterVacation = TODAY >= "2027-01-01" && TODAY <= "2027-02-28";
-  if (!isWinterVacation || (schedule.id !== "s2" && schedule.id !== "s5")) return schedule;
+  if (!isWinterVacation || schedule.id !== "s5") return schedule;
   return { ...schedule, time: "13:30", endTime: "14:30", shuttle: "차량탑승 13:05" };
 }
 
