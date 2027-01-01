@@ -796,12 +796,18 @@ function loadRoutines() {
   return Array.from(map.values());
 }
 
+function applyWinterTaekwondo(schedule) {
+  const isWinterVacation = TODAY >= "2027-01-01" && TODAY <= "2027-02-28";
+  if (!isWinterVacation || (schedule.id !== "s2" && schedule.id !== "s5")) return schedule;
+  return { ...schedule, time: "13:30", endTime: "14:30", shuttle: "차량탑승 13:05" };
+}
+
 function loadSchedules() {
   const map = new Map();
   for (const s of DEFAULT_SCHEDULES) {
     if (localStorage.getItem("sched_del_" + s.id) === "1") continue;
     const saved = localStorage.getItem("sched_" + s.id);
-    map.set(s.id, saved ? JSON.parse(saved) : s);
+    map.set(s.id, applyWinterTaekwondo(saved ? JSON.parse(saved) : s));
   }
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
